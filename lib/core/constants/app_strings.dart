@@ -1,0 +1,426 @@
+class AppStrings {
+  AppStrings._();
+
+  static const Map<String, Map<String, String>> _localizedValues = {
+    'en': {
+      // Brand
+      'appName': 'Ethio Premium Trading',
+      'appTagline': 'Quality Construction Materials, Delivered Right',
+      'companyLocation': 'Addis Ababa, Ethiopia',
+
+      // Navigation
+      'navHome': 'Home',
+      'navProducts': 'Products',
+      'navAbout': 'About',
+      'navQuote': 'Request a Quote',
+      'navBranches': 'Branches',
+      'navFaq': 'FAQ',
+      'navContact': 'Contact',
+      'navCart': 'Cart',
+      'navCheckout': 'Checkout',
+      'search': 'Search',
+      'searchPlaceholder': 'Search cement, steel rebar, finishing...',
+
+      // Hero
+      'heroHeadline': 'Quality Construction Materials, Delivered Right.',
+      'heroSubhead':
+          'From cement to steel, source everything your project needs — trusted by builders across Ethiopia.',
+      'ctaBrowseProducts': 'Browse Products',
+      'ctaRequestQuote': 'Request a Quote',
+      'trustBadgeProjects': '5,000+ Projects Supplied',
+      'trustBadgeGuarantee': '100% Verified Quality',
+      'trustBadgeFastSite': 'Direct Site Delivery',
+
+      // Value Props
+      'valuePropsTitle': 'Why Choose Ethio Premium',
+      'vp1Title': 'Premium Quality',
+      'vp1Desc':
+          'Every material meets rigorous national and international standards before reaching your site.',
+      'vp2Title': 'Fast Turnaround',
+      'vp2Desc':
+          'Reliable logistics and fast dispatch so your construction timeline never stops.',
+      'vp3Title': 'Trusted by Builders',
+      'vp3Desc':
+          'Supplying top contractors, engineering firms, and residential builders across Ethiopia.',
+      'vp4Title': 'Fair & Transparent Pricing',
+      'vp4Desc':
+          'Direct factory partnerships providing straightforward wholesale pricing with zero surprises.',
+
+      // Categories
+      'shopByCategory': 'Shop by Category',
+      'categorySubtitle':
+          'Explore our complete catalog engineered for heavy-duty structural and architectural requirements.',
+      'catAll': 'All Categories',
+      'catCement': 'Cement & Concrete',
+      'catSteel': 'Steel & Rebar',
+      'catTools': 'Tools & Equipment',
+      'catFinishing': 'Finishing Materials',
+      'catPlumbing': 'Pipes & Plumbing',
+
+      // Featured Products
+      'popularThisMonth': 'Popular This Month',
+      'popularSubtitle':
+          'Most requested structural and finishing materials in Addis Ababa this season.',
+      'addToCart': 'Add to Cart',
+      'viewDetails': 'View Details',
+      'unitEtb': 'ETB',
+      'inStock': 'In Stock',
+      'outOfStock': 'Backorder Available',
+
+      // About Teaser
+      'aboutTeaserTitle': 'About Ethio Premium Trading',
+      'aboutTeaserText':
+          'Ethio Premium Trading supplies contractors, builders, and developers across Ethiopia with reliable, high-quality construction materials. Sourced from prime manufacturers and delivered directly to your job site.',
+      'aboutLearnMore': 'Learn More About Us',
+
+      // CTA Banner
+      'bannerTitle': 'Have a Large Project?',
+      'bannerSubtitle':
+          'Get a custom volume quote tailored to your bill of quantities — fast turnaround, no obligation.',
+      'bannerCta': 'Request a Quote',
+
+      // Product Catalog
+      'catalogHeader': 'Our Products',
+      'catalogIntro':
+          'Browse our full range of construction materials — filter by category, price, and specs to find exactly what your project needs.',
+      'catalogEmpty':
+          'No products match your filters. Try adjusting your search query or price range.',
+      'clearFilters': 'Clear Filters',
+      'filterByCategory': 'Category',
+      'filterByPrice': 'Price Range (ETB)',
+      'sortBy': 'Sort By',
+      'sortFeatured': 'Featured & Popular',
+      'sortPriceAsc': 'Price: Low to High',
+      'sortPriceDesc': 'Price: High to Low',
+      'sortRating': 'Highest Rated',
+      'showingResults': 'Showing {count} materials',
+
+      // Product Detail
+      'breadcrumbHome': 'Home',
+      'breadcrumbProducts': 'Products',
+      'requestBulkQuote': 'Request Bulk Quote',
+      'specifications': 'Technical Specifications',
+      'specMaterial': 'Material Composition',
+      'specGrade': 'Grade / Standard',
+      'specDimensions': 'Dimensions / Size',
+      'specWeight': 'Unit Weight',
+      'specOrigin': 'Origin / Manufacturer',
+      'specPackaging': 'Packaging',
+      'customerReviews': 'Verified Contractor Reviews',
+      'writeReview': 'Write a Review',
+      'relatedProducts': 'Frequently Purchased Together',
+      'qty': 'Quantity',
+
+      // Cart
+      'cartTitle': 'Shopping Cart',
+      'cartEmpty': 'Your cart is empty. Browse our products to get started.',
+      'continueShopping': 'Continue Shopping',
+      'orderSummary': 'Order Summary',
+      'subtotal': 'Subtotal',
+      'estimatedVat': 'VAT (15%)',
+      'siteDelivery': 'Estimated Site Delivery',
+      'freeOverThreshold': 'Calculated at checkout based on location',
+      'total': 'Total',
+      'proceedToCheckout': 'Proceed to Checkout',
+      'clearCart': 'Clear Cart',
+      'itemRemoved': 'Item removed from cart',
+
+      // Checkout & Chapa Payment
+      'checkoutTitle': 'Checkout & Site Delivery',
+      'deliveryDetails': '1. Delivery & Contact Details',
+      'fullName': 'Full Name',
+      'phoneNumber': 'Phone Number (e.g. 0911223344)',
+      'emailAddress': 'Email Address',
+      'deliveryAddress': 'Site Address / Street / Landmark',
+      'city': 'City / Sub-City',
+      'deliveryNotes': 'Site Unloading & Crane Notes (Optional)',
+      'paymentMethod': '2. Payment Method (Chapa Ethiopian Gateway)',
+      'chapaDescription':
+          'Pay instantly via Telebirr, CBE Birr, Awash Birr, or Debit/Credit Card securely processed by Chapa.',
+      'payWithChapa': 'Pay with Chapa',
+      'processingPayment': 'Processing Secure Payment...',
+      'orderConfirmed': 'Order Confirmed!',
+      'orderThankYou':
+          'Thank you for your order! Our logistics team will contact you shortly to coordinate site delivery.',
+      'orderNumber': 'Order Reference',
+      'paymentRef': 'Chapa Payment ID',
+      'downloadReceipt': 'Download Receipt / BOQ',
+
+      // Request a Quote
+      'quoteTitle': 'Request a Project Quote',
+      'quoteIntro':
+          'Tell us about your project requirements and bill of quantities. Our commercial estimating team will prepare a competitive proposal within 24 hours.',
+      'companyOptional': 'Company / Contractor Name (Optional)',
+      'projectType': 'Project Type',
+      'projectTypeResidential': 'Residential Construction',
+      'projectTypeCommercial': 'Commercial & Mixed-Use',
+      'projectTypeInfrastructure': 'Infrastructure & Civil Works',
+      'projectTypeRenovation': 'Renovation & Interior Fit-Out',
+      'projectTypeOther': 'Other Industrial Project',
+      'quantityScale': 'Estimated Quantity / Scale (e.g., 500 Quintals, 20 Tons)',
+      'preferredContactMethod': 'Preferred Contact Channel',
+      'contactPhone': 'Direct Phone Call',
+      'contactEmail': 'Email with Formal PDF Quote',
+      'contactTelegram': 'Telegram / WhatsApp',
+      'additionalDetails': 'Specific Materials List / Details',
+      'sendQuoteRequest': 'Send Quote Request',
+      'quoteSuccessTitle': 'Quote Request Received!',
+      'quoteSuccessDesc':
+          'Thanks — your request is in. Reference number: #{id}. Our sales engineer will review your requirements and reach out shortly.',
+      'quoteNewRequest': 'Submit Another Request',
+
+      // Contact
+      'contactTitle': 'Get in Touch',
+      'contactIntro':
+          'Have a question or need assistance with high-volume ordering? Reach out to our specialized construction sales desk.',
+      'sendMessage': 'Send Message',
+      'messageSent': 'Message sent successfully! We will get back to you shortly.',
+      'message': 'Your Message / Inquiry',
+      'mainHeadquarters': 'Main Headquarters',
+      'hqAddress': 'Bole Road, Mega Building 4th Floor, Addis Ababa, Ethiopia',
+      'directHotline': 'Direct Hotline: +251 911 234 567 / +251 116 630 000',
+      'dispatchEmail': 'Email: sales@ethiopremiumtrading.com',
+      'workingHours': 'Hours: Mon – Sat 8:00 AM – 6:00 PM (EAT)',
+
+      // FAQ
+      'faqTitle': 'Frequently Asked Questions',
+      'faqSubtitle':
+          'Everything you need to know about purchasing, delivery logistics, standards, and payment terms.',
+      'faqTopicOrdering': 'Ordering & Minimums',
+      'faqTopicDelivery': 'Delivery & Logistics',
+      'faqTopicPayment': 'Payment & Chapa Security',
+
+      // Branches
+      'branchesTitle': 'Our Branches & Distribution Yards',
+      'branchesSubtitle':
+          'Conveniently located yards across Addis Ababa and key regions for rapid site dispatch.',
+      'branchBole': 'Bole Central Showroom',
+      'branchMerkato': 'Merkato Commercial Supply Hub',
+      'branchKality': 'Kality Heavy Depot & Steel Yard',
+      'branchHawassa': 'Hawassa Regional Depot',
+
+      // Legal & Footer
+      'termsOfService': 'Terms of Service',
+      'privacyPolicy': 'Privacy Policy',
+      'allRightsReserved': 'All rights reserved.',
+      'copyrightYear': '© 2026 Ethio Premium Trading S.C.',
+      'appDownloadTitle': 'Get the Ethio Premium Mobile App',
+      'appDownloadSubtitle': 'Order construction materials directly to your site from your phone.',
+      'playStore': 'Google Play Store',
+      'appStore': 'Apple App Store',
+    },
+    'am': {
+      // Brand
+      'appName': 'ኢትዮ ፕሪሚየም ትሬዲንግ',
+      'appTagline': 'ጥራት ያላቸው የኮንስትራክሽን ዕቃዎች፣ በታማኝነት እስከ ቦታዎ',
+      'companyLocation': 'አዲስ አበባ፣ ኢትዮጵያ',
+
+      // Navigation
+      'navHome': 'ዋና ገጽ',
+      'navProducts': 'ምርቶች',
+      'navAbout': 'ስለ እኛ',
+      'navQuote': 'ዋጋ ጠይቅ',
+      'navBranches': 'ቅርንጫፎች',
+      'navFaq': 'ተደጋጋሚ ጥያቄዎች',
+      'navContact': 'ያግኙን',
+      'navCart': 'ጋሪ',
+      'navCheckout': 'ክፍያ ፈጽም',
+      'search': 'ፈልግ',
+      'searchPlaceholder': 'ሲሚንቶ፣ ብረት፣ የማጠናቀቂያ ዕቃዎች ይፈልጉ...',
+
+      // Hero
+      'heroHeadline': 'ጥራት ያላቸው የኮንስትራክሽን ዕቃዎች፣ በታማኝነት እስከ ቦታዎ።',
+      'heroSubhead':
+          'ከሲሚንቶ እስከ ብረት፣ ለግንባታዎ የሚያስፈልጉትን በሙሉ ከታማኝ አቅራቢ በአስተማማኝ ሁኔታ ያግኙ።',
+      'ctaBrowseProducts': 'ምርቶችን ይመልከቱ',
+      'ctaRequestQuote': 'ዋጋ ይጠይቁ',
+      'trustBadgeProjects': 'ከ5,000+ በላይ ፕሮጀክቶች',
+      'trustBadgeGuarantee': '100% የተረጋገጠ ጥራት',
+      'trustBadgeFastSite': 'ቀጥታ ወደ ግንባታ ሳይት',
+
+      // Value Props
+      'valuePropsTitle': 'ለምን ኢትዮ ፕሪሚየምን ይመርጣሉ?',
+      'vp1Title': 'ከፍተኛ ጥራት',
+      'vp1Desc':
+          'እያንዳንዱ የኮንስትራክሽን ግብዓት ወደ ሳይትዎ ከመድረሱ በፊት ጥብቅ የጥራት ደረጃና ፍተሻን ያልፋል።',
+      'vp2Title': 'ፈጣን አቅርቦት',
+      'vp2Desc':
+          'የግንባታ ስራዎ ሳይስተጓጎል በሚፈልጉበት ሰዓትና ቦታ ፈጣን የማጓጓዣ አገልግሎት እንሰጣለን።',
+      'vp3Title': 'በግንበኞች የታመነ',
+      'vp3Desc':
+          'በአዲስ አበባና በመላው ኢትዮጵያ የሚገኙ ታላላቅ ኮንትራክተሮችና ግንበኞች የታመነ አጋር።',
+      'vp4Title': 'ተመጣጣኝና ግልጽ ዋጋ',
+      'vp4Desc':
+          'ቀጥታ ከፋብሪካ በጥቅል ዋጋ የሚቀርብ፣ ያለ ምንም ተጨማሪ ድብቅ ክፍያዎች።',
+
+      // Categories
+      'shopByCategory': 'በምድብ ይመልከቱ',
+      'categorySubtitle': 'ለማንኛውም አይነት የግንባታ ስራ የሚሆኑ ደረጃቸውን የጠበቁ ግብዓቶች።',
+      'catAll': 'ሁሉም ምድቦች',
+      'catCement': 'ሲሚንቶና ኮንክሪት',
+      'catSteel': 'ብረትና ቆርቆሮ',
+      'catTools': 'መሣሪያዎችና ማሽኖች',
+      'catFinishing': 'የማጠናቀቂያ ዕቃዎች',
+      'catPlumbing': 'የቧንቧና ኤሌክትሪክ ዕቃዎች',
+
+      // Featured Products
+      'popularThisMonth': 'ተወዳጅ የዚህ ወር ምርቶች',
+      'popularSubtitle': 'በአዲስ አበባ በብዛት እየተመረጡ ያሉ ጥራት ያላቸው የግንባታ ዕቃዎች።',
+      'addToCart': 'ወደ ጋሪ ጨምር',
+      'viewDetails': 'ዝርዝር እይ',
+      'unitEtb': 'ብር',
+      'inStock': 'በመጋዘን አለ',
+      'outOfStock': 'በትዕዛዝ የሚገባ',
+
+      // About Teaser
+      'aboutTeaserTitle': 'ስለ ኢትዮ ፕሪሚየም ትሬዲንግ',
+      'aboutTeaserText':
+          'ኢትዮ ፕሪሚየም ትሬዲንግ በመላው ኢትዮጵያ ለሚገኙ ኮንትራክተሮች፣ ገንቢዎችና አልሚዎች አስተማማኝና ጥራት ያላቸው የግንባታ ዕቃዎችን በቀጥታ ከዋና አምራቾች ያቀርባል።',
+      'aboutLearnMore': 'ስለ ድርጅታችን ተጨማሪ ያንብቡ',
+
+      // CTA Banner
+      'bannerTitle': 'ትልቅ ፕሮጀክት አለዎት?',
+      'bannerSubtitle':
+          'ለፕሮጀክትዎ የሚሆን የጅምላ ዋጋ ዝርዝር በልዩ ቅናሽ ያግኙ — ያለ ምንም ቅድመ ግዴታ።',
+      'bannerCta': 'ዋጋ ጠይቅ',
+
+      // Product Catalog
+      'catalogHeader': 'ምርቶቻችን',
+      'catalogIntro':
+          'የሙሉ የግንባታ ዕቃዎች ዝርዝራችንን ይመልከቱ — በምድብ፣ በዋጋና በዓይነት ይፈልጉ።',
+      'catalogEmpty': 'በፍለጋዎ የተገኘ ምርት የለም። እባክዎ ፍለጋዎን ይቀይሩ።',
+      'clearFilters': 'ማጣሪያውን አጽዳ',
+      'filterByCategory': 'ምድብ',
+      'filterByPrice': 'የዋጋ ክልል (ብር)',
+      'sortBy': 'ደርድር በ',
+      'sortFeatured': 'ተወዳጅና ተመራጭ',
+      'sortPriceAsc': 'ዋጋ፡ ከዝቅተኛ ወደ ከፍተኛ',
+      'sortPriceDesc': 'ዋጋ፡ ከከፍተኛ ወደ ዝቅተኛ',
+      'sortRating': 'ከፍተኛ ደረጃ የተሰጠው',
+      'showingResults': '{count} የግንባታ ዕቃዎች ተገኝተዋል',
+
+      // Product Detail
+      'breadcrumbHome': 'ዋና ገጽ',
+      'breadcrumbProducts': 'ምርቶች',
+      'requestBulkQuote': 'የጅምላ ዋጋ ጠይቅ',
+      'specifications': 'ቴክኒካዊ መረጃዎች',
+      'specMaterial': 'የዕቃው ጥንቅር',
+      'specGrade': 'ደረጃና ስታንዳርድ',
+      'specDimensions': 'ልኬትና መጠን',
+      'specWeight': 'ክብደት',
+      'specOrigin': 'አምራች / ሀገር',
+      'specPackaging': 'የማሸጊያ ሁኔታ',
+      'customerReviews': 'የደንበኞች አስተያየትና ደረጃ',
+      'writeReview': 'አስተያየት ይጻፉ',
+      'relatedProducts': 'ተዛማጅ የግንባታ ዕቃዎች',
+      'qty': 'ብዛት',
+
+      // Cart
+      'cartTitle': 'የግዢ ጋሪ',
+      'cartEmpty': 'የግዢ ጋሪዎ ባዶ ነው። ምርቶችን መርጠው ይጀምሩ።',
+      'continueShopping': 'ግዢዎን ይቀጥሉ',
+      'orderSummary': 'የትዕዛዝ ማጠቃለያ',
+      'subtotal': 'ድምር',
+      'estimatedVat': 'ተ.እ.ታ (15%)',
+      'siteDelivery': 'የትራንስፖርት ክፍያ',
+      'freeOverThreshold': 'በክፍያ ወቅት የሚሰላ',
+      'total': 'አጠቃላይ ድምር',
+      'proceedToCheckout': 'ክፍያ ፈጽም',
+      'clearCart': 'ጋሪውን ባዶ አድርግ',
+      'itemRemoved': 'ዕቃው ከጋሪ ተወግዷል',
+
+      // Checkout & Chapa Payment
+      'checkoutTitle': 'ክፍያና ማጓጓዣ ዝርዝር',
+      'deliveryDetails': '1. የመላኪያና አድራሻ መረጃ',
+      'fullName': 'ሙሉ ስም',
+      'phoneNumber': 'ስልክ ቁጥር (ለምሳሌ 0911223344)',
+      'emailAddress': 'ኢሜይል',
+      'deliveryAddress': 'የሳይት አድራሻ / ሰፈር / የመንገድ ስም',
+      'city': 'ከተማ / ክፍለ ከተማ',
+      'deliveryNotes': 'የማውረጃ ማስታወሻ (አስፈላጊ ከሆነ)',
+      'paymentMethod': '2. የክፍያ አማራጭ (ቻፓ - Chapa)',
+      'chapaDescription':
+          'በቴሌብር፣ በሲቢኢ ብር (CBE Birr)፣ አዋሽ ብር ወይም በባንክ ካርድ በቻፓ በኩል ክፍያዎን በደህንነት ይፈጽሙ።',
+      'payWithChapa': 'በቻፓ ይክፈሉ',
+      'processingPayment': 'ክፍያ በመፈጸም ላይ...',
+      'orderConfirmed': 'ትዕዛዝዎ ተረጋግጧል!',
+      'orderThankYou':
+          'እናመሰግናለን! ዕቃውን ወደ ግንባታ ሳይትዎ ለማድረስ የሎጂስቲክስ ክፍላችን በቅርቡ ይደውልልዎታል።',
+      'orderNumber': 'የትዕዛዝ መለያ ቁጥር',
+      'paymentRef': 'የቻፓ ክፍያ መለያ',
+      'downloadReceipt': 'ደረሰኝ አውርድ',
+
+      // Request a Quote
+      'quoteTitle': 'የፕሮጀክት ዋጋ መጠየቂያ ቅጽ',
+      'quoteIntro':
+          'ስለ ግንባታ ፕሮጀክትዎ የሚያስፈልጉ ግብዓቶችን ይንገሩን። የባለሙያ ቡድናችን ዝርዝር የዋጋ ስሌት አዘጋጅቶ ያቀርብልዎታል።',
+      'companyOptional': 'የድርጅት / ኮንትራክተር ስም (አማራጭ)',
+      'projectType': 'የፕሮጀክት ዓይነት',
+      'projectTypeResidential': 'የመኖሪያ ቤት ግንባታ',
+      'projectTypeCommercial': 'የንግድና የቢሮ ሕንፃ',
+      'projectTypeInfrastructure': 'የመንገድና መሰረተ-ልማት ስራ',
+      'projectTypeRenovation': 'የእድሳትና ማጠናቀቂያ ስራ',
+      'projectTypeOther': 'ሌላ የኢንዱስትሪ ፕሮጀክት',
+      'quantityScale': 'የሚገመተው መጠን (ለምሳሌ 500 ኩንታል፣ 20 ቶን)',
+      'preferredContactMethod': 'የመገናኛ ምርጫ',
+      'contactPhone': 'በቀጥታ በስልክ',
+      'contactEmail': 'በኢሜይል ከዝርዝር ሰነድ ጋር',
+      'contactTelegram': 'በቴሌግራም / ዋትስአፕ',
+      'additionalDetails': 'ተጨማሪ ማብራሪያ ወይም የዕቃዎች ዝርዝር',
+      'sendQuoteRequest': 'ዋጋ ጠይቅ',
+      'quoteSuccessTitle': 'ጥያቄዎ ደርሶናል!',
+      'quoteSuccessDesc':
+          'እናመሰግናለን! ጥያቄዎ በተሳካ ሁኔታ ተመዝግቧል። መለያ ቁጥር: #{id}። የሽያጭ መሀንዲሶቻችን በአጭር ጊዜ ውስጥ ይገናኙዎታል።',
+      'quoteNewRequest': 'ሌላ ዋጋ መጠየቂያ ላክ',
+
+      // Contact
+      'contactTitle': 'ያግኙን',
+      'contactIntro':
+          'ማንኛውም ጥያቄ ካለዎት ወይም ለትላልቅ ትዕዛዞች ድጋፍ ከፈለጉ የሽያጭ ክፍላችንን በቀላሉ ያግኙ።',
+      'sendMessage': 'መልእክት ላክ',
+      'messageSent': 'መልእክትዎ በተሳካ ሁኔታ ተልኳል! በቅርቡ ምላሽ እንሰጣለን።',
+      'message': 'የእርስዎ መልእክት / ጥያቄ',
+      'mainHeadquarters': 'ዋና መሥሪያ ቤት',
+      'hqAddress': 'ቦሌ መንገድ፣ ሜጋ ሕንፃ 4ኛ ፎቅ፣ አዲስ አበባ፣ ኢትዮጵያ',
+      'directHotline': 'የቀጥታ ስልክ፡ +251 911 234 567 / +251 116 630 000',
+      'dispatchEmail': 'ኢሜይል፡ sales@ethiopremiumtrading.com',
+      'workingHours': 'የስራ ሰዓት፡ ሰኞ – ቅዳሜ ከጠዋቱ 2:00 – ማታ 12:00',
+
+      // FAQ
+      'faqTitle': 'ተደጋጋሚ ጥያቄዎች',
+      'faqSubtitle': 'ስለ ትዕዛዝ፣ ማጓጓዣ፣ ጥራትና የክፍያ ሁኔታ የተለመዱ ጥያቄዎችና ምላሾች።',
+      'faqTopicOrdering': 'ስለ ትዕዛዝ አሰጣጥ',
+      'faqTopicDelivery': 'ስለ ማጓጓዣና አቅርቦት',
+      'faqTopicPayment': 'ስለ ቻፓ ክፍያና ደህንነት',
+
+      // Branches
+      'branchesTitle': 'ቅርንጫፎቻችንና መጋዘኖች',
+      'branchesSubtitle': 'በአዲስ አበባና በዋና ዋና ከተሞች ለሳይትዎ ቅርብ የሆኑ የመጋዘን ማዕከላት።',
+      'branchBole': 'ቦሌ ማዕከላዊ ሾውሩም',
+      'branchMerkato': 'መርካቶ የጅምላ ማዕከል',
+      'branchKality': 'ቃሊቲ የብረትና ሲሚንቶ ዋና ዴፖ',
+      'branchHawassa': 'ሀዋሳ ቀጣናዊ ዲስትሪቢዩሽን',
+
+      // Legal & Footer
+      'termsOfService': 'የአገልግሎት ውል',
+      'privacyPolicy': 'የግላዊነት ፖሊሲ',
+      'allRightsReserved': 'መብቱ በህግ የተጠበቀ ነው።',
+      'copyrightYear': '© 2026 ኢትዮ ፕሪሚየም ትሬዲንግ አ.ማ.',
+      'appDownloadTitle': 'የኢትዮ ፕሪሚየም የሞባይል መተግበሪያን ያውርዱ',
+      'appDownloadSubtitle': 'የግንባታ ዕቃዎችን በቀጥታ ከስልክዎ ወደ ሳይትዎ ያዝዙ።',
+      'playStore': 'ጉግል ፕሌይ ስቶር',
+      'appStore': 'አፕል አፕ ስቶር',
+    },
+  };
+
+  static String get(String key, String langCode, {Map<String, String>? params}) {
+    final lang = _localizedValues.containsKey(langCode) ? langCode : 'en';
+    var text = _localizedValues[lang]?[key] ?? _localizedValues['en']?[key] ?? key;
+    if (params != null) {
+      params.forEach((k, v) {
+        text = text.replaceAll('{$k}', v);
+      });
+    }
+    return text;
+  }
+}

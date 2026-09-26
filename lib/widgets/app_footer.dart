@@ -1,0 +1,379 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../core/constants/app_colors.dart';
+import '../core/theme/app_theme.dart';
+import '../providers/app_state.dart';
+
+class AppFooter extends StatelessWidget {
+  const AppFooter({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final appState = context.watch<AppState>();
+    final isDark = appState.isDarkMode;
+    final isAm = appState.isAmharic;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isDesktop = screenWidth >= 900;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkSurface : const Color(0xFFEEEEEE),
+        border: Border(
+          top: BorderSide(
+            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+          ),
+        ),
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: screenWidth > 1200 ? 60 : 24,
+        vertical: 50,
+      ),
+      child: Column(
+        children: [
+          // 4-Column Grid on Desktop, Stack on Mobile
+          isDesktop
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 3, child: _brandCol(context, isDark, isAm, appState)),
+                    const SizedBox(width: 40),
+                    Expanded(flex: 2, child: _quickLinksCol(context, isDark, isAm, appState)),
+                    const SizedBox(width: 40),
+                    Expanded(flex: 2, child: _categoriesCol(context, isDark, isAm, appState)),
+                    const SizedBox(width: 40),
+                    Expanded(flex: 3, child: _paymentAndAppCol(context, isDark, isAm, appState)),
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _brandCol(context, isDark, isAm, appState),
+                    const SizedBox(height: 32),
+                    _quickLinksCol(context, isDark, isAm, appState),
+                    const SizedBox(height: 32),
+                    _categoriesCol(context, isDark, isAm, appState),
+                    const SizedBox(height: 32),
+                    _paymentAndAppCol(context, isDark, isAm, appState),
+                  ],
+                ),
+
+          const SizedBox(height: 40),
+          Divider(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+          const SizedBox(height: 24),
+
+          // Bottom Bar
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  appState.tr('copyrightYear'),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  InkWell(
+                    onTap: () => Navigator.of(context).pushNamed('/legal'),
+                    child: Text(
+                      appState.tr('privacyPolicy'),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  InkWell(
+                    onTap: () => Navigator.of(context).pushNamed('/legal'),
+                    child: Text(
+                      appState.tr('termsOfService'),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _brandCol(BuildContext context, bool isDark, bool isAm, AppState appState) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 32,
+              height: 32,
+              color: AppColors.redPrimary,
+              child: Center(
+                child: Text(
+                  'EPT',
+                  style: AppTheme.headingFont(
+                    context,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.pureWhite,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              isAm ? 'ኢትዮ ፕሪሚየም ትሬዲንግ' : 'ETHIO PREMIUM TRADING',
+              style: AppTheme.headingFont(
+                context,
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                isAmharic: isAm,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Text(
+          appState.tr('aboutTeaserText'),
+          style: TextStyle(
+            fontSize: 13,
+            height: 1.6,
+            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            const Icon(Icons.location_on, size: 16, color: AppColors.redPrimary),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                appState.tr('hqAddress'),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            const Icon(Icons.phone, size: 16, color: AppColors.redPrimary),
+            const SizedBox(width: 8),
+            Text(
+              '+251 911 234 567 / +251 116 630 000',
+              style: TextStyle(
+                fontSize: 12,
+                color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _quickLinksCol(BuildContext context, bool isDark, bool isAm, AppState appState) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          isAm ? 'ፈጣን ማውጫ' : 'QUICK LINKS',
+          style: AppTheme.headingFont(
+            context,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.1,
+            color: AppColors.redPrimary,
+          ),
+        ),
+        const SizedBox(height: 16),
+        _footerLink(context, '/', appState.tr('navHome'), isDark),
+        _footerLink(context, '/products', appState.tr('navProducts'), isDark),
+        _footerLink(context, '/quote', appState.tr('navQuote'), isDark),
+        _footerLink(context, '/branches', appState.tr('navBranches'), isDark),
+        _footerLink(context, '/about', appState.tr('navAbout'), isDark),
+        _footerLink(context, '/faq', appState.tr('navFaq'), isDark),
+        _footerLink(context, '/contact', appState.tr('navContact'), isDark),
+      ],
+    );
+  }
+
+  Widget _categoriesCol(BuildContext context, bool isDark, bool isAm, AppState appState) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          isAm ? 'የምርት ምድቦች' : 'CATEGORIES',
+          style: AppTheme.headingFont(
+            context,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.1,
+            color: AppColors.redPrimary,
+          ),
+        ),
+        const SizedBox(height: 16),
+        _categoryLink(context, 'cement', appState.tr('catCement'), isDark),
+        _categoryLink(context, 'steel', appState.tr('catSteel'), isDark),
+        _categoryLink(context, 'finishing', appState.tr('catFinishing'), isDark),
+        _categoryLink(context, 'tools', appState.tr('catTools'), isDark),
+        _categoryLink(context, 'plumbing', appState.tr('catPlumbing'), isDark),
+      ],
+    );
+  }
+
+  Widget _paymentAndAppCol(BuildContext context, bool isDark, bool isAm, AppState appState) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          isAm ? 'ደህንነቱ የተጠበቀ ክፍያ' : 'CHAPA SECURED PAYMENTS',
+          style: AppTheme.headingFont(
+            context,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.1,
+            color: AppColors.redPrimary,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          isAm
+              ? 'በቻፓ በኩል በቴሌብር፣ በሲቢኢ ብርና በካርድ ክፍያዎን በደህንነት ይፈጽሙ።'
+              : 'Direct checkout integration powered by Chapa: Telebirr, CBE Birr, Awash Birr, & Bank Cards.',
+          style: TextStyle(
+            fontSize: 12,
+            height: 1.5,
+            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _partnerBadge('CHAPA', AppColors.chapaGreen),
+            _partnerBadge('Telebirr', AppColors.telebirrBlue),
+            _partnerBadge('CBE Birr', AppColors.cbeBirrPurple),
+            _partnerBadge('Visa / MC', Colors.blueGrey),
+          ],
+        ),
+        const SizedBox(height: 24),
+        Text(
+          isAm ? 'የሞባይል መተግበሪያ' : 'MOBILE APP (ANDROID / IOS)',
+          style: AppTheme.headingFont(
+            context,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.1,
+            color: AppColors.redPrimary,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.darkCard : AppColors.lightSurface,
+            border: Border.all(color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.shop, color: AppColors.redPrimary, size: 20),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'DOWNLOAD ON',
+                    style: TextStyle(
+                      fontSize: 8,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                    ),
+                  ),
+                  Text(
+                    'Google Play Store',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _partnerBadge(String label, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.15),
+        border: Border.all(color: color.withOpacity(0.5)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: color,
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+
+  Widget _footerLink(BuildContext context, String route, String label, bool isDark) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: InkWell(
+        onTap: () => Navigator.of(context).pushReplacementNamed(route),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 13,
+            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _categoryLink(BuildContext context, String catId, String label, bool isDark) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: InkWell(
+        onTap: () {
+          final state = context.read<AppState>();
+          state.setSelectedCategory(catId);
+          Navigator.of(context).pushReplacementNamed('/products');
+        },
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 13,
+            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+}

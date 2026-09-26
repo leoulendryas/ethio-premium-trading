@@ -1,0 +1,132 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../core/constants/app_colors.dart';
+import '../core/theme/app_theme.dart';
+import '../providers/app_state.dart';
+import '../widgets/app_drawer.dart';
+import '../widgets/app_footer.dart';
+import '../widgets/app_header.dart';
+import '../widgets/section_heading.dart';
+
+class LegalScreen extends StatelessWidget {
+  const LegalScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final appState = context.watch<AppState>();
+    final isDark = appState.isDarkMode;
+    final isAm = appState.isAmharic;
+    final screenWidth = MediaQuery.of(context).size.width;
+
+    return Scaffold(
+      appBar: const AppHeader(activeRoute: '/legal'),
+      endDrawer: const AppDrawer(activeRoute: '/legal'),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+              padding: EdgeInsets.symmetric(
+                horizontal: screenWidth > 1200 ? 60 : 24,
+                vertical: 40,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 900),
+                  child: Text(
+                    isAm ? 'ሕጋዊ መረጃዎችና የአገልግሎት ውል' : 'Legal & Terms of Service',
+                    style: AppTheme.headingFont(
+                      context,
+                      fontSize: 34,
+                      fontWeight: FontWeight.w900,
+                      isAmharic: isAm,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: screenWidth > 1200 ? 60 : 20,
+                vertical: 40,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 900),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SectionHeading(
+                        title: appState.tr('termsOfService'),
+                        isAmharic: isAm,
+                        isDark: isDark,
+                      ),
+                      _legalBlock(
+                        context,
+                        title: isAm ? '1. የትዕዛዝ ማረጋገጫና አቅርቦት' : '1. Order Acceptance & Site Delivery',
+                        content: isAm
+                            ? 'በኢትዮ ፕሪሚየም ትሬዲንግ በኩል የሚደረጉ ትዕዛዞች በሙሉ በቻፓ በኩል የተረጋገጠ ክፍያ ከተፈጸመ በኋላ ወይም በጽሑፍ የተረጋገጠ የፕሮፎርማ ስምምነት ሲኖር ተግባራዊ ይሆናሉ። የሳይት አድራሻና የመኪና መግቢያ ምቹነት በደንበኛው መረጋገጥ አለበት።'
+                            : 'All orders submitted through Ethio Premium Trading are processed upon confirmed payment verification through Chapa or authorized commercial credit agreements. Customers are responsible for ensuring jobsite accessibility for 20 to 40-ton multi-axle freight vehicles.',
+                        isDark: isDark,
+                      ),
+                      _legalBlock(
+                        context,
+                        title: isAm ? '2. የጥራት ደረጃና የፍተሻ መብት' : '2. Quality Guarantee & Inspection Rights',
+                        content: isAm
+                            ? 'ሁሉም የሕንፃ ብረቶችና ሲሚንቶዎች የኢትዮጵያ ደረጃዎች ኤጀንሲ ሰርተፊኬት ይዘው ይቀርባሉ። ደንበኞች ዕቃው ሳይት ላይ ከመራገፉ በፊት ናሙና ወስደው የመፈተሽ ሙሉ መብት አላቸው።'
+                            : 'All structural rebar and cements are certified by the Ethiopian Conformity Assessment Enterprise (ECAE). Site engineers reserve the right to inspect factory batch tags and collect cylinder crush test samples upon truck arrival.',
+                        isDark: isDark,
+                      ),
+                      const SizedBox(height: 32),
+                      SectionHeading(
+                        title: appState.tr('privacyPolicy'),
+                        isAmharic: isAm,
+                        isDark: isDark,
+                      ),
+                      _legalBlock(
+                        context,
+                        title: isAm ? '3. የደንበኞች መረጃ ጥበቃ' : '3. Customer Data & Privacy',
+                        content: isAm
+                            ? 'የደንበኞች ስልክ፣ ኢሜይልና የሳይት አድራሻ ለትዕዛዝ ማጓጓዣና ለሂሳብ ደረሰኝ አገልግሎት ብቻ የሚውል ሲሆን ለሶስተኛ ወገን አይተላለፍም። የክፍያ መረጃዎች በቻፓ የደህንነት ስርዓት የተጠበቁ ናቸው።'
+                            : 'Ethio Premium Trading values commercial client confidentiality. Contact information and site addresses are strictly used for delivery coordination, invoicing, and order status updates. Payment details are handled by PCI-DSS compliant Chapa gateways.',
+                        isDark: isDark,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const AppFooter(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _legalBlock(BuildContext context, {required String title, required String content, required bool isDark}) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.lightCard,
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 10),
+          Text(
+            content,
+            style: TextStyle(
+              fontSize: 14,
+              height: 1.6,
+              color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

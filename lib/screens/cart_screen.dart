@@ -1,0 +1,361 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import '../core/constants/app_colors.dart';
+import '../core/theme/app_theme.dart';
+import '../providers/app_state.dart';
+import '../widgets/app_drawer.dart';
+import '../widgets/app_footer.dart';
+import '../widgets/app_header.dart';
+
+class CartScreen extends StatelessWidget {
+  const CartScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final appState = context.watch<AppState>();
+    final isDark = appState.isDarkMode;
+    final isAm = appState.isAmharic;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isDesktop = screenWidth >= 1024;
+    final currencyFormatter = NumberFormat('#,##0.00', 'en_US');
+
+    return Scaffold(
+      appBar: const AppHeader(activeRoute: '/cart'),
+      endDrawer: const AppDrawer(activeRoute: '/cart'),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // Header
+            Container(
+              width: double.infinity,
+              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+              padding: EdgeInsets.symmetric(
+                horizontal: screenWidth > 1200 ? 60 : 24,
+                vertical: 40,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1200),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        appState.tr('cartTitle'),
+                        style: AppTheme.headingFont(
+                          context,
+                          fontSize: 32,
+                          fontWeight: FontWeight.w900,
+                          isAmharic: isAm,
+                        ),
+                      ),
+                      if (appState.cartItems.isNotEmpty)
+                        TextButton.icon(
+                          onPressed: () => appState.clearCart(),
+                          icon: const Icon(Icons.delete_outline, size: 16),
+                          label: Text(appState.tr('clearCart')),
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.redAccent,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // Content
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: screenWidth > 1200 ? 60 : 20,
+                vertical: 40,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1200),
+                  child: appState.cartItems.isEmpty
+                      ? _emptyCart(context, appState, isDark)
+                      : isDesktop
+                          ? Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Left: Cart Line Items
+                                Expanded(
+                                  flex: 7,
+                                  child: _cartItemsList(context, appState, isDark, currencyFormatter),
+                                ),
+                                const SizedBox(width: 40),
+                                // Right: Order Summary Card
+                                Expanded(
+                                  flex: 4,
+                                  child: _orderSummaryCard(context, appState, isDark, currencyFormatter),
+                                ),
+                              ],
+                            )
+                          : Column(
+                              children: [
+                                _cartItemsList(context, appState, isDark, currencyFormatter),
+                                const SizedBox(height: 32),
+                                _orderSummaryCard(context, appState, isDark, currencyFormatter),
+                              ],
+                            ),
+                ),
+              ),
+            ),
+
+            const AppFooter(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _emptyCart(BuildContext context, AppState appState, bool isDark) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(60),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.lightCard,
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+      ),
+      child: Column(
+        children: [
+          const Icon(Icons.shopping_bag_outlined, size: 64, color: AppColors.redPrimary),
+          const SizedBox(height: 20),
+          Text(
+            appState.tr('cartEmpty'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 28),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pushReplacementNamed('/products'),
+            child: Text(appState.tr('continueShopping')),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _cartItemsList(
+    BuildContext context,
+    AppState appState,
+    bool isDark,
+    NumberFormat formatter,
+  ) {
+    return Column(
+      children: appState.cartItems.map((item) {
+        final p = item.product;
+
+        return Container(
+          margin: const EdgeInsets.only(bottom: 16),
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.darkCard : AppColors.lightCard,
+            border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // Product Thumbnail
+              Container(
+                width: 90,
+                height: 90,
+                decoration: BoxDecoration(
+                  border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                ),
+                child: Image.network(
+                  p.imageUrl,
+                  fit: BoxFit.cover,
+                  errorBuilder: (ctx, err, stack) => const Icon(Icons.construction, size: 28),
+                ),
+              ),
+              const SizedBox(width: 18),
+
+              // Title and Price
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      p.getName(appState.currentLanguage),
+                      style: AppTheme.headingFont(
+                        context,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${formatter.format(p.priceEtb)} ${appState.tr('unitEtb')} / ${p.getUnit(appState.currentLanguage)}',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppColors.redPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+
+                    // Quantity Steppers
+                    Row(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                icon: const Icon(Icons.remove, size: 14),
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                                onPressed: () => appState.updateQuantity(p.id, -1),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 10),
+                                child: Text(
+                                  '${item.quantity}',
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.add, size: 14),
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                                onPressed: () => appState.updateQuantity(p.id, 1),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline, size: 18, color: Colors.grey),
+                          onPressed: () => appState.removeFromCart(p.id),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              // Line Total
+              Text(
+                '${formatter.format(item.totalPrice)} ETB',
+                style: AppTheme.headingFont(
+                  context,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w900,
+                  color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                ),
+              ),
+            ],
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget _orderSummaryCard(
+    BuildContext context,
+    AppState appState,
+    bool isDark,
+    NumberFormat formatter,
+  ) {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.lightCard,
+        border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            appState.tr('orderSummary'),
+            style: AppTheme.headingFont(
+              context,
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 20),
+          _summaryRow(appState.tr('subtotal'), '${formatter.format(appState.subtotal)} ETB', isDark),
+          const SizedBox(height: 12),
+          _summaryRow(appState.tr('estimatedVat'), '${formatter.format(appState.vat)} ETB', isDark),
+          const SizedBox(height: 12),
+          _summaryRow(
+            appState.tr('siteDelivery'),
+            appState.deliveryFee == 0
+                ? (appState.isAmharic ? 'ነጻ ማድረሻ' : 'FREE (Over 200k ETB)')
+                : '${formatter.format(appState.deliveryFee)} ETB',
+            isDark,
+          ),
+          const SizedBox(height: 20),
+          Divider(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                appState.tr('total'),
+                style: AppTheme.headingFont(
+                  context,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              Text(
+                '${formatter.format(appState.total)} ETB',
+                style: AppTheme.headingFont(
+                  context,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.redPrimary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 28),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pushNamed('/checkout'),
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+            ),
+            child: Text(
+              appState.tr('proceedToCheckout'),
+              style: const TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0.5),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _summaryRow(String label, String value, bool isDark) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 13,
+            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+          ),
+        ),
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+  }
+}
