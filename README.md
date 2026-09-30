@@ -27,17 +27,18 @@
 ## 🎨 2. Brand & Visual Design System
 
 - **Palette:**
-  - **Black (`#0A0A0A`):** Dark mode background, high-contrast base.
-  - **Deep Surface (`#161616`):** Cards, modals, and container surfaces.
-  - **Border Dark (`#262626`):** Architectural boundary lines.
-  - **Red Primary (`#D7263D`):** Accent CTAs, active badges, status indicators.
+  - **Black (`#000000`):** Dark mode background, true pitch black base.
+  - **Card Dark Gray (`#1E1E1E`):** Cards, modals, and container surfaces.
+  - **Dark Surface (`#121212`):** Headers, drawers, footers, and subtle background surfaces.
+  - **Border Dark (`#2E2E2E`):** Architectural boundary lines.
+  - **Red Primary (`#FF1800`):** Accent CTAs, active badges, status indicators.
   - **Light Background (`#F6F6F6`):** Clean light mode canvas.
   - **Pure White (`#FFFFFF`):** High readability text and cards.
 - **Shape Language:**
   - **Strictly sharp corners throughout** (`BorderRadius.zero`) matching modern industrial/architectural lines. No rounded cards, buttons, or dialogs.
 - **Typography:**
-  - **Headings:** Clash Display / Syne aesthetic with generous letter tracking.
-  - **Body:** Poppins for clarity and readability.
+  - **Headings & Key Accents:** Space Grotesk with bold architectural presence and clean tracking.
+  - **Body Texts:** Poppins for clarity, balance, and high readability.
   - **Amharic Script:** Noto Sans Ethiopic for complete Ethiopic glyph coverage.
 
 ---

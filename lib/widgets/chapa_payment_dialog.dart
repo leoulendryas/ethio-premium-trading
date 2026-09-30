@@ -330,7 +330,7 @@ class _ChapaPaymentDialogState extends State<ChapaPaymentDialog> {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: isSelected
-              ? badgeColor.withOpacity(0.15)
+              ? badgeColor.withValues(alpha: 0.15)
               : (isDark ? AppColors.darkCard : AppColors.lightBackground),
           border: Border.all(
             color: isSelected ? badgeColor : (isDark ? AppColors.darkBorder : AppColors.lightBorder),

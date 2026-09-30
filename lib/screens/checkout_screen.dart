@@ -355,8 +355,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppColors.chapaGreen.withOpacity(0.12),
-              border: Border.all(color: AppColors.chapaGreen.withOpacity(0.4)),
+              color: AppColors.chapaGreen.withValues(alpha: 0.12),
+              border: Border.all(color: AppColors.chapaGreen.withValues(alpha: 0.4)),
             ),
             child: Row(
               children: [
@@ -488,13 +488,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 13,
-            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 13,
+              color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+            ),
           ),
         ),
+        const SizedBox(width: 8),
         Text(value, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
       ],
     );

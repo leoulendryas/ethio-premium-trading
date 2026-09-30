@@ -184,7 +184,7 @@ class HomeScreen extends StatelessWidget {
                           return Wrap(
                             spacing: 20,
                             runSpacing: 20,
-                            children: ProductRepository.categories.take(4).map((cat) {
+                            children: ProductRepository.categories.map((cat) {
                               return _categoryCard(context, cat, width, isDark, isAm, appState);
                             }).toList(),
                           );
@@ -601,8 +601,8 @@ class HomeScreen extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withOpacity(0.1),
-                    Colors.black.withOpacity(0.85),
+                    AppColors.pureBlack.withValues(alpha: 0.1),
+                    AppColors.pureBlack.withValues(alpha: 0.85),
                   ],
                 ),
               ),

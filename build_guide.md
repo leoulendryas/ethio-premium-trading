@@ -26,9 +26,10 @@ This file is the build spec for this project. Follow it as the source of truth f
 ## 3. Brand & Visual Design System
 - **Tone:** modern, bold, professional, premium/expensive — not playful, not minimal-quiet
 - **Colors:** red / black / white (no exact hex given — suggested starting palette below, adjust once the real logo lands):
-  - Black (backgrounds, dark mode base): `#0A0A0A`
-  - Deep surface (cards/sections on black): `#161616`
-  - Red (accent — CTAs, highlights, motion/animated details, some text): `#D7263D`
+  - Black (backgrounds, dark mode base): `#000000`
+  - Cards & containers (dark gray on black): `#1E1E1E`
+  - Deep surface (headers/footers/drawers): `#121212`
+  - Red (accent — CTAs, highlights, motion/animated details, some text): `#FF1800`
   - White (text on dark, light-mode background): `#FFFFFF`
   - Light-mode surface: `#F6F6F6`
   - Use red boldly, not as a tiny accent — large color blocks are welcome

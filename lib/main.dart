@@ -53,7 +53,7 @@ class EthioPremiumTradingApp extends StatelessWidget {
               builder: (_) => const CatalogScreen(),
             );
           case '/product-detail':
-            final productId = settings.arguments as String? ?? 'p-dangote-opc';
+            final productId = settings.arguments as String? ?? 'p-cement-dangote';
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => ProductDetailScreen(productId: productId),

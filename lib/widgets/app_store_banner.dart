@@ -22,7 +22,7 @@ class _AppStoreBannerState extends State<AppStoreBanner> {
     final isAm = appState.isAmharic;
 
     return Container(
-      color: isDark ? const Color(0xFF161616) : const Color(0xFFEEEEEE),
+      color: isDark ? AppColors.darkSurface : const Color(0xFFEEEEEE),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       child: Row(
         children: [

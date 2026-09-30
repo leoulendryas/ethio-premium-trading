@@ -69,35 +69,38 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isAm ? 'ኢትዮ ፕሪሚየም' : 'ETHIO PREMIUM',
-                      style: AppTheme.headingFont(
-                        context,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
-                        letterSpacing: isAm ? 0 : 0.8,
-                        isAmharic: isAm,
+                if (screenWidth >= 380) ...[
+                  const SizedBox(width: 10),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        isAm ? 'ኢትዮ ፕሪሚየም' : 'ETHIO PREMIUM',
+                        style: AppTheme.headingFont(
+                          context,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                          letterSpacing: isAm ? 0 : 0.8,
+                          isAmharic: isAm,
+                        ),
                       ),
-                    ),
-                    Text(
-                      isAm ? 'ትሬዲንግ · የኮንስትራክሽን ዕቃዎች' : 'TRADING · CONSTRUCTION MATERIALS',
-                      style: AppTheme.bodyFont(
-                        context,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.redPrimary,
-                        letterSpacing: 1.2,
-                        isAmharic: isAm,
-                      ),
-                    ),
-                  ],
-                ),
+                      if (screenWidth >= 640)
+                        Text(
+                          isAm ? 'ትሬዲንግ · የኮንስትራክሽን ዕቃዎች' : 'TRADING · CONSTRUCTION MATERIALS',
+                          style: AppTheme.bodyFont(
+                            context,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.redPrimary,
+                            letterSpacing: 1.2,
+                            isAmharic: isAm,
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),

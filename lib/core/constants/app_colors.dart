@@ -6,26 +6,26 @@ class AppColors {
   AppColors._();
 
   // Dark Mode Palette (Primary Brand Persona)
-  static const Color darkBackground = Color(0xFF0A0A0A);
-  static const Color darkSurface = Color(0xFF161616);
-  static const Color darkCard = Color(0xFF1C1C1C);
-  static const Color darkBorder = Color(0xFF262626);
-  static const Color darkBorderLight = Color(0xFF383838);
+  static const Color darkBackground = Color(0xFF000000);
+  static const Color darkSurface = Color(0xFF121212);
+  static const Color darkCard = Color(0xFF1E1E1E);
+  static const Color darkBorder = Color(0xFF2E2E2E);
+  static const Color darkBorderLight = Color(0xFF424242);
 
   // Light Mode Palette
   static const Color lightBackground = Color(0xFFF6F6F6);
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightCard = Color(0xFFFFFFFF);
   static const Color lightBorder = Color(0xFFE2E2E2);
-  static const Color lightTextPrimary = Color(0xFF111111);
+  static const Color lightTextPrimary = Color(0xFF000000);
   static const Color lightTextSecondary = Color(0xFF555555);
 
-  // Brand Red Accent
-  static const Color redPrimary = Color(0xFFD7263D);
-  static const Color redHover = Color(0xFFB81D31);
-  static const Color redDark = Color(0xFF8B1221);
-  static const Color redGlow = Color(0x33D7263D);
-  static const Color redSubtle = Color(0x1AD7263D);
+  // Brand Red Accent (#FF1800)
+  static const Color redPrimary = Color(0xFFFF1800);
+  static const Color redHover = Color(0xFFD91400);
+  static const Color redDark = Color(0xFF990E00);
+  static const Color redGlow = Color(0x33FF1800);
+  static const Color redSubtle = Color(0x1AFF1800);
 
   // Neutral Accents
   static const Color pureWhite = Color(0xFFFFFFFF);

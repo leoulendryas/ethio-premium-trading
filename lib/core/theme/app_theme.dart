@@ -23,8 +23,8 @@ class AppTheme {
         height: height ?? 1.3,
       );
     }
-    // Syne / Space Grotesk gives the bold, architectural, Clash Display-like presence
-    return GoogleFonts.syne(
+    // Space Grotesk gives the bold, architectural, modern presence
+    return GoogleFonts.spaceGrotesk(
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
@@ -102,7 +102,7 @@ class AppTheme {
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.zero,
           ),
-          textStyle: GoogleFonts.syne(
+          textStyle: GoogleFonts.spaceGrotesk(
             fontWeight: FontWeight.w700,
             fontSize: 15,
             letterSpacing: 0.5,
@@ -117,7 +117,7 @@ class AppTheme {
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.zero,
           ),
-          textStyle: GoogleFonts.syne(
+          textStyle: GoogleFonts.spaceGrotesk(
             fontWeight: FontWeight.w600,
             fontSize: 15,
           ),
@@ -202,7 +202,7 @@ class AppTheme {
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.zero,
           ),
-          textStyle: GoogleFonts.syne(
+          textStyle: GoogleFonts.spaceGrotesk(
             fontWeight: FontWeight.w700,
             fontSize: 15,
             letterSpacing: 0.5,
@@ -217,7 +217,7 @@ class AppTheme {
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.zero,
           ),
-          textStyle: GoogleFonts.syne(
+          textStyle: GoogleFonts.spaceGrotesk(
             fontWeight: FontWeight.w600,
             fontSize: 15,
           ),

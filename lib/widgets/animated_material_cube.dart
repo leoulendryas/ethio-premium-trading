@@ -66,8 +66,8 @@ class _AnimatedMaterialCubeState extends State<AnimatedMaterialCube>
                     shape: BoxShape.rectangle,
                     gradient: RadialGradient(
                       colors: [
-                        AppColors.redPrimary.withOpacity(0.28),
-                        AppColors.redPrimary.withOpacity(0.05),
+                        AppColors.redPrimary.withValues(alpha: 0.28),
+                        AppColors.redPrimary.withValues(alpha: 0.05),
                         Colors.transparent,
                       ],
                     ),
@@ -86,7 +86,7 @@ class _AnimatedMaterialCubeState extends State<AnimatedMaterialCube>
                     height: 330,
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: AppColors.redPrimary.withOpacity(0.35),
+                        color: AppColors.redPrimary.withValues(alpha: 0.35),
                         width: 1.5,
                       ),
                     ),
@@ -104,19 +104,19 @@ class _AnimatedMaterialCubeState extends State<AnimatedMaterialCube>
                     width: 240,
                     height: 240,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF131313),
+                      color: AppColors.darkSurface,
                       border: Border.all(
                         color: AppColors.redPrimary,
                         width: 2,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.redPrimary.withOpacity(0.3),
+                          color: AppColors.redPrimary.withValues(alpha: 0.3),
                           blurRadius: 30,
                           offset: const Offset(0, 10),
                         ),
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.8),
+                          color: AppColors.pureBlack.withValues(alpha: 0.8),
                           blurRadius: 40,
                           offset: const Offset(0, 20),
                         ),
@@ -212,11 +212,11 @@ class _AnimatedMaterialCubeState extends State<AnimatedMaterialCube>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A).withOpacity(0.92),
-        border: Border.all(color: color.withOpacity(0.6), width: 1.5),
+        color: AppColors.darkCard.withValues(alpha: 0.92),
+        border: Border.all(color: color.withValues(alpha: 0.6), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.5),
+            color: AppColors.pureBlack.withValues(alpha: 0.5),
             blurRadius: 15,
             offset: const Offset(0, 6),
           ),

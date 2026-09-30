@@ -301,7 +301,7 @@ class AboutScreen extends StatelessWidget {
           Container(
             height: 220,
             width: double.infinity,
-            color: isDark ? const Color(0xFF1E1E1E) : Colors.grey.shade300,
+            color: isDark ? AppColors.darkCard : Colors.grey.shade300,
             child: Image.network(
               'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80',
               fit: BoxFit.cover,

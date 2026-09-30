@@ -312,12 +312,10 @@ class _ContactScreenState extends State<ContactScreen> {
           ),
           const SizedBox(height: 16),
 
-          _infoTile(
-            Icons.phone,
-            isAm ? 'የቀጥታ ስልክ' : 'Direct Dispatch Lines',
-            '+251 911 234 567\n+251 116 630 000',
+          _phoneNumbersBlock(
+            isAm ? 'የቀጥታ ስልክ መስመሮች' : 'Direct Dispatch Hotlines',
+            ['0952161601', '0969163200', '0952160103'],
             isDark,
-            onTap: () => _makePhoneCall('+251911234567'),
           ),
           const SizedBox(height: 16),
 
@@ -391,6 +389,55 @@ class _ContactScreenState extends State<ContactScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _phoneNumbersBlock(String title, List<String> numbers, bool isDark) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.phone, size: 20, color: AppColors.redPrimary),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                ),
+              ),
+              const SizedBox(height: 6),
+              ...numbers.map((phone) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: InkWell(
+                    onTap: () => _makePhoneCall(phone),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          phone,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.5,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Icon(Icons.call, size: 14, color: AppColors.redPrimary),
+                      ],
+                    ),
+                  ),
+                );
+              }),
+            ],
+          ),
+        ),
+      ],
     );
   }
 

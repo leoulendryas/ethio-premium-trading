@@ -5,7 +5,7 @@ class AppStrings {
     'en': {
       // Brand
       'appName': 'Ethio Premium Trading',
-      'appTagline': 'Quality Construction Materials, Delivered Right',
+      'appTagline': 'Strength Starts with Quality.',
       'companyLocation': 'Addis Ababa, Ethiopia',
 
       // Navigation
@@ -19,12 +19,12 @@ class AppStrings {
       'navCart': 'Cart',
       'navCheckout': 'Checkout',
       'search': 'Search',
-      'searchPlaceholder': 'Search cement, steel rebar, finishing...',
+      'searchPlaceholder': 'Search EGA, CIS corrugated sheet, tiles, tubolare steel, rebar, cement...',
 
       // Hero
-      'heroHeadline': 'Quality Construction Materials, Delivered Right.',
+      'heroHeadline': 'Strength Starts with Quality.',
       'heroSubhead':
-          'From cement to steel, source everything your project needs — trusted by builders across Ethiopia.',
+          'From EGA, corrugated iron sheets (CIS), and tiles to structural steel (tubolare), rebar, and factory-direct cement — premium certified supplies delivered directly to your job site across Ethiopia.',
       'ctaBrowseProducts': 'Browse Products',
       'ctaRequestQuote': 'Request a Quote',
       'trustBadgeProjects': '5,000+ Projects Supplied',
@@ -49,13 +49,13 @@ class AppStrings {
       // Categories
       'shopByCategory': 'Shop by Category',
       'categorySubtitle':
-          'Explore our complete catalog engineered for heavy-duty structural and architectural requirements.',
+          'Explore our complete catalog of certified structural materials engineered for heavy-duty construction.',
       'catAll': 'All Categories',
-      'catCement': 'Cement & Concrete',
-      'catSteel': 'Steel & Rebar',
-      'catTools': 'Tools & Equipment',
-      'catFinishing': 'Finishing Materials',
-      'catPlumbing': 'Pipes & Plumbing',
+      'catRoofing': 'Roofing Sheets (EGA & CIS) & Tiles',
+      'catStructuralSteel': 'Structural Steel (ቱቦላሬ)',
+      'catRebar': 'Reinforcement Steel / Rebar (ፌሮ)',
+      'catCement': 'Cement',
+      'catSteel': 'Reinforcement Steel / Rebar (ፌሮ)',
 
       // Featured Products
       'popularThisMonth': 'Popular This Month',
@@ -178,7 +178,7 @@ class AppStrings {
       'message': 'Your Message / Inquiry',
       'mainHeadquarters': 'Main Headquarters',
       'hqAddress': 'Bole Road, Mega Building 4th Floor, Addis Ababa, Ethiopia',
-      'directHotline': 'Direct Hotline: +251 911 234 567 / +251 116 630 000',
+      'directHotline': 'Direct Hotline: 0952161601 / 0969163200 / 0952160103',
       'dispatchEmail': 'Email: sales@ethiopremiumtrading.com',
       'workingHours': 'Hours: Mon – Sat 8:00 AM – 6:00 PM (EAT)',
 
@@ -212,7 +212,7 @@ class AppStrings {
     'am': {
       // Brand
       'appName': 'ኢትዮ ፕሪሚየም ትሬዲንግ',
-      'appTagline': 'ጥራት ያላቸው የኮንስትራክሽን ዕቃዎች፣ በታማኝነት እስከ ቦታዎ',
+      'appTagline': 'ጥንካሬ ከጥራት ይጀምራል።',
       'companyLocation': 'አዲስ አበባ፣ ኢትዮጵያ',
 
       // Navigation
@@ -226,12 +226,12 @@ class AppStrings {
       'navCart': 'ጋሪ',
       'navCheckout': 'ክፍያ ፈጽም',
       'search': 'ፈልግ',
-      'searchPlaceholder': 'ሲሚንቶ፣ ብረት፣ የማጠናቀቂያ ዕቃዎች ይፈልጉ...',
+      'searchPlaceholder': 'ኢጂኤ፣ የጣሪያ ቆርቆሮ፣ ታይልስ፣ ቱቦላሬ፣ ፌሮ፣ ሲሚንቶ ይፈልጉ...',
 
       // Hero
-      'heroHeadline': 'ጥራት ያላቸው የኮንስትራክሽን ዕቃዎች፣ በታማኝነት እስከ ቦታዎ።',
+      'heroHeadline': 'ጥንካሬ ከጥራት ይጀምራል።',
       'heroSubhead':
-          'ከሲሚንቶ እስከ ብረት፣ ለግንባታዎ የሚያስፈልጉትን በሙሉ ከታማኝ አቅራቢ በአስተማማኝ ሁኔታ ያግኙ።',
+          'ከኢጂኤ፣ የጣሪያ ቆርቆሮና ታይልስ እስከ ቱቦላሬ የመዋቅር ብረት፣ ፌሮና የፋብሪካ ሲሚንቶ — የተረጋገጠ ጥራት ያላቸው የግንባታ ግብዓቶች በታማኝነት እስከ ሳይትዎ።',
       'ctaBrowseProducts': 'ምርቶችን ይመልከቱ',
       'ctaRequestQuote': 'ዋጋ ይጠይቁ',
       'trustBadgeProjects': 'ከ5,000+ በላይ ፕሮጀክቶች',
@@ -255,13 +255,13 @@ class AppStrings {
 
       // Categories
       'shopByCategory': 'በምድብ ይመልከቱ',
-      'categorySubtitle': 'ለማንኛውም አይነት የግንባታ ስራ የሚሆኑ ደረጃቸውን የጠበቁ ግብዓቶች።',
+      'categorySubtitle': 'ለማንኛውም አይነት የግንባታ ስራ የሚሆኑ ደረጃቸውን የጠበቁ መዋቅራዊ ግብዓቶች።',
       'catAll': 'ሁሉም ምድቦች',
-      'catCement': 'ሲሚንቶና ኮንክሪት',
-      'catSteel': 'ብረትና ቆርቆሮ',
-      'catTools': 'መሣሪያዎችና ማሽኖች',
-      'catFinishing': 'የማጠናቀቂያ ዕቃዎች',
-      'catPlumbing': 'የቧንቧና ኤሌክትሪክ ዕቃዎች',
+      'catRoofing': 'የጣሪያ ቆርቆሮ (ኢጂኤና CIS) እና ታይልስ',
+      'catStructuralSteel': 'የመዋቅር ብረት (ቱቦላሬ)',
+      'catRebar': 'የአርማታ ብረት (ፌሮ)',
+      'catCement': 'ሲሚንቶ',
+      'catSteel': 'የአርማታ ብረት (ፌሮ)',
 
       // Featured Products
       'popularThisMonth': 'ተወዳጅ የዚህ ወር ምርቶች',
@@ -382,7 +382,7 @@ class AppStrings {
       'message': 'የእርስዎ መልእክት / ጥያቄ',
       'mainHeadquarters': 'ዋና መሥሪያ ቤት',
       'hqAddress': 'ቦሌ መንገድ፣ ሜጋ ሕንፃ 4ኛ ፎቅ፣ አዲስ አበባ፣ ኢትዮጵያ',
-      'directHotline': 'የቀጥታ ስልክ፡ +251 911 234 567 / +251 116 630 000',
+      'directHotline': 'የቀጥታ ስልክ፡ 0952161601 / 0969163200 / 0952160103',
       'dispatchEmail': 'ኢሜይል፡ sales@ethiopremiumtrading.com',
       'workingHours': 'የስራ ሰዓት፡ ሰኞ – ቅዳሜ ከጠዋቱ 2:00 – ማታ 12:00',
 

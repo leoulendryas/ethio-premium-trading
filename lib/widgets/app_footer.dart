@@ -13,7 +13,8 @@ class AppFooter extends StatelessWidget {
     final isDark = appState.isDarkMode;
     final isAm = appState.isAmharic;
     final screenWidth = MediaQuery.of(context).size.width;
-    final isDesktop = screenWidth >= 900;
+    final isDesktop = screenWidth >= 1100;
+    final isTablet = screenWidth >= 640 && screenWidth < 1100;
 
     return Container(
       decoration: BoxDecoration(
@@ -30,78 +31,106 @@ class AppFooter extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // 4-Column Grid on Desktop, Stack on Mobile
-          isDesktop
-              ? Row(
+          // Responsive Grid: 4 cols on desktop, 2x2 on tablet, 1 col on mobile
+          if (isDesktop)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 3, child: _brandCol(context, isDark, isAm, appState)),
+                const SizedBox(width: 40),
+                Expanded(flex: 2, child: _quickLinksCol(context, isDark, isAm, appState)),
+                const SizedBox(width: 40),
+                Expanded(flex: 2, child: _categoriesCol(context, isDark, isAm, appState)),
+                const SizedBox(width: 40),
+                Expanded(flex: 3, child: _paymentAndAppCol(context, isDark, isAm, appState)),
+              ],
+            )
+          else if (isTablet)
+            Column(
+              children: [
+                Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(flex: 3, child: _brandCol(context, isDark, isAm, appState)),
-                    const SizedBox(width: 40),
-                    Expanded(flex: 2, child: _quickLinksCol(context, isDark, isAm, appState)),
-                    const SizedBox(width: 40),
-                    Expanded(flex: 2, child: _categoriesCol(context, isDark, isAm, appState)),
-                    const SizedBox(width: 40),
-                    Expanded(flex: 3, child: _paymentAndAppCol(context, isDark, isAm, appState)),
-                  ],
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _brandCol(context, isDark, isAm, appState),
-                    const SizedBox(height: 32),
-                    _quickLinksCol(context, isDark, isAm, appState),
-                    const SizedBox(height: 32),
-                    _categoriesCol(context, isDark, isAm, appState),
-                    const SizedBox(height: 32),
-                    _paymentAndAppCol(context, isDark, isAm, appState),
+                    Expanded(child: _brandCol(context, isDark, isAm, appState)),
+                    const SizedBox(width: 36),
+                    Expanded(child: _paymentAndAppCol(context, isDark, isAm, appState)),
                   ],
                 ),
+                const SizedBox(height: 36),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: _quickLinksCol(context, isDark, isAm, appState)),
+                    const SizedBox(width: 36),
+                    Expanded(child: _categoriesCol(context, isDark, isAm, appState)),
+                  ],
+                ),
+              ],
+            )
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _brandCol(context, isDark, isAm, appState),
+                const SizedBox(height: 32),
+                _quickLinksCol(context, isDark, isAm, appState),
+                const SizedBox(height: 32),
+                _categoriesCol(context, isDark, isAm, appState),
+                const SizedBox(height: 32),
+                _paymentAndAppCol(context, isDark, isAm, appState),
+              ],
+            ),
 
           const SizedBox(height: 40),
           Divider(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
           const SizedBox(height: 24),
 
-          // Bottom Bar
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Text(
+          // Bottom Bar using Wrap for overflow-proof responsiveness
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 16,
+              runSpacing: 12,
+              children: [
+                Text(
                   appState.tr('copyrightYear'),
                   style: TextStyle(
                     fontSize: 13,
                     color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
                   ),
                 ),
-              ),
-              Row(
-                children: [
-                  InkWell(
-                    onTap: () => Navigator.of(context).pushNamed('/legal'),
-                    child: Text(
-                      appState.tr('privacyPolicy'),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
-                        decoration: TextDecoration.underline,
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    InkWell(
+                      onTap: () => Navigator.of(context).pushNamed('/legal'),
+                      child: Text(
+                        appState.tr('privacyPolicy'),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                          decoration: TextDecoration.underline,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 16),
-                  InkWell(
-                    onTap: () => Navigator.of(context).pushNamed('/legal'),
-                    child: Text(
-                      appState.tr('termsOfService'),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
-                        decoration: TextDecoration.underline,
+                    const SizedBox(width: 16),
+                    InkWell(
+                      onTap: () => Navigator.of(context).pushNamed('/legal'),
+                      child: Text(
+                        appState.tr('termsOfService'),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                          decoration: TextDecoration.underline,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -131,14 +160,16 @@ class AppFooter extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            Text(
-              isAm ? 'ኢትዮ ፕሪሚየም ትሬዲንግ' : 'ETHIO PREMIUM TRADING',
-              style: AppTheme.headingFont(
-                context,
-                fontSize: 15,
-                fontWeight: FontWeight.w800,
-                color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
-                isAmharic: isAm,
+            Expanded(
+              child: Text(
+                isAm ? 'ኢትዮ ፕሪሚየም ትሬዲንግ' : 'ETHIO PREMIUM TRADING',
+                style: AppTheme.headingFont(
+                  context,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                  isAmharic: isAm,
+                ),
               ),
             ),
           ],
@@ -154,6 +185,7 @@ class AppFooter extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Icon(Icons.location_on, size: 16, color: AppColors.redPrimary),
             const SizedBox(width: 8),
@@ -170,14 +202,17 @@ class AppFooter extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Icon(Icons.phone, size: 16, color: AppColors.redPrimary),
             const SizedBox(width: 8),
-            Text(
-              '+251 911 234 567 / +251 116 630 000',
-              style: TextStyle(
-                fontSize: 12,
-                color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+            Expanded(
+              child: Text(
+                '0952161601 / 0969163200 / 0952160103',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                ),
               ),
             ),
           ],
@@ -227,11 +262,10 @@ class AppFooter extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
+        _categoryLink(context, 'roofing', appState.tr('catRoofing'), isDark),
+        _categoryLink(context, 'structural-steel', appState.tr('catStructuralSteel'), isDark),
+        _categoryLink(context, 'rebar', appState.tr('catRebar'), isDark),
         _categoryLink(context, 'cement', appState.tr('catCement'), isDark),
-        _categoryLink(context, 'steel', appState.tr('catSteel'), isDark),
-        _categoryLink(context, 'finishing', appState.tr('catFinishing'), isDark),
-        _categoryLink(context, 'tools', appState.tr('catTools'), isDark),
-        _categoryLink(context, 'plumbing', appState.tr('catPlumbing'), isDark),
       ],
     );
   }
@@ -327,8 +361,8 @@ class AppFooter extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
-        border: Border.all(color: color.withOpacity(0.5)),
+        color: color.withValues(alpha: 0.15),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Text(
         label,

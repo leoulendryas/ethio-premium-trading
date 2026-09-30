@@ -627,7 +627,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    color: AppColors.success.withOpacity(0.2),
+                    color: AppColors.success.withValues(alpha: 0.2),
                     child: Text(
                       isAm ? 'የተረጋገጠ ገዢ' : 'VERIFIED BUYER',
                       style: const TextStyle(

@@ -47,7 +47,7 @@ class _ProductCardState extends State<ProductCard> {
           boxShadow: _isHovered
               ? [
                   BoxShadow(
-                    color: AppColors.redPrimary.withOpacity(0.18),
+                    color: AppColors.redPrimary.withValues(alpha: 0.18),
                     blurRadius: 20,
                     offset: const Offset(0, 8),
                   ),
@@ -71,7 +71,7 @@ class _ProductCardState extends State<ProductCard> {
                   Container(
                     height: 200,
                     width: double.infinity,
-                    color: isDark ? const Color(0xFF1F1F1F) : const Color(0xFFEAEAEA),
+                    color: isDark ? AppColors.darkCard : const Color(0xFFEAEAEA),
                     child: Image.network(
                       p.imageUrl,
                       fit: BoxFit.cover,
@@ -99,7 +99,7 @@ class _ProductCardState extends State<ProductCard> {
                     left: 12,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      color: AppColors.pureBlack.withOpacity(0.85),
+                      color: AppColors.pureBlack.withValues(alpha: 0.85),
                       child: Text(
                         p.getCategoryName(appState.currentLanguage).toUpperCase(),
                         style: TextStyle(

@@ -74,9 +74,7 @@ class AppDrawer extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    isAm
-                        ? 'ጥራት ያላቸው የኮንስትራክሽን ዕቃዎች፣ በታማኝነት እስከ ቦታዎ'
-                        : 'Quality Construction Materials, Delivered Right',
+                    appState.tr('appTagline'),
                     style: TextStyle(
                       fontSize: 12,
                       color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
