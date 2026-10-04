@@ -131,9 +131,9 @@ class FaqScreen extends StatelessWidget {
 
                       const SizedBox(height: 40),
 
-                      // Group 3: Payments & Chapa
+                      // Group 3: Payments, Verify.ET & Security
                       SectionHeading(
-                        title: appState.tr('faqTopicPayment'),
+                        title: isAm ? 'የባንክ ክፍያ፣ Verify.ET እና ደህንነት' : 'Bank Transfers, Verify.ET & Payment Security',
                         isAmharic: isAm,
                         isDark: isDark,
                       ),
@@ -141,8 +141,16 @@ class FaqScreen extends StatelessWidget {
                         context,
                         title: isAm ? 'ምን ዓይነት የክፍያ አማራጮችን ትቀበላላችሁ?' : 'What payment methods do you accept?',
                         content: isAm
-                            ? 'በቻፓ (Chapa) የክፍያ ቴክኖሎጂ በኩል ቴሌብር (Telebirr)፣ የኢትዮጵያ ንግድ ባንክ (CBE Birr)፣ አዋሽ ባንክ እንዲሁም ቪዛ እና ማስተርካርድ እንቀበላለን።'
-                            : 'We accept payments powered by Chapa: Telebirr, CBE Birr, Awash Birr, direct bank transfers, and local/international debit and credit cards (Visa, Mastercard).',
+                            ? 'በVerify.ET የተደገፈ ቀጥታ የባንክ ክፍያ (የኢትዮጵያ ንግድ ባንክ፣ አቢሲኒያ፣ ቴሌብር፣ አዋሽ፣ ዳሸን፣ ሲቢኢ ብር) እንዲሁም በቻፓ (Chapa) በኩል ቪዛ እና ማስተርካርድ እንቀበላለን።'
+                            : 'We accept direct bank transfers with instant verification via Verify.ET (CBE, Bank of Abyssinia, Telebirr, Awash Bank, Dashen, CBE Birr), as well as online debit/credit cards (Visa, Mastercard) processed by Chapa.',
+                        isDark: isDark,
+                      ),
+                      _accordionItem(
+                        context,
+                        title: isAm ? 'የባንክ ክፍያ በVerify.ET እንዴት ይረጋገጣል?' : 'How does instant bank transfer verification via Verify.ET work?',
+                        content: isAm
+                            ? 'በሞባይል ባንኪንግ ወይም በቅርንጫፍ ወደ ኢትዮ ፕሪሚየም ትሬዲንግ የባንክ ሂሳብ ገንዘብ ካስገቡ በኋላ፣ የደረሰኝ ቁጥሩን (Receipt ID / FT Reference) በቼክአውት ገጽ ላይ ያስገባሉ። የVerify.ET ኤፒአይ ከባንኩ ጋር በመገናኘት የክፍያውን መጠን፣ የላኪውንና የተቀባዩን ሂሳብ በቅጽበት በማመሳከር ትዕዛዝዎን ያጸድቃል፤ ምንም ዓይነት የእጅ ማጣራት መጠበቅ አያስፈልግም።'
+                            : 'After initiating a transfer from your mobile banking or bank app to Ethio Premium Trading’s corporate accounts, simply enter your Receipt ID or FT Reference number during checkout. Verify.ET communicates directly with the Ethiopian bank’s verification gateway, confirms settlement into our account, validates the ETB amount, and instantly marks your order as paid.',
                         isDark: isDark,
                       ),
                       _accordionItem(

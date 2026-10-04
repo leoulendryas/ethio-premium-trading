@@ -3,108 +3,49 @@ import '../models/branch.dart';
 class BranchService {
   BranchService._();
 
+  static const String appleMapsUrl =
+      'https://maps.apple.com/maps?ll=9.032129850433638,38.74166099991801&q=9.032129850433638,38.74166099991801&t=m';
+  static const String googleMapsUrl =
+      'https://maps.google.com/?q=9.032129850433638,38.74166099991801';
+  static const double latitude = 9.032129850433638;
+  static const double longitude = 38.74166099991801;
+
   static final List<Branch> branches = [
     const Branch(
-      id: 'branch-bole',
-      nameEn: 'Bole Central Commercial Showroom',
-      nameAm: 'ቦሌ ማዕከላዊ የሽያጭ ማዕከል',
-      cityEn: 'Addis Ababa',
-      cityAm: 'አዲስ አበባ',
-      addressEn: 'Bole Road, Mega Building, 4th Floor, Addis Ababa',
-      addressAm: 'ቦሌ መንገድ፣ ሜጋ ሕንፃ 4ኛ ፎቅ፣ አዲስ አበባ',
-      phone: '0952161601',
-      email: 'bole@ethiopremiumtrading.com',
-      hoursEn: 'Mon – Sat: 8:00 AM – 6:00 PM',
-      hoursAm: 'ሰኞ – ቅዳሜ፡ ከጠዋቱ 2:00 – ማታ 12:00',
-      servicesEn: [
-        'Materials Specification & Technical Samples',
-        'Commercial Estimations & Formal Quotes',
-        'Direct Rebar & Cement Booking',
-        'Express Site Delivery Coordination',
-      ],
-      servicesAm: [
-        'የግንባታ እቃዎች ዝርዝርና ናሙናዎች',
-        'የፕሮጀክት ዋጋ ስሌትና ምክክር',
-        'የአርማታ ብረትና ሲሚንቶ ቀጥታ ትዕዛዝ',
-        'ፈጣን የትዕዛዝ ምዝገባና ማስተባበር',
-      ],
-      mapQuery: 'Bole+Mega+Building+Addis+Ababa',
-    ),
-    const Branch(
-      id: 'branch-merkato',
-      nameEn: 'Merkato Wholesale Hardware & Rebar Depot',
-      nameAm: 'መርካቶ የጅምላ ማዕከልና የብረት ዴፖ',
+      id: 'branch-main',
+      nameEn: 'Main Commercial Branch & Distribution Depot',
+      nameAm: 'ዋና የሽያጭና የስርጭት ማዕከል',
       cityEn: 'Addis Ababa (Addis Ketema)',
       cityAm: 'አዲስ አበባ (አዲስ ከተማ)',
-      addressEn: 'Merkato, Military Tera Building Block B, Addis Ababa',
-      addressAm: 'መርካቶ፣ ወታደር ተራ ሕንፃ ብሎክ ቢ፣ አዲስ አበባ',
-      phone: '0969163200',
-      email: 'merkato@ethiopremiumtrading.com',
-      hoursEn: 'Mon – Sat: 7:30 AM – 5:30 PM',
-      hoursAm: 'ሰኞ – ቅዳሜ፡ ከጠዋቱ 1:30 – ማታ 11:30',
-      servicesEn: [
-        'Wholesale Rebar & Structural Steel Bundles',
-        'EGA & Corrugated Roofing (CIS) Fast Loading',
-        'Bulk Cement Dispatch Coordination',
-        'Instant Cash & Bank Transfer Counter',
-      ],
-      servicesAm: [
-        'የጅምላ የአርማታና መዋቅር ብረት አቅርቦት',
-        'ፈጣን የጣሪያ ቆርቆሮና ኢጂኤ ጫኝ',
-        'የጅምላ ሲሚንቶ ማስተባበሪያ',
-        'የፈጣን ክፍያና ደረሰኝ መስኮት',
-      ],
-      mapQuery: 'Merkato+Addis+Ababa',
-    ),
-    const Branch(
-      id: 'branch-kality',
-      nameEn: 'Kality Heavy Yard & Logistics Hub',
-      nameAm: 'ቃሊቲ የብረትና ሲሚንቶ ዋና ዴፖ',
-      cityEn: 'Addis Ababa (Akaki Kality)',
-      cityAm: 'አዲስ አበባ (አቃቂ ቃሊቲ)',
-      addressEn: 'Kality Industrial Zone, Next to Customs Terminal, Addis Ababa',
-      addressAm: 'ቃሊቲ ኢንዱስትሪ መንደር፣ ከጉምሩክ ተርሚናል አጠገብ፣ አዲስ አበባ',
-      phone: '0952160103',
-      email: 'logistics@ethiopremiumtrading.com',
-      hoursEn: 'Mon – Sat: 24/7 Site Truck Dispatches (Office 8:00 AM – 6:00 PM)',
-      hoursAm: 'ሰኞ – ቅዳሜ፡ ለሳይት መኪኖች ሙሉ ቀን (ቢሮ 2:00 – 12:00)',
-      servicesEn: [
-        'Tubolare Structural Steel & Heavy Stock',
-        'EGA, CIS & Roofing Tiles Fleet Dispatch',
-        '40-Ton Weighbridge & Crane Loading',
-        'Factory Direct Cement Trailer Loading',
-      ],
-      servicesAm: [
-        'የቱቦላሬ መዋቅር ብረቶችና ፌሮ ክምችት',
-        'የኢጂኤ፣ ቆርቆሮና ታይልስ ፈጣን አቅርቦት',
-        'የክሬን ማውረጃና ባለ 40 ቶን ሚዛን',
-        'ቀጥታ ከፋብሪካ የሚገቡ የሲሚንቶ መኪኖች',
-      ],
-      mapQuery: 'Kality+Industrial+Zone+Addis+Ababa',
-    ),
-    const Branch(
-      id: 'branch-hawassa',
-      nameEn: 'Hawassa Regional Supply Depot',
-      nameAm: 'ሀዋሳ ቀጣናዊ ዲስትሪቢዩሽን',
-      cityEn: 'Hawassa (Sidama)',
-      cityAm: 'ሀዋሳ (ሲዳማ)',
-      addressEn: 'Industrial Park Main Expressway, Hawassa',
-      addressAm: 'የኢንዱስትሪ ፓርክ ዋና አውራ ጎዳና፣ ሀዋሳ',
+      addressEn:
+          'Kenya Street, Mintaf Tera / American Gibi, Addis Ketema, Addis Ababa, Ethiopia',
+      addressAm:
+          'ኬንያ ጎዳና፣ ምንጣፍ ተራ / አሜሪካን ግቢ፣ አዲስ ከተማ፣ አዲስ አበባ፣ ኢትዮጵያ',
       phone: '0952161601',
-      email: 'hawassa@ethiopremiumtrading.com',
-      hoursEn: 'Mon – Sat: 8:00 AM – 5:30 PM',
-      hoursAm: 'ሰኞ – ቅዳሜ፡ ከጠዋቱ 2:00 – ማታ 11:30',
+      email: 'sales@ethiopremiumtrading.com',
+      hoursEn: 'Mon – Sat: 7:30 AM – 6:00 PM',
+      hoursAm: 'ሰኞ – ቅዳሜ፡ ከጠዋቱ 1:30 – ማታ 12:00',
       servicesEn: [
-        'Southern Ethiopia Regional Contractor Supply',
-        'Direct Delivery to Sidama, Oromia & South Region Sites',
-        'Civil Works Materials & Rebar Consolidation',
+        'EGA & Corrugated Iron (CIS) Roofing Sheets Fast Loading',
+        'Reinforcement Steel (Rebar / ፌሮ) & Tubolare Dispatch',
+        'Direct Factory Cement Orders (Dangote, Mugher, National, Lemi)',
+        'Technical Specifications & Commercial Project Estimations',
+        'Heavy Crane Loading & Fast Site Truck Dispatch across Addis Ababa & Regions',
       ],
       servicesAm: [
-        'ለደቡብ ኢትዮጵያ ኮንትራክተሮች ቀጥታ አቅርቦት',
-        'ወደ ሳይቶች ቀጥታ የማጓጓዝ አገልግሎት',
-        'የሲቪል ስራዎች ግብዓቶች ማዕከል',
+        'የጣሪያ ቆርቆሮ (ኢጂኤና CIS) እና ታይልስ ፈጣን ጫኝ',
+        'የአርማታ ብረት (ፌሮ) እና የቱቦላሬ መዋቅር ብረት አቅርቦት',
+        'ቀጥታ የፋብሪካ ሲሚንቶ ትዕዛዝ (ዳንጎቴ፣ ሙገር፣ ናሽናል፣ ለሚ)',
+        'የግንባታ እቃዎች ዝርዝርና የፕሮጀክት ዋጋ ስሌት',
+        'በክሬን ማውረጃና ጭነት ወደ ማንኛውም ሳይት ፈጣን ማጓጓዝ',
       ],
-      mapQuery: 'Hawassa+Industrial+Park',
+      mapQuery: '9.032129850433638,38.74166099991801',
+      latitude: latitude,
+      longitude: longitude,
+      appleMapsUrl: appleMapsUrl,
+      googleMapsUrl: googleMapsUrl,
     ),
   ];
+
+  static Branch get mainBranch => branches.first;
 }

@@ -10,6 +10,8 @@ import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
 import '../widgets/chapa_payment_dialog.dart';
+import '../services/verify_et_service.dart';
+import '../widgets/verify_et_payment_dialog.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
@@ -26,6 +28,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final _addressController = TextEditingController();
   final _cityController = TextEditingController(text: 'Addis Ababa (Bole)');
   final _notesController = TextEditingController();
+  String _selectedPaymentGateway = 'verify_et'; // 'verify_et' or 'chapa'
 
   @override
   void dispose() {
@@ -36,6 +39,68 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     _cityController.dispose();
     _notesController.dispose();
     super.dispose();
+  }
+
+  void _triggerVerifyEtPayment(AppState appState) {
+    if (!_formKey.currentState!.validate()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            appState.isAmharic
+                ? 'እባክዎ መረጃዎችን በትክክል ይሙሉ'
+                : 'Please complete all required delivery details before proceeding to payment.',
+          ),
+          backgroundColor: AppColors.redPrimary,
+          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        ),
+      );
+      return;
+    }
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => VerifyEtPaymentDialog(
+        totalAmount: appState.total,
+        customerName: _nameController.text.trim(),
+        email: _emailController.text.trim(),
+        phone: _phoneController.text.trim(),
+        onVerificationSuccess: (result) {
+          final orderNumber = 'EP-${Random().nextInt(89999) + 10000}';
+          final bankInfo = VerifyEtService.getBank(result.bank ?? 'cbe');
+          final bankTitle = bankInfo?.nameEn ?? (result.bank?.toUpperCase() ?? 'Ethiopian Bank');
+
+          final order = Order(
+            orderNumber: orderNumber,
+            customerName: _nameController.text.trim(),
+            phone: _phoneController.text.trim(),
+            email: _emailController.text.trim(),
+            deliveryAddress: _addressController.text.trim(),
+            city: _cityController.text.trim(),
+            deliveryNotes: _notesController.text.trim(),
+            items: List.from(appState.cartItems),
+            subtotal: appState.subtotal,
+            deliveryFee: appState.deliveryFee,
+            vat: appState.vat,
+            total: appState.total,
+            paymentMethod: 'Bank Transfer ($bankTitle)',
+            paymentReference: result.reference ?? 'VERIFY-ET-REF',
+            createdAt: DateTime.now(),
+            verificationProvider: 'Verify.ET',
+            bankName: bankTitle,
+            verifyEtRequestId: result.requestId,
+            isBankVerified: true,
+          );
+
+          appState.clearCart();
+
+          Navigator.of(context).pushReplacementNamed(
+            '/order-confirmation',
+            arguments: order,
+          );
+        },
+      ),
+    );
   }
 
   void _triggerChapaPayment(AppState appState) {
@@ -80,6 +145,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             paymentMethod: method,
             paymentReference: txRef,
             createdAt: DateTime.now(),
+            verificationProvider: 'Chapa',
           );
 
           appState.clearCart();
@@ -342,7 +408,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            appState.tr('paymentMethod'),
+            isAm ? '2. የክፍያ አማራጭ ይምረጡ' : '2. Select Payment Method',
             style: AppTheme.headingFont(
               context,
               fontSize: 18,
@@ -351,35 +417,146 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ),
           const SizedBox(height: 14),
 
-          // Chapa Badge Banner
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppColors.chapaGreen.withValues(alpha: 0.12),
-              border: Border.all(color: AppColors.chapaGreen.withValues(alpha: 0.4)),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  color: AppColors.chapaGreen,
-                  child: const Text(
-                    'CHAPA',
+          // Payment Option 1: Verify.ET Bank Transfer
+          InkWell(
+            onTap: () {
+              setState(() {
+                _selectedPaymentGateway = 'verify_et';
+              });
+            },
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: _selectedPaymentGateway == 'verify_et'
+                    ? AppColors.redPrimary.withValues(alpha: 0.08)
+                    : (isDark ? AppColors.darkSurface : AppColors.lightBackground),
+                border: Border.all(
+                  color: _selectedPaymentGateway == 'verify_et'
+                      ? AppColors.redPrimary
+                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                  width: _selectedPaymentGateway == 'verify_et' ? 1.5 : 1,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        color: AppColors.redPrimary,
+                        child: const Text(
+                          'VERIFY.ET',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 10,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          isAm ? 'ቀጥታ የባንክ ክፍያ (ፈጣን ማረጋገጫ)' : 'Direct Bank Transfer (Instant Verification)',
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                      Icon(
+                        _selectedPaymentGateway == 'verify_et'
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_off,
+                        color: _selectedPaymentGateway == 'verify_et'
+                            ? AppColors.redPrimary
+                            : (isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
+                        size: 18,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    isAm
+                        ? 'በCBE፣ አቢሲኒያ (BOA)፣ ቴሌብር፣ አዋሽ ወይም ዳሸን በቀጥታ አስገብተው የደረሰኝ ቁጥሩን በVerify.ET በቅጽበት ያረጋግጡ።'
+                        : 'Transfer to Ethio Premium Trading CBE, BOA, Telebirr, or Awash accounts and verify your receipt automatically via Verify.ET.',
                     style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 12,
+                      fontSize: 11,
+                      height: 1.4,
+                      color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
                     ),
                   ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          // Payment Option 2: Chapa Online Gateway
+          InkWell(
+            onTap: () {
+              setState(() {
+                _selectedPaymentGateway = 'chapa';
+              });
+            },
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: _selectedPaymentGateway == 'chapa'
+                    ? AppColors.chapaGreen.withValues(alpha: 0.08)
+                    : (isDark ? AppColors.darkSurface : AppColors.lightBackground),
+                border: Border.all(
+                  color: _selectedPaymentGateway == 'chapa'
+                      ? AppColors.chapaGreen
+                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                  width: _selectedPaymentGateway == 'chapa' ? 1.5 : 1,
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    appState.tr('chapaDescription'),
-                    style: const TextStyle(fontSize: 11, height: 1.4),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        color: AppColors.chapaGreen,
+                        child: const Text(
+                          'CHAPA',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 10,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          isAm ? 'ቻፓ ኦንላይን ክፍያ (ካርድና ዋሌት)' : 'Chapa Online Gateway (Cards & Wallets)',
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                      Icon(
+                        _selectedPaymentGateway == 'chapa'
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_off,
+                        color: _selectedPaymentGateway == 'chapa'
+                            ? AppColors.chapaGreen
+                            : (isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
+                        size: 18,
+                      ),
+                    ],
                   ),
-                ),
-              ],
+                  const SizedBox(height: 8),
+                  Text(
+                    appState.tr('chapaDescription'),
+                    style: TextStyle(
+                      fontSize: 11,
+                      height: 1.4,
+                      color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 20),
@@ -455,30 +632,55 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ),
           const SizedBox(height: 28),
 
-          // Pay with Chapa Button
-          ElevatedButton(
-            onPressed: () => _triggerChapaPayment(appState),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.chapaGreen,
-              padding: const EdgeInsets.symmetric(vertical: 20),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.payment, size: 20, color: Colors.white),
-                const SizedBox(width: 10),
-                Text(
-                  appState.tr('payWithChapa'),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0.5,
-                    color: Colors.white,
+          // Dynamic Pay / Verify Button based on selected payment method
+          if (_selectedPaymentGateway == 'verify_et')
+            ElevatedButton(
+              onPressed: () => _triggerVerifyEtPayment(appState),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.redPrimary,
+                padding: const EdgeInsets.symmetric(vertical: 20),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.verified, size: 20, color: Colors.white),
+                  const SizedBox(width: 10),
+                  Text(
+                    isAm ? 'የባንክ ደረሰኝ በVerify.ET አረጋግጥ' : 'Verify Bank Transfer (Verify.ET)',
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.5,
+                      color: Colors.white,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
+            )
+          else
+            ElevatedButton(
+              onPressed: () => _triggerChapaPayment(appState),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.chapaGreen,
+                padding: const EdgeInsets.symmetric(vertical: 20),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.payment, size: 20, color: Colors.white),
+                  const SizedBox(width: 10),
+                  Text(
+                    appState.tr('payWithChapa'),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.5,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
         ],
       ),
     );

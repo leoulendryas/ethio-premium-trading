@@ -4,10 +4,12 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
+import '../services/branch_service.dart';
 import '../services/contact_service.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/social_links_bar.dart';
 
 class ContactScreen extends StatefulWidget {
   const ContactScreen({super.key});
@@ -60,6 +62,13 @@ class _ContactScreenState extends State<ContactScreen> {
     final uri = Uri.parse('tel:$cleanPhone');
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri);
+    }
+  }
+
+  Future<void> _openMapUrl(String url) async {
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
 
@@ -306,9 +315,35 @@ class _ContactScreenState extends State<ContactScreen> {
 
           _infoTile(
             Icons.location_on,
-            isAm ? 'አድራሻ' : 'Headquarters',
+            isAm ? 'ዋና መሥሪያ ቤትና ዴፖ' : 'Headquarters & Depot',
             appState.tr('hqAddress'),
             isDark,
+            onTap: () => _openMapUrl(BranchService.appleMapsUrl),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => _openMapUrl(BranchService.appleMapsUrl),
+                icon: const Icon(Icons.map, size: 14),
+                label: Text(appState.tr('openInAppleMaps'), style: const TextStyle(fontSize: 11)),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => _openMapUrl(BranchService.googleMapsUrl),
+                icon: const Icon(Icons.open_in_new, size: 14),
+                label: Text(appState.tr('openInGoogleMaps'), style: const TextStyle(fontSize: 11)),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 16),
 
@@ -343,14 +378,7 @@ class _ContactScreenState extends State<ContactScreen> {
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 12,
-            children: [
-              _socialBadge('Telegram', '@EthioPremiumTrading'),
-              _socialBadge('LinkedIn', 'company/ethio-premium'),
-              _socialBadge('Facebook', 'ethiopremiumtrading'),
-            ],
-          ),
+          SocialLinksBar(showLabels: true, isDark: isDark),
         ],
       ),
     );
@@ -441,12 +469,5 @@ class _ContactScreenState extends State<ContactScreen> {
     );
   }
 
-  Widget _socialBadge(String name, String handle) {
-    return Chip(
-      label: Text('$name: $handle', style: const TextStyle(fontSize: 11)),
-      backgroundColor: Colors.transparent,
-      side: const BorderSide(color: AppColors.redPrimary),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-    );
-  }
+
 }

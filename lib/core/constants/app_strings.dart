@@ -143,7 +143,11 @@ class AppStrings {
       'orderThankYou':
           'Thank you for your order! Our logistics team will contact you shortly to coordinate site delivery.',
       'orderNumber': 'Order Reference',
-      'paymentRef': 'Chapa Payment ID',
+      'paymentRef': 'Payment Reference / Transaction ID',
+      'verifyEtTitle': 'Verify.ET Bank Transfer Verification',
+      'verifyEtDescription':
+          'Instant automated bank verification for CBE, Bank of Abyssinia, Telebirr, Awash, Dashen, and more.',
+      'verifyBankReceipt': 'Verify Bank Receipt (Verify.ET)',
       'downloadReceipt': 'Download Receipt / BOQ',
 
       // Request a Quote
@@ -176,11 +180,12 @@ class AppStrings {
       'sendMessage': 'Send Message',
       'messageSent': 'Message sent successfully! We will get back to you shortly.',
       'message': 'Your Message / Inquiry',
-      'mainHeadquarters': 'Main Headquarters',
-      'hqAddress': 'Bole Road, Mega Building 4th Floor, Addis Ababa, Ethiopia',
+      'mainHeadquarters': 'Main Headquarters & Depot',
+      'hqAddress':
+          'Kenya Street, Mintaf Tera / American Gibi, Addis Ketema, Addis Ababa, Ethiopia',
       'directHotline': 'Direct Hotline: 0952161601 / 0969163200 / 0952160103',
       'dispatchEmail': 'Email: sales@ethiopremiumtrading.com',
-      'workingHours': 'Hours: Mon – Sat 8:00 AM – 6:00 PM (EAT)',
+      'workingHours': 'Hours: Mon – Sat 7:30 AM – 6:00 PM (EAT)',
 
       // FAQ
       'faqTitle': 'Frequently Asked Questions',
@@ -190,14 +195,14 @@ class AppStrings {
       'faqTopicDelivery': 'Delivery & Logistics',
       'faqTopicPayment': 'Payment & Chapa Security',
 
-      // Branches
-      'branchesTitle': 'Our Branches & Distribution Yards',
+      // Branches / Location
+      'branchesTitle': 'Our Branch & Location',
       'branchesSubtitle':
-          'Conveniently located yards across Addis Ababa and key regions for rapid site dispatch.',
-      'branchBole': 'Bole Central Showroom',
-      'branchMerkato': 'Merkato Commercial Supply Hub',
-      'branchKality': 'Kality Heavy Depot & Steel Yard',
-      'branchHawassa': 'Hawassa Regional Depot',
+          'Visit our primary commercial depot and showroom in Addis Ababa or navigate directly via map.',
+      'branchMain': 'Main Commercial Branch & Depot',
+      'openInAppleMaps': 'Open in Apple Maps',
+      'openInGoogleMaps': 'Open in Google Maps',
+      'gpsCoordinates': 'GPS: 9.0321° N, 38.7417° E',
 
       // Legal & Footer
       'termsOfService': 'Terms of Service',
@@ -347,7 +352,11 @@ class AppStrings {
       'orderThankYou':
           'እናመሰግናለን! ዕቃውን ወደ ግንባታ ሳይትዎ ለማድረስ የሎጂስቲክስ ክፍላችን በቅርቡ ይደውልልዎታል።',
       'orderNumber': 'የትዕዛዝ መለያ ቁጥር',
-      'paymentRef': 'የቻፓ ክፍያ መለያ',
+      'paymentRef': 'የክፍያ ማጣቀሻ / ደረሰኝ ቁጥር',
+      'verifyEtTitle': 'የVerify.ET የባንክ ክፍያ ማረጋገጫ',
+      'verifyEtDescription':
+          'የኢትዮጵያ ንግድ ባንክ፣ አቢሲኒያ፣ ቴሌብርና ሌሎች ባንኮች ክፍያ በVerify.ET በቅጽበት ይረጋገጣል።',
+      'verifyBankReceipt': 'የባንክ ደረሰኝ በVerify.ET አረጋግጥ',
       'downloadReceipt': 'ደረሰኝ አውርድ',
 
       // Request a Quote
@@ -380,11 +389,12 @@ class AppStrings {
       'sendMessage': 'መልእክት ላክ',
       'messageSent': 'መልእክትዎ በተሳካ ሁኔታ ተልኳል! በቅርቡ ምላሽ እንሰጣለን።',
       'message': 'የእርስዎ መልእክት / ጥያቄ',
-      'mainHeadquarters': 'ዋና መሥሪያ ቤት',
-      'hqAddress': 'ቦሌ መንገድ፣ ሜጋ ሕንፃ 4ኛ ፎቅ፣ አዲስ አበባ፣ ኢትዮጵያ',
+      'mainHeadquarters': 'ዋና መሥሪያ ቤትና ዴፖ',
+      'hqAddress':
+          'ኬንያ ጎዳና፣ ምንጣፍ ተራ / አሜሪካን ግቢ፣ አዲስ ከተማ፣ አዲስ አበባ፣ ኢትዮጵያ',
       'directHotline': 'የቀጥታ ስልክ፡ 0952161601 / 0969163200 / 0952160103',
       'dispatchEmail': 'ኢሜይል፡ sales@ethiopremiumtrading.com',
-      'workingHours': 'የስራ ሰዓት፡ ሰኞ – ቅዳሜ ከጠዋቱ 2:00 – ማታ 12:00',
+      'workingHours': 'የስራ ሰዓት፡ ሰኞ – ቅዳሜ ከጠዋቱ 1:30 – ማታ 12:00',
 
       // FAQ
       'faqTitle': 'ተደጋጋሚ ጥያቄዎች',
@@ -393,13 +403,14 @@ class AppStrings {
       'faqTopicDelivery': 'ስለ ማጓጓዣና አቅርቦት',
       'faqTopicPayment': 'ስለ ቻፓ ክፍያና ደህንነት',
 
-      // Branches
-      'branchesTitle': 'ቅርንጫፎቻችንና መጋዘኖች',
-      'branchesSubtitle': 'በአዲስ አበባና በዋና ዋና ከተሞች ለሳይትዎ ቅርብ የሆኑ የመጋዘን ማዕከላት።',
-      'branchBole': 'ቦሌ ማዕከላዊ ሾውሩም',
-      'branchMerkato': 'መርካቶ የጅምላ ማዕከል',
-      'branchKality': 'ቃሊቲ የብረትና ሲሚንቶ ዋና ዴፖ',
-      'branchHawassa': 'ሀዋሳ ቀጣናዊ ዲስትሪቢዩሽን',
+      // Branches / Location
+      'branchesTitle': 'ቅርንጫፍና መገኛችን',
+      'branchesSubtitle':
+          'በአዲስ አበባ የሚገኘውን ዋና የሽያጭና የዕቃዎች ማከፋፈያ ማዕከላችንን ይጎብኙ ወይም በካርታ በቀጥታ ይምጡ።',
+      'branchMain': 'ዋና የሽያጭና የስርጭት ማዕከል',
+      'openInAppleMaps': 'በአፕል ካርታ ክፈት (Apple Maps)',
+      'openInGoogleMaps': 'በጉግል ካርታ ክፈት (Google Maps)',
+      'gpsCoordinates': 'ጂፒኤስ: 9.0321° N, 38.7417° E',
 
       // Legal & Footer
       'termsOfService': 'የአገልግሎት ውል',

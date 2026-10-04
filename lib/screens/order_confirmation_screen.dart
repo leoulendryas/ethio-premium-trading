@@ -122,12 +122,14 @@ class OrderConfirmationScreen extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 8),
+                              const SizedBox(height: 10),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    appState.tr('paymentRef'),
+                                    effectiveOrder.isBankVerified
+                                        ? (isAm ? 'የባንክ ደረሰኝ ቁጥር' : 'Bank Receipt / Reference')
+                                        : appState.tr('paymentRef'),
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
@@ -135,15 +137,39 @@ class OrderConfirmationScreen extends StatelessWidget {
                                   ),
                                   Text(
                                     effectiveOrder.paymentReference,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 12,
                                       fontFamily: 'monospace',
-                                      color: AppColors.chapaGreen,
-                                      fontWeight: FontWeight.w700,
+                                      color: effectiveOrder.isBankVerified ? AppColors.redPrimary : AppColors.chapaGreen,
+                                      fontWeight: FontWeight.w800,
                                     ),
                                   ),
                                 ],
                               ),
+                              if (effectiveOrder.isBankVerified || effectiveOrder.verificationProvider == 'Verify.ET') ...[
+                                const SizedBox(height: 10),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                  color: AppColors.success.withValues(alpha: 0.12),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const Icon(Icons.verified, size: 14, color: AppColors.success),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        isAm
+                                            ? 'በVerify.ET የባንክ አሰራር በቅጽበት የተረጋገጠ ክፍያ'
+                                            : 'Verified by Verify.ET · Ethiopian Bank API Engine',
+                                        style: const TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w800,
+                                          color: AppColors.success,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ],
                           ),
                         ),
@@ -154,6 +180,10 @@ class OrderConfirmationScreen extends StatelessWidget {
                         _detailRow(isAm ? 'ስልክ ቁጥር:' : 'Phone Number:', effectiveOrder.phone, isDark),
                         _detailRow(isAm ? 'የማድረሻ ቦታ:' : 'Delivery Location:', '${effectiveOrder.deliveryAddress}, ${effectiveOrder.city}', isDark),
                         _detailRow(isAm ? 'የክፍያ ዘዴ:' : 'Payment Method:', effectiveOrder.paymentMethod, isDark),
+                        if (effectiveOrder.bankName != null)
+                          _detailRow(isAm ? 'የከፈሉበት ባንክ:' : 'Issuing Bank:', effectiveOrder.bankName!, isDark),
+                        if (effectiveOrder.verifyEtRequestId != null)
+                          _detailRow('Verify.ET Request ID:', effectiveOrder.verifyEtRequestId!, isDark),
                         _detailRow(
                           isAm ? 'አጠቃላይ የተከፈለ:' : 'Total Amount Paid:',
                           '${currencyFormatter.format(effectiveOrder.total)} ETB',

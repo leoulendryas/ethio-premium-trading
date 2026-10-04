@@ -17,6 +17,10 @@ class Order {
   final String paymentReference;
   final DateTime createdAt;
   final String status;
+  final String? verificationProvider;
+  final String? bankName;
+  final String? verifyEtRequestId;
+  final bool isBankVerified;
 
   Order({
     required this.orderNumber,
@@ -35,5 +39,9 @@ class Order {
     required this.paymentReference,
     required this.createdAt,
     this.status = 'Confirmed & Processing',
+    this.verificationProvider,
+    this.bankName,
+    this.verifyEtRequestId,
+    this.isBankVerified = false,
   });
 }

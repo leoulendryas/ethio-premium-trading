@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
+import 'verify_et_standalone_dialog.dart';
 
 class AppDrawer extends StatelessWidget {
   final String activeRoute;
@@ -97,6 +98,18 @@ class AppDrawer extends StatelessWidget {
                   _drawerItem(context, '/faq', Icons.help_outline, appState.tr('navFaq')),
                   _drawerItem(context, '/contact', Icons.phone_outlined, appState.tr('navContact')),
                   _drawerItem(context, '/cart', Icons.shopping_bag_outlined, '${appState.tr('navCart')} (${appState.cartCount})'),
+                  const Divider(),
+                  ListTile(
+                    leading: const Icon(Icons.verified, color: AppColors.redPrimary),
+                    title: Text(
+                      isAm ? 'የባንክ ደረሰኝ በVerify.ET አረጋግጥ' : 'Verify Bank Receipt (Verify.ET)',
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                    ),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      VerifyEtStandaloneDialog.show(context);
+                    },
+                  ),
                 ],
               ),
             ),

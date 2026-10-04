@@ -1,11 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
+import '../services/branch_service.dart';
+import 'social_links_bar.dart';
+import 'verify_et_standalone_dialog.dart';
 
 class AppFooter extends StatelessWidget {
   const AppFooter({super.key});
+
+  Future<void> _openMapUrl(String url) async {
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -184,21 +195,25 @@ class AppFooter extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Icon(Icons.location_on, size: 16, color: AppColors.redPrimary),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                appState.tr('hqAddress'),
-                style: TextStyle(
-                  fontSize: 12,
-                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+        InkWell(
+          onTap: () => _openMapUrl(BranchService.appleMapsUrl),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.location_on, size: 16, color: AppColors.redPrimary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  appState.tr('hqAddress'),
+                  style: TextStyle(
+                    fontSize: 12,
+                    decoration: TextDecoration.underline,
+                    color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: 6),
         Row(
@@ -217,6 +232,18 @@ class AppFooter extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: 20),
+        Text(
+          isAm ? 'ማህበራዊ ገጾቻችን' : 'FOLLOW US ON SOCIAL',
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1.0,
+            color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+          ),
+        ),
+        const SizedBox(height: 10),
+        SocialLinksBar(isDark: isDark, buttonSize: 34),
       ],
     );
   }
@@ -275,7 +302,7 @@ class AppFooter extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          isAm ? 'ደህንነቱ የተጠበቀ ክፍያ' : 'CHAPA SECURED PAYMENTS',
+          isAm ? 'ደህንነቱ የተጠበቀ ክፍያና ማረጋገጫ' : 'VERIFY.ET & SECURE PAYMENTS',
           style: AppTheme.headingFont(
             context,
             fontSize: 13,
@@ -287,8 +314,8 @@ class AppFooter extends StatelessWidget {
         const SizedBox(height: 12),
         Text(
           isAm
-              ? 'በቻፓ በኩል በቴሌብር፣ በሲቢኢ ብርና በካርድ ክፍያዎን በደህንነት ይፈጽሙ።'
-              : 'Direct checkout integration powered by Chapa: Telebirr, CBE Birr, Awash Birr, & Bank Cards.',
+              ? 'በVerify.ET ቴክኖሎጂ የኢትዮጵያ ንግድ ባንክ፣ አቢሲኒያና ቴሌብር ደረሰኝ በቅጽበት ይረጋገጣል። በቻፓ ኦንላይን ይክፈሉ።'
+              : 'Instant Ethiopian bank transaction verification powered by Verify.ET (CBE, BOA, Telebirr, Awash) & Chapa card checkout.',
           style: TextStyle(
             fontSize: 12,
             height: 1.5,
@@ -300,11 +327,35 @@ class AppFooter extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
+            _partnerBadge('VERIFY.ET', AppColors.redPrimary),
             _partnerBadge('CHAPA', AppColors.chapaGreen),
+            _partnerBadge('CBE', AppColors.cbeBirrPurple),
             _partnerBadge('Telebirr', AppColors.telebirrBlue),
-            _partnerBadge('CBE Birr', AppColors.cbeBirrPurple),
+            _partnerBadge('BOA', const Color(0xFFD35400)),
             _partnerBadge('Visa / MC', Colors.blueGrey),
           ],
+        ),
+        const SizedBox(height: 14),
+        InkWell(
+          onTap: () => VerifyEtStandaloneDialog.show(context),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.verified, size: 14, color: AppColors.redPrimary),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  isAm ? 'የባንክ ደረሰኝ በVerify.ET አረጋግጥ →' : 'Verify Bank Receipt (Verify.ET) →',
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.redPrimary,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 24),
         Text(

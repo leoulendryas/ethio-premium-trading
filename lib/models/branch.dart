@@ -13,6 +13,10 @@ class Branch {
   final List<String> servicesEn;
   final List<String> servicesAm;
   final String mapQuery;
+  final double latitude;
+  final double longitude;
+  final String appleMapsUrl;
+  final String googleMapsUrl;
 
   const Branch({
     required this.id,
@@ -29,6 +33,12 @@ class Branch {
     required this.servicesEn,
     required this.servicesAm,
     required this.mapQuery,
+    this.latitude = 9.032129850433638,
+    this.longitude = 38.74166099991801,
+    this.appleMapsUrl =
+        'https://maps.apple.com/maps?ll=9.032129850433638,38.74166099991801&q=9.032129850433638,38.74166099991801&t=m',
+    this.googleMapsUrl =
+        'https://maps.google.com/?q=9.032129850433638,38.74166099991801',
   });
 
   String getName(String lang) => lang == 'am' ? nameAm : nameEn;

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
+import 'verify_et_standalone_dialog.dart';
 
 class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   final String activeRoute;
@@ -158,6 +159,17 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
               isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
               size: 20,
               color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+            ),
+          ),
+
+          // Verify.ET Receipt Verification Tool
+          IconButton(
+            tooltip: isAm ? 'የባንክ ደረሰኝ በVerify.ET አረጋግጥ' : 'Verify Bank Receipt (Verify.ET)',
+            onPressed: () => VerifyEtStandaloneDialog.show(context),
+            icon: const Icon(
+              Icons.verified_outlined,
+              size: 21,
+              color: AppColors.redPrimary,
             ),
           ),
 

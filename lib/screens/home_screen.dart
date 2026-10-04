@@ -257,14 +257,60 @@ class HomeScreen extends StatelessWidget {
                       SectionHeading(
                         title: isAm ? 'የኮንትራክተሮችና ግንበኞች ምስክርነት' : 'Trusted by Leading Builders',
                         subtitle: isAm
-                            ? 'በአዲስ አበባና በመላው ኢትዮጵያ የሚገኙ ግንበኞች ስለ እኛ የሚናገሩት።'
-                            : 'What engineers and project managers across Addis Ababa say about our supply reliability.',
+                            ? 'በአዲስ አበባና በመላው ኢትዮጵያ የሚገኙ ታዋቂ ግንበኞችና ሪልስቴቶች ስለ እኛ የሚናገሩት።'
+                            : 'What engineers and project directors across Ethiopia say about our supply reliability.',
                         isAmharic: isAm,
                         isDark: isDark,
                       ),
+                      // Institutional Client Strip
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: [
+                          'Ovid Construction',
+                          'Ovid Tin and Nail Manufacturing',
+                          'Tracon Real Estate',
+                          'Beaeka Trading',
+                          'SAMBEK Real Estate',
+                          'ENY Real Estate',
+                          'OBM Construction',
+                          'Dezacon Construction',
+                        ].map((company) {
+                          return Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                            decoration: BoxDecoration(
+                              color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                              border: Border.all(
+                                color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 6,
+                                  height: 6,
+                                  color: AppColors.redPrimary,
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  company,
+                                  style: AppTheme.headingFont(
+                                    context,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.3,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 36),
                       LayoutBuilder(
                         builder: (context, constraints) {
-                          final colCount = isDesktop ? 3 : 1;
+                          final colCount = isDesktop ? 3 : (constraints.maxWidth > 700 ? 2 : 1);
                           final width = (constraints.maxWidth - (colCount - 1) * 24) / colCount;
 
                           return Wrap(
@@ -676,10 +722,35 @@ class HomeScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            children: List.generate(
-              5,
-              (idx) => const Icon(Icons.star, size: 16, color: AppColors.starGold),
-            ),
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: List.generate(
+                  5,
+                  (idx) => const Icon(Icons.star, size: 16, color: AppColors.starGold),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                color: AppColors.success.withValues(alpha: 0.12),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.verified, size: 12, color: AppColors.success),
+                    const SizedBox(width: 4),
+                    Text(
+                      isAm ? 'የተረጋገጠ አጋር' : 'VERIFIED PARTNER',
+                      style: const TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.success,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 16),
           Text(
