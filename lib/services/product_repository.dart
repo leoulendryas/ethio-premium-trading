@@ -1,3 +1,4 @@
+import '../core/constants/app_assets.dart';
 import '../models/category.dart';
 import '../models/product.dart';
 
@@ -16,7 +17,7 @@ class ProductRepository {
       icon: 'roofing',
       itemCount: 22,
       imageUrl:
-          'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+          AppAssets.productEga,
     ),
     const Category(
       id: 'structural-steel',
@@ -29,7 +30,7 @@ class ProductRepository {
       icon: 'domain',
       itemCount: 10,
       imageUrl:
-          'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
+          AppAssets.productSteelShs,
     ),
     const Category(
       id: 'rebar',
@@ -42,7 +43,7 @@ class ProductRepository {
       icon: 'construction',
       itemCount: 6,
       imageUrl:
-          'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+          AppAssets.productRebar,
     ),
     const Category(
       id: 'cement',
@@ -55,7 +56,7 @@ class ProductRepository {
       icon: 'architecture',
       itemCount: 6,
       imageUrl:
-          'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80',
+          AppAssets.productCementDangote,
     ),
   ];
 
@@ -76,11 +77,9 @@ class ProductRepository {
       unitAm: 'ሜትር',
       rating: 4.9,
       reviewCount: 128,
-      imageUrl:
-          'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productEga,
       gallery: [
-        'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productEga,
       ],
       descriptionEn:
           'Premium heavy-duty 28 gauge EGA trapezoidal profile roofing sheet. Manufactured from high-tensile steel with anti-corrosion Alu-Zinc protective layer. Priced at 1,100 ETB per meter with custom length cuts available up to 12 meters.',
@@ -111,11 +110,9 @@ class ProductRepository {
       unitAm: 'ሜትር',
       rating: 4.8,
       reviewCount: 94,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productEga,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productEga,
       ],
       descriptionEn:
           'Standard 30 gauge EGA trapezoidal profile sheet, widely used for commercial complexes, schools, and residential roofs. Priced at 850 ETB per meter.',
@@ -145,10 +142,9 @@ class ProductRepository {
       unitAm: 'ሜትር',
       rating: 4.7,
       reviewCount: 62,
-      imageUrl:
-          'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productEga,
       gallery: [
-        'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productEga,
       ],
       descriptionEn:
           'Light-duty 32 gauge EGA sheet offering reliable weather resistance at a very competitive price. 720 ETB per meter.',
@@ -176,10 +172,9 @@ class ProductRepository {
       unitAm: 'ሜትር',
       rating: 4.6,
       reviewCount: 45,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productEga,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productEga,
       ],
       descriptionEn:
           'Budget 35 gauge EGA profile sheet for temporary facilities, agricultural sheds, and boundary walls. 600 ETB per meter.',
@@ -213,11 +208,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.9,
       reviewCount: 88,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Genuine Arti factory heavy-gauge 28 corrugated galvanized iron sheet. Renowned for superior zinc coating durability and uniform wave corrugation. 1,880 ETB per piece.',
@@ -246,10 +239,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.9,
       reviewCount: 96,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'High-quality Adama Steel 28 gauge galvanized corrugated sheet. Consistent thickness and robust weather durability. 1,850 ETB per piece.',
@@ -277,10 +269,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.8,
       reviewCount: 110,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Standard 28 gauge galvanized corrugated iron sheet from Kaliti Metal Products. Dependable local standard for residential and warehouse roofing. 1,800 ETB per piece.',
@@ -310,10 +301,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.8,
       reviewCount: 74,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Adama Steel 30 gauge corrugated iron sheet. Excellent balance of strength and economy for residential construction. 1,550 ETB per piece.',
@@ -340,10 +330,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.8,
       reviewCount: 65,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Arti Steel 30 gauge galvanized corrugated sheet. 1,480 ETB per piece.',
@@ -370,10 +359,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.7,
       reviewCount: 82,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Kaliti 30 gauge galvanized corrugated sheet. 1,450 ETB per piece.',
@@ -402,10 +390,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.7,
       reviewCount: 51,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Adama 32 gauge corrugated iron sheet for sheds, outbuildings, and residential roofs. 1,250 ETB per piece.',
@@ -432,10 +419,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.7,
       reviewCount: 46,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Arti 32 gauge galvanized corrugated iron sheet. 1,230 ETB per piece.',
@@ -462,10 +448,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.7,
       reviewCount: 59,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Kaliti 32 gauge galvanized corrugated iron sheet. 1,200 ETB per piece.',
@@ -494,10 +479,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.6,
       reviewCount: 68,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Feres brand 35 gauge corrugated iron sheet. Popular for project fences, farm stores, and budget partitions. 800 ETB per piece.',
@@ -524,10 +508,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.6,
       reviewCount: 42,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Peacock brand 35 gauge corrugated iron sheet. 750 ETB per piece.',
@@ -554,10 +537,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.6,
       reviewCount: 55,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Kaliti 35 gauge corrugated iron sheet. 700 ETB per piece.',
@@ -584,10 +566,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.5,
       reviewCount: 39,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisGalvanized,
       gallery: [
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisGalvanized,
       ],
       descriptionEn:
           'Tila brand 35 gauge corrugated iron sheet. Budget-friendly site hoardings and temporary fencing. 650 ETB per piece.',
@@ -619,11 +600,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.9,
       reviewCount: 92,
-      imageUrl:
-          'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisPrecoated,
       gallery: [
-        'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisPrecoated,
       ],
       descriptionEn:
           'Heavy 28 gauge color pre-coated corrugated iron sheet with baked-on architectural finish. High resistance to UV fading, rust, and heavy rains. 2,200 ETB per piece.',
@@ -652,10 +631,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.8,
       reviewCount: 71,
-      imageUrl:
-          'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisPrecoated,
       gallery: [
-        'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisPrecoated,
       ],
       descriptionEn:
           'Standard 30 gauge pre-coated color corrugated iron sheet. Attractive aesthetic and long-term durability. 1,600 ETB per piece.',
@@ -682,10 +660,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.7,
       reviewCount: 49,
-      imageUrl:
-          'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisPrecoated,
       gallery: [
-        'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisPrecoated,
       ],
       descriptionEn:
           'Economical 32 gauge color pre-coated corrugated iron sheet. 1,320 ETB per piece.',
@@ -712,10 +689,9 @@ class ProductRepository {
       unitAm: 'ፍሬ',
       rating: 4.6,
       reviewCount: 38,
-      imageUrl:
-          'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCisPrecoated,
       gallery: [
-        'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCisPrecoated,
       ],
       descriptionEn:
           'Lightweight 35 gauge pre-coated corrugated iron sheet. 900 ETB per piece.',
@@ -747,11 +723,9 @@ class ProductRepository {
       unitAm: 'ካሬ ሜትር',
       rating: 4.9,
       reviewCount: 114,
-      imageUrl:
-          'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productStepTile,
       gallery: [
-        'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productStepTile,
       ],
       descriptionEn:
           'Architectural metal roofing tiles pressed in genuine 28 gauge steel. Elegant Spanish/Roman tile step profile with premium multi-layer anti-rust primer and acrylic finish. 1,350 ETB per m².',
@@ -789,11 +763,9 @@ class ProductRepository {
       unitAm: 'ፍሬ (ባለ 6 ሜትር)',
       rating: 4.9,
       reviewCount: 92,
-      imageUrl:
-          'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productSteelShs,
       gallery: [
-        'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productSteelShs,
       ],
       descriptionEn:
           'High-strength 80×80mm square hollow section (SHS) tubolare structural steel. Engineered for primary columns, warehouse frames, and heavy load-bearing frameworks. Available in 3.0mm, 2.5mm, 2.0mm, and 1.5mm wall thicknesses (standard 6m length).',
@@ -823,10 +795,9 @@ class ProductRepository {
       unitAm: 'ፍሬ (ባለ 6 ሜትር)',
       rating: 5.0,
       reviewCount: 48,
-      imageUrl:
-          'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productSteelShs,
       gallery: [
-        'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productSteelShs,
       ],
       descriptionEn:
           'Heavy-wall 3.0mm thickness 80×80 square structural steel tube (ቱቦላሬ). Supreme torsional rigidity and axial load capacity for industrial columns and heavy spans. 6,680 ETB per 6m piece.',
@@ -854,10 +825,9 @@ class ProductRepository {
       unitAm: 'ፍሬ (ባለ 6 ሜትር)',
       rating: 4.8,
       reviewCount: 37,
-      imageUrl:
-          'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productSteelShs,
       gallery: [
-        'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productSteelShs,
       ],
       descriptionEn:
           'Medium-heavy 2.5mm wall 80×80 square hollow section. 5,650 ETB per 6m piece.',
@@ -885,10 +855,9 @@ class ProductRepository {
       unitAm: 'ፍሬ (ባለ 6 ሜትር)',
       rating: 4.8,
       reviewCount: 76,
-      imageUrl:
-          'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productSteelShs,
       gallery: [
-        'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productSteelShs,
       ],
       descriptionEn:
           'Versatile 60×60mm square hollow section structural steel tube (ቱቦላሬ). Widely used for gate framing, structural posts, space frames, and roof trusses. Available in 3.0mm, 2.5mm, 2.0mm, 1.5mm, and 1.0mm wall thicknesses.',
@@ -917,10 +886,9 @@ class ProductRepository {
       unitAm: 'ፍሬ (ባለ 6 ሜትር)',
       rating: 4.8,
       reviewCount: 31,
-      imageUrl:
-          'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productSteelShs,
       gallery: [
-        'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productSteelShs,
       ],
       descriptionEn:
           'Heavy 2.5mm wall 60×60 square structural steel tube. 4,150 ETB per 6m piece.',
@@ -948,10 +916,9 @@ class ProductRepository {
       unitAm: 'ፍሬ (ባለ 6 ሜትር)',
       rating: 4.8,
       reviewCount: 58,
-      imageUrl:
-          'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productSteelRhs,
       gallery: [
-        'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productSteelRhs,
       ],
       descriptionEn:
           'Rectangular hollow section (RHS) 70×50mm structural steel tube (ቱቦላሬ). Prime choice for roof purlins, joists, and architectural steel door frames. Available in 3.0mm, 2.5mm, 2.0mm, 1.5mm, and 1.0mm thicknesses.',
@@ -980,10 +947,9 @@ class ProductRepository {
       unitAm: 'ፍሬ (ባለ 6 ሜትር)',
       rating: 4.7,
       reviewCount: 34,
-      imageUrl:
-          'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productSteelRhs,
       gallery: [
-        'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productSteelRhs,
       ],
       descriptionEn:
           'Popular 1.5mm wall 70×50 rectangular tube for roof purlins and light trusses. 2,580 ETB per 6m piece.',
@@ -1011,10 +977,9 @@ class ProductRepository {
       unitAm: 'ፍሬ (ባለ 6 ሜትር)',
       rating: 4.8,
       reviewCount: 84,
-      imageUrl:
-          'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productSteelShs,
       gallery: [
-        'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productSteelShs,
       ],
       descriptionEn:
           'Multi-purpose 40×40mm square hollow section structural steel tube (ቱቦላሬ). Essential for handrails, window grills, partition frames, trusses, and gates. Available in 3.0mm, 2.5mm, 2.0mm, 1.5mm, and 1.0mm wall thicknesses.',
@@ -1043,10 +1008,9 @@ class ProductRepository {
       unitAm: 'ፍሬ (ባለ 6 ሜትር)',
       rating: 4.8,
       reviewCount: 45,
-      imageUrl:
-          'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productSteelShs,
       gallery: [
-        'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productSteelShs,
       ],
       descriptionEn:
           'Standard 1.5mm wall 40×40 square tube. Ideal balance of weight and workability for metal fabrication. 1,680 ETB per 6m piece.',
@@ -1073,10 +1037,9 @@ class ProductRepository {
       unitAm: 'ፍሬ (ባለ 6 ሜትር)',
       rating: 4.6,
       reviewCount: 29,
-      imageUrl:
-          'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productSteelShs,
       gallery: [
-        'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productSteelShs,
       ],
       descriptionEn:
           'Economical 1.0mm wall 40×40 square tube for lightweight partitions, ceiling frames, and decorative grilles. 1,150 ETB per 6m piece.',
@@ -1109,11 +1072,9 @@ class ProductRepository {
       unitAm: 'ቶን (በግምት 211 ባለ 12 ሜትር ብረት)',
       rating: 4.8,
       reviewCount: 78,
-      imageUrl:
-          'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productRebar,
       gallery: [
-        'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productRebar,
       ],
       descriptionEn:
           'High-yield deformed ribbed rebar #8 (8mm diameter, Grade 60). Essential for beam stirrups, column ties, lintels, and slab meshes. Certified under ECAE standards from leading mills: Abyssinia, Habesha, AMG, and Turk.',
@@ -1143,11 +1104,9 @@ class ProductRepository {
       unitAm: 'ቶን (በግምት 135 ባለ 12 ሜትር ብረት)',
       rating: 4.8,
       reviewCount: 86,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productRebar,
       gallery: [
-        'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productRebar,
       ],
       descriptionEn:
           'Grade 60 high-tensile deformed rebar #10 (10mm diameter) for floor slabs, beam reinforcement, and retaining walls. Available from Abyssinia, Habesha, AMG, and Turk.',
@@ -1176,11 +1135,9 @@ class ProductRepository {
       unitAm: 'ቶን (በግምት 94 ባለ 12 ሜትር ብረት)',
       rating: 4.9,
       reviewCount: 112,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productRebar,
       gallery: [
-        'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productRebar,
       ],
       descriptionEn:
           'Primary structural reinforcement rebar #12 (12mm diameter, Grade 60) for suspended slabs, ground beams, and shear walls. Available from Abyssinia, Habesha, AMG, and Turk.',
@@ -1209,12 +1166,9 @@ class ProductRepository {
       unitAm: 'ቶን (በግምት 53 ባለ 12 ሜትር ብረት)',
       rating: 4.9,
       reviewCount: 146,
-      imageUrl:
-          'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productRebar,
       gallery: [
-        'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1535732820275-9ffd998cac22?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productRebar,
       ],
       descriptionEn:
           'Heavy-duty hot-rolled ribbed rebar #16 (16mm diameter, Grade 60) designed for building columns, foundation footings, and bridge structures. Available from Abyssinia, Habesha, AMG, and Turk.',
@@ -1245,11 +1199,9 @@ class ProductRepository {
       unitAm: 'ቶን (በግምት 34 ባለ 12 ሜትር ብረት)',
       rating: 4.9,
       reviewCount: 68,
-      imageUrl:
-          'https://images.unsplash.com/photo-1535732820275-9ffd998cac22?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productRebar,
       gallery: [
-        'https://images.unsplash.com/photo-1535732820275-9ffd998cac22?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productRebar,
       ],
       descriptionEn:
           'Extra-heavy deformed rebar #20 (20mm diameter, Grade 60) for heavy structural caissons, bridge abutments, and skyscraper columns. Available from Abyssinia, Habesha, AMG, and Turk.',
@@ -1278,10 +1230,9 @@ class ProductRepository {
       unitAm: 'ቶን (በግምት 23 ባለ 12 ሜትር ብረት)',
       rating: 4.9,
       reviewCount: 42,
-      imageUrl:
-          'https://images.unsplash.com/photo-1535732820275-9ffd998cac22?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productRebar,
       gallery: [
-        'https://images.unsplash.com/photo-1535732820275-9ffd998cac22?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productRebar,
       ],
       descriptionEn:
           'Maximum-strength structural rebar #24 (24mm diameter, Grade 60) for deep civil foundations, dams, and skyscraper core columns. Available from Abyssinia, Habesha, AMG, and Turk.',
@@ -1315,11 +1266,9 @@ class ProductRepository {
       unitAm: 'ኩንታል (ባለ 50 ኪ.ግ)',
       rating: 4.9,
       reviewCount: 165,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCementDangote,
       gallery: [
-        'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCementDangote,
       ],
       descriptionEn:
           'Dangote 42.5R high-early-strength Portland cement formulated for multi-story concrete structures, structural columns, foundation footings, and civil engineering works. Premium rapid curing complying with ES EN 197-1.',
@@ -1348,11 +1297,9 @@ class ProductRepository {
       unitAm: 'ኩንታል (ባለ 50 ኪ.ግ)',
       rating: 4.8,
       reviewCount: 118,
-      imageUrl:
-          'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCementMugher,
       gallery: [
-        'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCementMugher,
       ],
       descriptionEn:
           'Mugher Cement Enterprise Portland cement trusted in national landmark infrastructure, dams, bridges, and high-load civil works.',
@@ -1380,10 +1327,9 @@ class ProductRepository {
       unitAm: 'ኩንታል (ባለ 50 ኪ.ግ)',
       rating: 4.8,
       reviewCount: 95,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCementNational,
       gallery: [
-        'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCementNational,
       ],
       descriptionEn:
           'National Cement S.C. reliable quality cement for structural casting, commercial blocks, and residential construction.',
@@ -1410,10 +1356,9 @@ class ProductRepository {
       unitAm: 'ኩንታል (ባለ 50 ኪ.ግ)',
       rating: 4.8,
       reviewCount: 104,
-      imageUrl:
-          'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCementHabesha,
       gallery: [
-        'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCementHabesha,
       ],
       descriptionEn:
           'Habesha Cement S.C. high-workability Portland cement formulated for columns, slabs, masonry block-laying, and plastering.',
@@ -1440,10 +1385,9 @@ class ProductRepository {
       unitAm: 'ኩንታል (ባለ 50 ኪ.ግ)',
       rating: 4.7,
       reviewCount: 79,
-      imageUrl:
-          'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCementEthio,
       gallery: [
-        'https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCementEthio,
       ],
       descriptionEn:
           'Ethio Cement high-durability Pozzolana cement ideal for mortar, block laying, floor screeds, and general construction.',
@@ -1470,10 +1414,9 @@ class ProductRepository {
       unitAm: 'ኩንታል (ባለ 50 ኪ.ግ)',
       rating: 4.8,
       reviewCount: 88,
-      imageUrl:
-          'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80',
+      imageUrl: AppAssets.productCementLemi,
       gallery: [
-        'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80',
+        AppAssets.productCementLemi,
       ],
       descriptionEn:
           'Lemi National Cement Industrial Complex modern high-capacity cement with superior setting times and consistent strength.',

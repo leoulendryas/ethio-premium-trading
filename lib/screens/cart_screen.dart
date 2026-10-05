@@ -7,6 +7,7 @@ import '../providers/app_state.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_product_image.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -164,8 +165,8 @@ class CartScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
                 ),
-                child: Image.network(
-                  p.imageUrl,
+                child: AppProductImage(
+                  imagePath: p.imageUrl,
                   fit: BoxFit.cover,
                   errorBuilder: (ctx, err, stack) => const Icon(Icons.construction, size: 28),
                 ),

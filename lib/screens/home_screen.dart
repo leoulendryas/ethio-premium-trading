@@ -10,6 +10,7 @@ import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
 import '../widgets/app_store_banner.dart';
+import '../widgets/app_product_image.dart';
 import '../widgets/product_card.dart';
 import '../widgets/section_heading.dart';
 
@@ -633,8 +634,8 @@ class HomeScreen extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.network(
-              cat.imageUrl,
+            AppProductImage(
+              imagePath: cat.imageUrl,
               fit: BoxFit.cover,
               errorBuilder: (ctx, err, stack) => Container(color: Colors.grey.shade900),
             ),

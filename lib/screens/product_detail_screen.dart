@@ -10,6 +10,7 @@ import '../services/review_service.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_product_image.dart';
 import '../widgets/product_card.dart';
 import '../widgets/review_modal.dart';
 import '../widgets/section_heading.dart';
@@ -312,8 +313,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
             ),
           ),
-          child: Image.network(
-            images[_selectedImageIndex % images.length],
+          child: AppProductImage(
+            imagePath: images[_selectedImageIndex % images.length],
             fit: BoxFit.cover,
             errorBuilder: (ctx, err, stack) => const Center(
               child: Icon(Icons.image_not_supported, size: 48),
@@ -342,8 +343,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       width: isSelected ? 2 : 1,
                     ),
                   ),
-                  child: Image.network(
-                    imgUrl,
+                  child: AppProductImage(
+                    imagePath: imgUrl,
                     fit: BoxFit.cover,
                     errorBuilder: (ctx, err, stack) => const Icon(Icons.image, size: 24),
                   ),

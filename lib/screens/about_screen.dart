@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../core/constants/app_assets.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_product_image.dart';
 import '../widgets/section_heading.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -302,8 +304,8 @@ class AboutScreen extends StatelessWidget {
             height: 220,
             width: double.infinity,
             color: isDark ? AppColors.darkCard : Colors.grey.shade300,
-            child: Image.network(
-              'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80',
+            child: AppProductImage(
+              imagePath: AppAssets.productSteelShs,
               fit: BoxFit.cover,
               errorBuilder: (ctx, err, stack) => const Icon(Icons.apartment, size: 48),
             ),
