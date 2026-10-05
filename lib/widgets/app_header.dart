@@ -17,7 +17,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(72);
+  Size get preferredSize => const Size.fromHeight(68);
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +26,12 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
     final isAm = appState.isAmharic;
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth >= 1024;
+    final isTablet = screenWidth >= 640 && screenWidth < 1024;
+    final isMobile = screenWidth < 640;
+    final isCompactPhone = screenWidth < 400;
 
     return Container(
-      height: 72,
+      height: isMobile ? 64 : 68,
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkBackground : AppColors.lightSurface,
         border: Border(
@@ -39,7 +42,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
       padding: EdgeInsets.symmetric(
-        horizontal: screenWidth > 1200 ? 40 : 20,
+        horizontal: screenWidth > 1200 ? 40 : (isMobile ? 12 : 20),
       ),
       child: Row(
         children: [
@@ -52,8 +55,8 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 // Sharp Architectural Red Logo Mark
                 Container(
-                  width: 40,
-                  height: 40,
+                  width: isCompactPhone ? 34 : (isMobile ? 36 : 40),
+                  height: isCompactPhone ? 34 : (isMobile ? 36 : 40),
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     color: AppColors.redPrimary,
@@ -61,15 +64,13 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
                   ),
                   child: Image.asset(
                     AppAssets.logo,
-                    width: 40,
-                    height: 40,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Center(
                       child: Text(
                         'EPT',
                         style: AppTheme.headingFont(
                           context,
-                          fontSize: 14,
+                          fontSize: isCompactPhone ? 11 : 13,
                           fontWeight: FontWeight.w900,
                           color: AppColors.pureWhite,
                           letterSpacing: 1,
@@ -78,8 +79,8 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
                     ),
                   ),
                 ),
-                if (screenWidth >= 380) ...[
-                  const SizedBox(width: 10),
+                if (screenWidth >= 340) ...[
+                  SizedBox(width: isCompactPhone ? 6 : 10),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,14 +89,14 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
                         isAm ? 'ኢትዮ ፕሪሚየም' : 'ETHIO PREMIUM',
                         style: AppTheme.headingFont(
                           context,
-                          fontSize: 16,
+                          fontSize: isCompactPhone ? 13 : (isMobile ? 14.5 : 16),
                           fontWeight: FontWeight.w800,
                           color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
-                          letterSpacing: isAm ? 0 : 0.8,
+                          letterSpacing: isAm ? 0 : 0.6,
                           isAmharic: isAm,
                         ),
                       ),
-                      if (screenWidth >= 640)
+                      if (screenWidth >= 768)
                         Text(
                           isAm ? 'ትሬዲንግ · የኮንስትራክሽን ዕቃዎች' : 'TRADING · CONSTRUCTION MATERIALS',
                           style: AppTheme.bodyFont(
@@ -128,62 +129,72 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
             const SizedBox(width: 16),
           ],
 
-          // Language Toggle (EN / AM)
-          InkWell(
-            onTap: () => appState.toggleLanguage(),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-                border: Border.all(
-                  color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
-                ),
-                borderRadius: BorderRadius.zero,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.language, size: 16, color: AppColors.redPrimary),
-                  const SizedBox(width: 6),
-                  Text(
-                    isAm ? 'EN' : 'አማ',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
-                    ),
+          // Language Toggle (EN / AM) - shown on Desktop, Tablet, and Wider Phones (>= 480)
+          if (!isMobile || screenWidth >= 480) ...[
+            InkWell(
+              onTap: () => appState.toggleLanguage(),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                  border: Border.all(
+                    color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
                   ),
-                ],
+                  borderRadius: BorderRadius.zero,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.language, size: 15, color: AppColors.redPrimary),
+                    const SizedBox(width: 5),
+                    Text(
+                      isAm ? 'EN' : 'አማ',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 8),
+            const SizedBox(width: 6),
+          ],
 
-          // Theme Toggle (Dark / Light)
-          IconButton(
-            tooltip: isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode',
-            onPressed: () => appState.toggleTheme(),
-            icon: Icon(
-              isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-              size: 20,
-              color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+          // Theme Toggle (Dark / Light) - Desktop & Tablet (also available in Drawer on phones)
+          if (isDesktop || isTablet) ...[
+            IconButton(
+              tooltip: isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode',
+              onPressed: () => appState.toggleTheme(),
+              icon: Icon(
+                isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                size: 20,
+                color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+              ),
             ),
-          ),
+          ],
 
-          // Verify.ET Receipt Verification Tool
-          IconButton(
-            tooltip: isAm ? 'የባንክ ደረሰኝ በVerify.ET አረጋግጥ' : 'Verify Bank Receipt (Verify.ET)',
-            onPressed: () => VerifyEtStandaloneDialog.show(context),
-            icon: const Icon(
-              Icons.verified_outlined,
-              size: 21,
-              color: AppColors.redPrimary,
+          // Verify.ET Receipt Verification Tool - Desktop & Tablet (also available in Drawer on phones)
+          if (isDesktop || isTablet) ...[
+            IconButton(
+              tooltip: isAm ? 'የባንክ ደረሰኝ በVerify.ET አረጋግጥ' : 'Verify Bank Receipt (Verify.ET)',
+              onPressed: () => VerifyEtStandaloneDialog.show(context),
+              icon: const Icon(
+                Icons.verified_outlined,
+                size: 21,
+                color: AppColors.redPrimary,
+              ),
             ),
-          ),
+          ],
 
           // Search button
           IconButton(
             tooltip: appState.tr('search'),
+            padding: isMobile ? const EdgeInsets.all(6) : const EdgeInsets.all(8),
+            constraints: isMobile
+                ? const BoxConstraints(minWidth: 36, minHeight: 36)
+                : const BoxConstraints(minWidth: 40, minHeight: 40),
             onPressed: () {
               if (activeRoute != '/products') {
                 Navigator.of(context).pushNamed('/products');
@@ -193,7 +204,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
             },
             icon: Icon(
               Icons.search,
-              size: 22,
+              size: isMobile ? 21 : 22,
               color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
             ),
           ),
@@ -202,35 +213,38 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
           InkWell(
             onTap: () => Navigator.of(context).pushNamed('/cart'),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              padding: EdgeInsets.symmetric(
+                horizontal: isMobile ? 6 : 10,
+                vertical: isMobile ? 6 : 8,
+              ),
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
                   Icon(
                     Icons.shopping_bag_outlined,
-                    size: 24,
+                    size: isMobile ? 22 : 24,
                     color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
                   ),
                   if (appState.cartCount > 0)
                     Positioned(
                       top: -6,
-                      right: -8,
+                      right: -7,
                       child: Container(
-                        padding: const EdgeInsets.all(4),
+                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                         decoration: const BoxDecoration(
                           color: AppColors.redPrimary,
                           borderRadius: BorderRadius.zero,
                         ),
                         constraints: const BoxConstraints(
-                          minWidth: 18,
-                          minHeight: 18,
+                          minWidth: 16,
+                          minHeight: 16,
                         ),
                         child: Text(
                           '${appState.cartCount}',
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             color: AppColors.pureWhite,
-                            fontSize: 10,
+                            fontSize: 9.5,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -243,11 +257,15 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
 
           // Mobile Drawer Hamburger Button
           if (!isDesktop) ...[
-            const SizedBox(width: 6),
+            SizedBox(width: isMobile ? 2 : 6),
             IconButton(
+              padding: isMobile ? const EdgeInsets.all(6) : const EdgeInsets.all(8),
+              constraints: isMobile
+                  ? const BoxConstraints(minWidth: 36, minHeight: 36)
+                  : const BoxConstraints(minWidth: 40, minHeight: 40),
               icon: Icon(
                 Icons.menu,
-                size: 26,
+                size: isMobile ? 24 : 26,
                 color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
               ),
               onPressed: () => Scaffold.of(context).openEndDrawer(),
