@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../core/constants/app_assets.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
@@ -155,17 +156,27 @@ class AppFooter extends StatelessWidget {
         Row(
           children: [
             Container(
-              width: 32,
-              height: 32,
-              color: AppColors.redPrimary,
-              child: Center(
-                child: Text(
-                  'EPT',
-                  style: AppTheme.headingFont(
-                    context,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.pureWhite,
+              width: 36,
+              height: 36,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: AppColors.redPrimary,
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Image.asset(
+                AppAssets.logo,
+                width: 36,
+                height: 36,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Center(
+                  child: Text(
+                    'EPT',
+                    style: AppTheme.headingFont(
+                      context,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w900,
+                      color: AppColors.pureWhite,
+                    ),
                   ),
                 ),
               ),

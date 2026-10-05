@@ -5,6 +5,7 @@ import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../models/product.dart';
 import '../providers/app_state.dart';
+import 'app_product_image.dart';
 
 class ProductCard extends StatefulWidget {
   final Product product;
@@ -72,8 +73,8 @@ class _ProductCardState extends State<ProductCard> {
                     height: 200,
                     width: double.infinity,
                     color: isDark ? AppColors.darkCard : const Color(0xFFEAEAEA),
-                    child: Image.network(
-                      p.imageUrl,
+                    child: AppProductImage(
+                      imagePath: p.imageUrl,
                       fit: BoxFit.cover,
                       errorBuilder: (ctx, err, stack) => Center(
                         child: Icon(
@@ -82,15 +83,6 @@ class _ProductCardState extends State<ProductCard> {
                           color: isDark ? AppColors.darkBorderLight : Colors.grey,
                         ),
                       ),
-                      loadingBuilder: (ctx, child, progress) {
-                        if (progress == null) return child;
-                        return const Center(
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.redPrimary,
-                          ),
-                        );
-                      },
                     ),
                   ),
                   // Category Badge (Sharp)

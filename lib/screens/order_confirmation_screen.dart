@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../core/constants/app_assets.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../models/order.dart';
@@ -66,6 +67,39 @@ class OrderConfirmationScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
+                        // Official Company Brand Header
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 32,
+                              height: 32,
+                              clipBehavior: Clip.antiAlias,
+                              decoration: BoxDecoration(
+                                color: AppColors.redPrimary,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Image.asset(
+                                AppAssets.logo,
+                                width: 32,
+                                height: 32,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Text(
+                              isAm ? 'ኢትዮ ፕሪሚየም ትሬዲንግ' : 'ETHIO PREMIUM TRADING',
+                              style: AppTheme.headingFont(
+                                context,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w800,
+                                isAmharic: isAm,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+
                         // Success Badge
                         Container(
                           width: 72,

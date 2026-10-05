@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../core/constants/app_assets.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
@@ -51,21 +52,28 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 // Sharp Architectural Red Logo Mark
                 Container(
-                  width: 38,
-                  height: 38,
-                  decoration: const BoxDecoration(
+                  width: 40,
+                  height: 40,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
                     color: AppColors.redPrimary,
-                    borderRadius: BorderRadius.zero,
+                    borderRadius: BorderRadius.circular(4),
                   ),
-                  child: Center(
-                    child: Text(
-                      'EPT',
-                      style: AppTheme.headingFont(
-                        context,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.pureWhite,
-                        letterSpacing: 1,
+                  child: Image.asset(
+                    AppAssets.logo,
+                    width: 40,
+                    height: 40,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Center(
+                      child: Text(
+                        'EPT',
+                        style: AppTheme.headingFont(
+                          context,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.pureWhite,
+                          letterSpacing: 1,
+                        ),
                       ),
                     ),
                   ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../core/constants/app_assets.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
@@ -40,17 +41,27 @@ class AppDrawer extends StatelessWidget {
                   Row(
                     children: [
                       Container(
-                        width: 34,
-                        height: 34,
-                        color: AppColors.redPrimary,
-                        child: Center(
-                          child: Text(
-                            'EPT',
-                            style: AppTheme.headingFont(
-                              context,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.pureWhite,
+                        width: 38,
+                        height: 38,
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          color: AppColors.redPrimary,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Image.asset(
+                          AppAssets.logo,
+                          width: 38,
+                          height: 38,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) => Center(
+                            child: Text(
+                              'EPT',
+                              style: AppTheme.headingFont(
+                                context,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.pureWhite,
+                              ),
                             ),
                           ),
                         ),
