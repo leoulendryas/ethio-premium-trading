@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../core/constants/app_assets.dart';
@@ -27,7 +28,7 @@ class OrderConfirmationScreen extends StatelessWidget {
         Order(
           orderNumber: 'EP-98214',
           customerName: 'Ato Solomon Mengistu',
-          phone: '+251 911 234 567',
+          phone: '+251 952 161 601',
           email: 'customer@ethiopremiumtrading.com',
           deliveryAddress: 'Bole Atlas, Project Site 12',
           city: 'Addis Ababa',
@@ -36,8 +37,8 @@ class OrderConfirmationScreen extends StatelessWidget {
           deliveryFee: 0.0,
           vat: 21750.0,
           total: 166750.0,
-          paymentMethod: 'Chapa (Telebirr)',
-          paymentReference: 'EP-CHAPA-174829103-9128',
+          paymentMethod: 'Telebirr (0952161601) / CBE (1000798561859)',
+          paymentReference: 'PENDING-EP-98214',
           createdAt: DateTime.now(),
         );
 

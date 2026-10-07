@@ -9,7 +9,6 @@ import '../providers/app_state.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
-import '../widgets/chapa_payment_dialog.dart';
 import '../services/verify_et_service.dart';
 import '../widgets/verify_et_payment_dialog.dart';
 
@@ -28,7 +27,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final _addressController = TextEditingController();
   final _cityController = TextEditingController(text: 'Addis Ababa (Bole)');
   final _notesController = TextEditingController();
-  String _selectedPaymentGateway = 'verify_et'; // 'verify_et' or 'chapa'
+  String _selectedPaymentGateway = 'direct_transfer'; // 'direct_transfer' or 'verify_et'
 
   @override
   void dispose() {
@@ -103,7 +102,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  void _triggerChapaPayment(AppState appState) {
+  void _triggerDirectPayment(AppState appState) {
     if (!_formKey.currentState!.validate()) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -119,43 +118,34 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       return;
     }
 
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => ChapaPaymentDialog(
-        totalAmount: appState.total,
-        customerName: _nameController.text.trim(),
-        email: _emailController.text.trim(),
-        phone: _phoneController.text.trim(),
-        onPaymentSuccess: (txRef, method) {
-          final orderNumber = 'EP-${Random().nextInt(89999) + 10000}';
-          final order = Order(
-            orderNumber: orderNumber,
-            customerName: _nameController.text.trim(),
-            phone: _phoneController.text.trim(),
-            email: _emailController.text.trim(),
-            deliveryAddress: _addressController.text.trim(),
-            city: _cityController.text.trim(),
-            deliveryNotes: _notesController.text.trim(),
-            items: List.from(appState.cartItems),
-            subtotal: appState.subtotal,
-            deliveryFee: appState.deliveryFee,
-            vat: appState.vat,
-            total: appState.total,
-            paymentMethod: method,
-            paymentReference: txRef,
-            createdAt: DateTime.now(),
-            verificationProvider: 'Chapa',
-          );
+    final orderNumber = 'EP-${Random().nextInt(89999) + 10000}';
+    final order = Order(
+      orderNumber: orderNumber,
+      customerName: _nameController.text.trim(),
+      phone: _phoneController.text.trim(),
+      email: _emailController.text.trim(),
+      deliveryAddress: _addressController.text.trim(),
+      city: _cityController.text.trim(),
+      deliveryNotes: _notesController.text.trim(),
+      items: List.from(appState.cartItems),
+      subtotal: appState.subtotal,
+      deliveryFee: appState.deliveryFee,
+      vat: appState.vat,
+      total: appState.total,
+      paymentMethod: 'Telebirr (0952161601) / CBE (1000798561859)',
+      paymentReference: 'PENDING-$orderNumber',
+      createdAt: DateTime.now(),
+      status: 'Awaiting Settlement',
+      bankName: 'Telebirr / Commercial Bank of Ethiopia',
+      verificationProvider: 'Direct Corporate Transfer',
+      isBankVerified: false,
+    );
 
-          appState.clearCart();
+    appState.clearCart();
 
-          Navigator.of(context).pushReplacementNamed(
-            '/order-confirmation',
-            arguments: order,
-          );
-        },
-      ),
+    Navigator.of(context).pushReplacementNamed(
+      '/order-confirmation',
+      arguments: order,
     );
   }
 
@@ -236,7 +226,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               child: _deliveryForm(context, isDark, isAm, appState),
                             ),
                             const SizedBox(width: 40),
-                            // Right: Summary & Chapa button
+                            // Right: Summary & Payment button
                             Expanded(
                               flex: 5,
                               child: _checkoutSummaryCard(
@@ -417,7 +407,94 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ),
           const SizedBox(height: 14),
 
-          // Payment Option 1: Verify.ET Bank Transfer
+          // Payment Option 1: Telebirr & CBE Transfer (Pay After Checkout)
+          InkWell(
+            onTap: () {
+              setState(() {
+                _selectedPaymentGateway = 'direct_transfer';
+              });
+            },
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: _selectedPaymentGateway == 'direct_transfer'
+                    ? AppColors.redPrimary.withValues(alpha: 0.08)
+                    : (isDark ? AppColors.darkSurface : AppColors.lightBackground),
+                border: Border.all(
+                  color: _selectedPaymentGateway == 'direct_transfer'
+                      ? AppColors.redPrimary
+                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                  width: _selectedPaymentGateway == 'direct_transfer' ? 1.5 : 1,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        color: AppColors.telebirrBlue,
+                        child: const Text(
+                          'TELEBIRR',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 10,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        color: AppColors.cbeBirrPurple,
+                        child: const Text(
+                          'CBE',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 10,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          isAm ? 'ቴሌብርና CBE (ከትዕዛዝ በኋላ ይክፈሉ)' : 'Telebirr & CBE (Pay After Checkout)',
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                      Icon(
+                        _selectedPaymentGateway == 'direct_transfer'
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_off,
+                        color: _selectedPaymentGateway == 'direct_transfer'
+                            ? AppColors.redPrimary
+                            : (isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
+                        size: 18,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    isAm
+                        ? 'ትዕዛዝዎን ያረጋግጡ። በቴሌብር (0952161601) ወይም በንግድ ባንክ CBE (1000798561859) ወደ "Ethio Premium Trading PLC" ከትዕዛዝ በኋላ በቀጥታ መክፈል ይችላሉ።'
+                        : 'Submit your order now. You can settle via Telebirr (0952161601) or CBE (1000798561859) directly to "Ethio Premium Trading PLC" after checkout.',
+                    style: TextStyle(
+                      fontSize: 11,
+                      height: 1.4,
+                      color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          // Payment Option 2: Verify.ET Bank Transfer
           InkWell(
             onTap: () {
               setState(() {
@@ -458,7 +535,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          isAm ? 'ቀጥታ የባንክ ክፍያ (ፈጣን ማረጋገጫ)' : 'Direct Bank Transfer (Instant Verification)',
+                          isAm ? 'የባንክ ደረሰኝ በVerify.ET አረጋግጥ' : 'Instant Bank Verification (Verify.ET)',
                           style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                         ),
                       ),
@@ -478,77 +555,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     isAm
                         ? 'በCBE፣ አቢሲኒያ (BOA)፣ ቴሌብር፣ አዋሽ ወይም ዳሸን በቀጥታ አስገብተው የደረሰኝ ቁጥሩን በVerify.ET በቅጽበት ያረጋግጡ።'
                         : 'Transfer to Ethio Premium Trading CBE, BOA, Telebirr, or Awash accounts and verify your receipt automatically via Verify.ET.',
-                    style: TextStyle(
-                      fontSize: 11,
-                      height: 1.4,
-                      color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-
-          // Payment Option 2: Chapa Online Gateway
-          InkWell(
-            onTap: () {
-              setState(() {
-                _selectedPaymentGateway = 'chapa';
-              });
-            },
-            child: Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: _selectedPaymentGateway == 'chapa'
-                    ? AppColors.chapaGreen.withValues(alpha: 0.08)
-                    : (isDark ? AppColors.darkSurface : AppColors.lightBackground),
-                border: Border.all(
-                  color: _selectedPaymentGateway == 'chapa'
-                      ? AppColors.chapaGreen
-                      : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                  width: _selectedPaymentGateway == 'chapa' ? 1.5 : 1,
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        color: AppColors.chapaGreen,
-                        child: const Text(
-                          'CHAPA',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 10,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          isAm ? 'ቻፓ ኦንላይን ክፍያ (ካርድና ዋሌት)' : 'Chapa Online Gateway (Cards & Wallets)',
-                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
-                        ),
-                      ),
-                      Icon(
-                        _selectedPaymentGateway == 'chapa'
-                            ? Icons.radio_button_checked
-                            : Icons.radio_button_off,
-                        color: _selectedPaymentGateway == 'chapa'
-                            ? AppColors.chapaGreen
-                            : (isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
-                        size: 18,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    appState.tr('chapaDescription'),
                     style: TextStyle(
                       fontSize: 11,
                       height: 1.4,
@@ -659,18 +665,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             )
           else
             ElevatedButton(
-              onPressed: () => _triggerChapaPayment(appState),
+              onPressed: () => _triggerDirectPayment(appState),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.chapaGreen,
+                backgroundColor: AppColors.redPrimary,
                 padding: const EdgeInsets.symmetric(vertical: 20),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.payment, size: 20, color: Colors.white),
+                  const Icon(Icons.check_circle_outline, size: 20, color: Colors.white),
                   const SizedBox(width: 10),
                   Text(
-                    appState.tr('payWithChapa'),
+                    isAm
+                        ? 'ትዕዛዝ አረጋግጥ (በቴሌብር ወይም በCBE ይክፈሉ)'
+                        : 'Complete Order (Pay via Telebirr / CBE)',
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w900,
