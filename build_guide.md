@@ -11,15 +11,15 @@ This file is the build spec for this project. Follow it as the source of truth f
 - **Timeline:** ~1.5 weeks. **Budget:** full $25k scope.
 - **Content ownership after launch:** fixed content, no CMS — the client is fine with direct code edits for updates. Leoul owns maintenance/bug fixes for the first few months.
 
-⚠️ **Reality check on timeline:** 1.5 weeks is tight for a bilingual Flutter web+app build with a full product catalog, cart, Chapa payments, and a quote-request flow. Build in this priority order and treat anything past Phase 2 as stretch goals:
-- **Phase 1 (MVP, ship first):** Home, Product catalog + filtering, Product detail, Cart/Checkout with Chapa, Request-a-Quote flow, About, Contact, FAQ, EN/AM toggle
+⚠️ **Reality check on timeline:** 1.5 weeks is tight for a bilingual Flutter web+app build with a full product catalog, cart, Telebirr & CBE payments, and a quote-request flow. Build in this priority order and treat anything past Phase 2 as stretch goals:
+- **Phase 1 (MVP, ship first):** Home, Product catalog + filtering, Product detail, Cart/Checkout with Telebirr & CBE, Request-a-Quote flow, About, Contact, FAQ, EN/AM toggle
 - **Phase 2:** Reviews/ratings, branch/location pages, testimonials, animations/motion polish
 - **Phase 3 / stretch:** anything not explicitly requested — don't build unrequested features
 
 ## 2. Tech Stack
 - **Frontend:** Flutter (single codebase → web build + Android/iOS app), responsive layouts (don't just scale the mobile layout up — desktop should use the extra space well, per the client's request)
-- **Backend/database:** the client said no custom backend is needed, but a product catalog + cart + quote requests + payments **cannot work as a static site** — this needs a real backend. **Recommended: Firebase** (Firestore for products/orders/quotes, Firebase Auth if accounts end up needed, Cloud Storage for product images, Cloud Functions for the Chapa payment webhook). Firebase pairs natively with Flutter and is fast to stand up within this timeline — flag this correction to the client rather than silently skipping a backend.
-- **Payments:** [Chapa](https://developer.chapa.co/) — Ethiopian payment gateway, client's explicit choice
+- **Backend/database:** the client said no custom backend is needed, but a product catalog + cart + quote requests + payments **cannot work as a static site** — this needs a real backend. **Recommended: Firebase** (Firestore for products/orders/quotes, Firebase Auth if accounts end up needed, Cloud Storage for product images). Firebase pairs natively with Flutter and is fast to stand up within this timeline — flag this correction to the client rather than silently skipping a backend.
+- **Payments:** **Telebirr** (`0952161601`) and **CBE** (`1000798561859` - Ethio Premium Trading PLC) direct corporate transfers, with **Verify.ET** instant bank receipt verification.
 - **Hosting:** client mentioned "free Vercel or something" as a placeholder until their domain is ready. Since the backend is Firebase, **Firebase Hosting** is the more natural fit (one platform, generous free tier, works cleanly with Flutter web builds) — use that unless told otherwise. Domain is being purchased separately; point it at hosting once ready.
 - **Standalone project** — not connected to Gara Ethiopia or any other existing codebase/backend; separate repo.
 
@@ -125,13 +125,13 @@ Multiple separate pages (not a single-page scroller). Every headline/body line b
 - Confirmation: *"Thanks — your request is in. Our team will reach out shortly."*
 
 ### 4.6 Cart / Checkout
-**Wireframe:** cart (line items with qty stepper, price, remove, subtotal, "Proceed to Checkout") → checkout (delivery details form, order summary, Chapa payment) → confirmation page.
+**Wireframe:** cart (line items with qty stepper, price, remove, subtotal, "Proceed to Checkout") → checkout (delivery details form, order summary, Telebirr & CBE selection / Verify.ET) → confirmation page.
 
 **Draft copy:**
 - Empty cart: *"Your cart is empty. Browse our products to get started."*
 - Checkout header: **"Checkout"**
-- Payment button: **Pay with Chapa**
-- Confirmation: *"Order Confirmed! Thank you — we'll be in touch shortly with delivery details. Order #[XXXX]"*
+- Payment button: **Complete Order (Pay via Telebirr / CBE)**
+- Confirmation: *"Order Placed Successfully! Settle payment via Telebirr (0952161601) or CBE (1000798561859) to initiate dispatch. Order #[XXXX]"*
 
 ### 4.7 Contact
 **Wireframe:** header → intro → contact form (Name, Email, Phone, Message) → contact info block (phone, email, address, hours) → social icons. (No interactive map — out of scope per brief.)
@@ -146,7 +146,7 @@ Multiple separate pages (not a single-page scroller). Every headline/body line b
 
 **Draft sample entries (replace/expand with real answers before launch):**
 - *"What areas do you deliver to?"* — "We currently deliver to Addis Ababa and surrounding regions. Contact us to confirm availability for your location."
-- *"What payment methods do you accept?"* — "We accept payments through Chapa, including major mobile money and card options."
+- *"What payment methods do you accept?"* — "We accept direct payments through Telebirr (0952161601) and Commercial Bank of Ethiopia - CBE (1000798561859), with instant Verify.ET receipt verification."
 - *"Can I get a quote for a bulk order?"* — "Yes — use our Request a Quote page and we'll respond with pricing."
 
 ### 4.9 Branch / Location Pages
@@ -160,7 +160,7 @@ Embed star rating + review list + "Write a Review" on product pages; optionally 
 - Product search (in nav + on the catalog page)
 - Product detail pages
 - Shopping cart + checkout
-- **Chapa** payment integration
+- **Telebirr & CBE Bank Transfer** payment integration with **Verify.ET** verification
 - **Request a Quote** flow (a lightweight booking/consultation form, not full calendar scheduling unless specified)
 - Contact form → submits to email, with spam protection (CAPTCHA) and an auto-confirmation email back to the sender
 - Real-time form validation

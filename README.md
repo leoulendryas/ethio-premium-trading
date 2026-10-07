@@ -13,7 +13,7 @@
   - Full product catalog with live search, category filtering, and price sliders.
   - Image gallery, interactive technical specifications tables, and related materials.
   - Seamless shopping cart with Ethiopian VAT (15%) and dynamic site delivery calculations.
-  - **Chapa Payment Gateway** integration supporting **Telebirr**, **CBE Birr**, **Awash Birr**, and Debit/Credit Cards.
+  - **Telebirr & CBE Corporate Settlement** with direct pay-after-checkout instructions and instant **Verify.ET** bank verification.
   - Contractor **Request a Quote (RFQ)** flow with custom bill of quantities specifications.
   - **Instant English ↔ Amharic (አማርኛ)** toggle across all screens.
   - Dark & Light mode themes featuring a bold architectural design system with razor-sharp corners (`BorderRadius.zero`).
@@ -62,17 +62,16 @@ The platform provides a reactive, zero-latency language toggle (`EN` ↔ `አማ
 
 ---
 
-## 💳 4. Ethiopian Chapa Payment Integration
+## 💳 4. Ethiopian Telebirr & CBE Banking Integration
 
-The platform includes a native Chapa integration (`lib/services/chapa_service.dart` and `lib/widgets/chapa_payment_dialog.dart`):
-- Generates unique transaction references: `EP-CHAPA-${timestamp}-${random}`.
-- Allows customers to select their preferred Ethiopian payment instrument:
-  - **Telebirr** (ቴሌብር)
-  - **CBE Birr** (የኢትዮጵያ ንግድ ባንክ)
-  - **Awash Birr** (አዋሽ ባንክ)
-  - **Debit / Credit Cards** (Visa / Mastercard)
-- Live verification simulation with PIN/OTP processing states.
-- On success, generates an official Order Confirmation record (`EP-XXXXX`) with printable/downloadable tax invoice receipt.
+The platform provides direct corporate payment settlement for **Ethio Premium Trading PLC** after checkout:
+- **Telebirr:** `0952161601` (Account Holder: **Ethio Premium Trading PLC**)
+- **Commercial Bank of Ethiopia (CBE):** `1000798561859` (Account Holder: **Ethio Premium Trading PLC**)
+- **Direct Pay-After-Checkout:** Instant 1-tap clipboard copying of account numbers and reference formatting with order numbers (`EP-XXXXX`).
+- **Instant Bank Receipt Verification via Verify.ET:**
+  - Automated integration (`lib/services/verify_et_service.dart` and `lib/widgets/verify_et_payment_dialog.dart`) supporting **CBE**, **Telebirr**, **Bank of Abyssinia**, and **Awash Bank**.
+  - Confirms settlement into corporate accounts without manual wait times.
+- Official Order Confirmation records (`EP-XXXXX`) with printable/downloadable tax invoices.
 
 ---
 
@@ -99,32 +98,32 @@ lib/
 │   └── app_state.dart                 # Reactive state (Cart, Locale, Theme, Filters)
 ├── services/
 │   ├── branch_service.dart            # Addis Ababa & regional branch data
-│   ├── chapa_service.dart             # Chapa payment processing logic
 │   ├── contact_service.dart           # Contact form handler
 │   ├── product_repository.dart        # Full catalog dataset with ETB pricing
 │   ├── quote_service.dart             # Project RFQ submission and tracking
-│   └── review_service.dart            # Contractor ratings and reviews
+│   ├── review_service.dart            # Contractor ratings and reviews
+│   └── verify_et_service.dart         # Verify.ET bank verification engine
 ├── widgets/
 │   ├── animated_material_cube.dart    # 3D interactive rotating showcase
 │   ├── app_drawer.dart                # Responsive mobile navigation drawer
 │   ├── app_footer.dart                # Universal footer with sitemap & badges
 │   ├── app_header.dart                # Sticky navigation bar with controls
 │   ├── app_store_banner.dart          # Play Store app announcement prompt
-│   ├── chapa_payment_dialog.dart      # Interactive Chapa payment sheet
 │   ├── product_card.dart              # Sharp high-contrast product card
 │   ├── review_modal.dart              # "Write a Review" customer dialog
-│   └── section_heading.dart           # Architectural heading with red accent bar
+│   ├── section_heading.dart           # Architectural heading with red accent bar
+│   └── verify_et_payment_dialog.dart  # Interactive Verify.ET payment dialog
 └── screens/
     ├── about_screen.dart              # Company story, credentials & lab testing
     ├── branches_screen.dart           # Bole, Merkato, Kality & Hawassa depots
     ├── cart_screen.dart               # Shopping cart & order calculations
     ├── catalog_screen.dart            # Search, filter sidebar & products grid
-    ├── checkout_screen.dart           # Delivery details form & Chapa payment
+    ├── checkout_screen.dart           # Delivery details & payment selection
     ├── contact_screen.dart            # Inquiries, dispatch hotlines & hours
     ├── faq_screen.dart                # Accordion grouped by Ordering/Delivery/Payment
     ├── home_screen.dart               # High-impact Hero with 3D motion & value props
     ├── legal_screen.dart              # Terms of Service & Privacy Policy
-    ├── order_confirmation_screen.dart # Order success badge & receipt
+    ├── order_confirmation_screen.dart # Order success badge & pay-after-checkout guide
     ├── product_detail_screen.dart     # Gallery, specs table, reviews & related
     └── quote_screen.dart              # Commercial contractor RFQ portal
 ```
@@ -186,12 +185,14 @@ firebase deploy --only hosting
 
 ---
 
-## 🔑 8. Chapa API Keys Configuration
+## 🔑 8. Verify.ET API Keys Configuration
 
-To connect live Chapa payment credentials:
-1. Open [lib/services/chapa_service.dart](file:///home/leoul/ethio-premium-trading/lib/services/chapa_service.dart).
-2. Replace `testPublicKey` with your live secret/public key from your [Chapa Dashboard](https://dashboard.chapa.co/).
-3. For server-side webhook verification, configure a Cloud Function or webhook endpoint pointing to your Chapa account callback URL.
+To connect live Ethiopian banking verification credentials:
+1. Open [lib/services/verify_et_service.dart](file:///home/leoul/ethio-premium-trading/lib/services/verify_et_service.dart).
+2. Configure `apiKey` with your live token from [Verify.ET](https://verify.et).
+3. The platform verifies transactions against official settlement accounts:
+   - **Telebirr:** `0952161601`
+   - **Commercial Bank of Ethiopia (CBE):** `1000798561859`
 
 ---
 

@@ -66,8 +66,8 @@ class LegalScreen extends StatelessWidget {
                         context,
                         title: isAm ? '1. የትዕዛዝ ማረጋገጫና አቅርቦት' : '1. Order Acceptance & Site Delivery',
                         content: isAm
-                            ? 'በኢትዮ ፕሪሚየም ትሬዲንግ በኩል የሚደረጉ ትዕዛዞች በሙሉ በቻፓ በኩል የተረጋገጠ ክፍያ ከተፈጸመ በኋላ ወይም በጽሑፍ የተረጋገጠ የፕሮፎርማ ስምምነት ሲኖር ተግባራዊ ይሆናሉ። የሳይት አድራሻና የመኪና መግቢያ ምቹነት በደንበኛው መረጋገጥ አለበት።'
-                            : 'All orders submitted through Ethio Premium Trading are processed upon confirmed payment verification through Chapa or authorized commercial credit agreements. Customers are responsible for ensuring jobsite accessibility for 20 to 40-ton multi-axle freight vehicles.',
+                            ? 'በኢትዮ ፕሪሚየም ትሬዲንግ በኩል የሚደረጉ ትዕዛዞች በሙሉ በቴሌብር (0952161601)፣ በCBE (1000798561859) ወይም በተረጋገጠ የባንክ ክፍያ ከተፈጸመ በኋላ ወይም በጽሑፍ የተረጋገጠ የፕሮፎርማ ስምምነት ሲኖር ተግባራዊ ይሆናሉ። የሳይት አድራሻና የመኪና መግቢያ ምቹነት በደንበኛው መረጋገጥ አለበት።'
+                            : 'All orders submitted through Ethio Premium Trading are processed upon confirmed payment verification through Telebirr (0952161601), Commercial Bank of Ethiopia - CBE (1000798561859), or authorized commercial credit agreements. Customers are responsible for ensuring jobsite accessibility for 20 to 40-ton multi-axle freight vehicles.',
                         isDark: isDark,
                       ),
                       _legalBlock(
@@ -88,8 +88,8 @@ class LegalScreen extends StatelessWidget {
                         context,
                         title: isAm ? '3. የደንበኞች መረጃ ጥበቃ' : '3. Customer Data & Privacy',
                         content: isAm
-                            ? 'የደንበኞች ስልክ፣ ኢሜይልና የሳይት አድራሻ ለትዕዛዝ ማጓጓዣና ለሂሳብ ደረሰኝ አገልግሎት ብቻ የሚውል ሲሆን ለሶስተኛ ወገን አይተላለፍም። የክፍያ መረጃዎች በቻፓ የደህንነት ስርዓት የተጠበቁ ናቸው።'
-                            : 'Ethio Premium Trading values commercial client confidentiality. Contact information and site addresses are strictly used for delivery coordination, invoicing, and order status updates. Payment details are handled by PCI-DSS compliant Chapa gateways.',
+                            ? 'የደንበኞች ስልክ፣ ኢሜይልና የሳይት አድራሻ ለትዕዛዝ ማጓጓዣና ለሂሳብ ደረሰኝ አገልግሎት ብቻ የሚውል ሲሆን ለሶስተኛ ወገን አይተላለፍም። የክፍያ መረጃዎች በከፍተኛ የባንክና የቴሌኮም የደህንነት ስርዓት የተጠበቁ ናቸው።'
+                            : 'Ethio Premium Trading values commercial client confidentiality. Contact information and site addresses are strictly used for delivery coordination, invoicing, and order status updates. Payment details are handled securely through verified banking and telecom networks.',
                         isDark: isDark,
                       ),
                     ],

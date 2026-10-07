@@ -7,14 +7,71 @@ import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../models/order.dart';
 import '../providers/app_state.dart';
+import '../services/verify_et_service.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/verify_et_payment_dialog.dart';
 
-class OrderConfirmationScreen extends StatelessWidget {
+class OrderConfirmationScreen extends StatefulWidget {
   final Order? order;
 
   const OrderConfirmationScreen({super.key, this.order});
+
+  @override
+  State<OrderConfirmationScreen> createState() => _OrderConfirmationScreenState();
+}
+
+class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
+  Order? _currentOrder;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentOrder = widget.order;
+  }
+
+  void _triggerVerifyEt(Order effectiveOrder, AppState appState) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => VerifyEtPaymentDialog(
+        totalAmount: effectiveOrder.total,
+        customerName: effectiveOrder.customerName,
+        email: effectiveOrder.email,
+        phone: effectiveOrder.phone,
+        onVerificationSuccess: (result) {
+          final bankInfo = VerifyEtService.getBank(result.bank ?? 'cbe');
+          final bankTitle = bankInfo?.nameEn ?? (result.bank?.toUpperCase() ?? 'Ethiopian Bank');
+
+          setState(() {
+            _currentOrder = effectiveOrder.copyWith(
+              isBankVerified: true,
+              status: 'Payment Verified & Confirmed',
+              paymentMethod: 'Bank Transfer ($bankTitle)',
+              paymentReference: result.reference ?? effectiveOrder.paymentReference,
+              bankName: bankTitle,
+              verificationProvider: 'Verify.ET',
+              verifyEtRequestId: result.requestId,
+            );
+          });
+
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                appState.isAmharic
+                    ? 'ክፍያዎ በVerify.ET በተሳካ ሁኔታ ተረጋግጧል!'
+                    : 'Payment verified successfully via Verify.ET!',
+              ),
+              backgroundColor: AppColors.success,
+              duration: const Duration(seconds: 3),
+              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+            ),
+          );
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +81,8 @@ class OrderConfirmationScreen extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final currencyFormatter = NumberFormat('#,##0.00', 'en_US');
 
-    final effectiveOrder = order ??
+    final effectiveOrder = _currentOrder ??
+        widget.order ??
         Order(
           orderNumber: 'EP-98214',
           customerName: 'Ato Solomon Mengistu',
@@ -41,6 +99,8 @@ class OrderConfirmationScreen extends StatelessWidget {
           paymentReference: 'PENDING-EP-98214',
           createdAt: DateTime.now(),
         );
+
+    final isVerified = effectiveOrder.isBankVerified;
 
     return Scaffold(
       appBar: const AppHeader(activeRoute: '/'),
@@ -101,20 +161,26 @@ class OrderConfirmationScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 20),
 
-                        // Success Badge
+                        // Success / Status Badge
                         Container(
                           width: 72,
                           height: 72,
-                          decoration: const BoxDecoration(
-                            color: AppColors.success,
+                          decoration: BoxDecoration(
+                            color: isVerified ? AppColors.success : AppColors.redPrimary,
                             shape: BoxShape.rectangle,
                           ),
-                          child: const Icon(Icons.check, color: Colors.white, size: 44),
+                          child: Icon(
+                            isVerified ? Icons.check : Icons.hourglass_top,
+                            color: Colors.white,
+                            size: 40,
+                          ),
                         ),
                         const SizedBox(height: 24),
 
                         Text(
-                          appState.tr('orderConfirmed'),
+                          isVerified
+                              ? appState.tr('orderConfirmed')
+                              : (isAm ? 'ትዕዛዝዎ ተመዝግቧል!' : 'Order Placed Successfully!'),
                           style: AppTheme.headingFont(
                             context,
                             fontSize: 30,
@@ -124,7 +190,11 @@ class OrderConfirmationScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          appState.tr('orderThankYou'),
+                          isVerified
+                              ? appState.tr('orderThankYou')
+                              : (isAm
+                                  ? 'እናመሰግናለን! ዕቃዎችዎ ከጭነት መጋዘን ወዲያውኑ እንዲነሱ ከዚህ በታች በቴሌብር ወይም በCBE ክፍያዎን ይፈጽሙ።'
+                                  : 'Thank you for your order! To initiate site dispatch, please complete payment using Telebirr or CBE below.'),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 15,
@@ -162,7 +232,7 @@ class OrderConfirmationScreen extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    effectiveOrder.isBankVerified
+                                    isVerified
                                         ? (isAm ? 'የባንክ ደረሰኝ ቁጥር' : 'Bank Receipt / Reference')
                                         : appState.tr('paymentRef'),
                                     style: TextStyle(
@@ -175,13 +245,13 @@ class OrderConfirmationScreen extends StatelessWidget {
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontFamily: 'monospace',
-                                      color: effectiveOrder.isBankVerified ? AppColors.redPrimary : AppColors.chapaGreen,
+                                      color: isVerified ? AppColors.success : AppColors.redPrimary,
                                       fontWeight: FontWeight.w800,
                                     ),
                                   ),
                                 ],
                               ),
-                              if (effectiveOrder.isBankVerified || effectiveOrder.verificationProvider == 'Verify.ET') ...[
+                              if (isVerified || effectiveOrder.verificationProvider == 'Verify.ET') ...[
                                 const SizedBox(height: 10),
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -208,19 +278,140 @@ class OrderConfirmationScreen extends StatelessWidget {
                             ],
                           ),
                         ),
+
+                        // Pay After Checkout Instructions Card
+                        if (!isVerified) ...[
+                          const SizedBox(height: 24),
+                          Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                              border: Border.all(
+                                color: AppColors.redPrimary,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.account_balance_wallet,
+                                      color: AppColors.redPrimary,
+                                      size: 22,
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      child: Text(
+                                        isAm
+                                            ? 'ከትዕዛዝ በኋላ ክፍያ የሚፈጽሙበት መመሪያ'
+                                            : 'Payment Instructions (Pay After Checkout)',
+                                        style: AppTheme.headingFont(
+                                          context,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w900,
+                                          isAmharic: isAm,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  isAm
+                                      ? 'ጭነት ከመጋዘን እንዲነሳ አጠቃላይ ክፍያውን (${currencyFormatter.format(effectiveOrder.total)} ብር) ከዚህ በታች ያሉትን የኩባንያውን ይፋዊ የክፍያ አማራጮች በመጠቀም ይክፈሉ፡'
+                                      : 'To dispatch materials to your project site, please settle the order total of ${currencyFormatter.format(effectiveOrder.total)} ETB using either of our corporate options:',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    height: 1.4,
+                                    color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+
+                                // Option 1: Telebirr
+                                _paymentAccountCard(
+                                  context: context,
+                                  isDark: isDark,
+                                  isAm: isAm,
+                                  badgeLabel: 'TELEBIRR',
+                                  badgeColor: AppColors.telebirrBlue,
+                                  title: isAm ? 'ቴሌብር (Telebirr)' : 'Telebirr Mobile Payment',
+                                  accountNumber: '0952161601',
+                                  accountName: 'Ethio Premium Trading PLC',
+                                  instruction: isAm
+                                      ? 'ወደ 0952161601 ያስተላልፉ። በማስታወሻ (Remark) ላይ የትዕዛዝ ቁጥር #${effectiveOrder.orderNumber} ያስገቡ።'
+                                      : 'Transfer to 0952161601. Enter Order #${effectiveOrder.orderNumber} in your transfer remark/reason.',
+                                ),
+                                const SizedBox(height: 12),
+
+                                // Option 2: Commercial Bank of Ethiopia (CBE)
+                                _paymentAccountCard(
+                                  context: context,
+                                  isDark: isDark,
+                                  isAm: isAm,
+                                  badgeLabel: 'CBE',
+                                  badgeColor: AppColors.cbeBirrPurple,
+                                  title: isAm
+                                      ? 'የኢትዮጵያ ንግድ ባንክ (CBE)'
+                                      : 'Commercial Bank of Ethiopia (CBE)',
+                                  accountNumber: '1000798561859',
+                                  accountName: 'Ethio Premium Trading PLC',
+                                  instruction: isAm
+                                      ? 'ወደ ሂሳብ ቁጥር 1000798561859 ያስገቡ። በማስታወሻ ላይ የትዕዛዝ ቁጥር #${effectiveOrder.orderNumber} ያስገቡ።'
+                                      : 'Deposit/Transfer to account 1000798561859. Use Order #${effectiveOrder.orderNumber} in the description.',
+                                ),
+                                const SizedBox(height: 16),
+
+                                // Instant Verify.ET Button
+                                ElevatedButton.icon(
+                                  onPressed: () => _triggerVerifyEt(effectiveOrder, appState),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: AppColors.redPrimary,
+                                    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                                  ),
+                                  icon: const Icon(Icons.verified, size: 18, color: Colors.white),
+                                  label: Text(
+                                    isAm
+                                        ? 'የከፈሉበትን ደረሰኝ በVerify.ET አረጋግጥ'
+                                        : 'Verify Bank Receipt via Verify.ET',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 13,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+
                         const SizedBox(height: 28),
 
                         // Recap Info
                         _detailRow(isAm ? 'የደንበኛ ስም:' : 'Customer Name:', effectiveOrder.customerName, isDark),
                         _detailRow(isAm ? 'ስልክ ቁጥር:' : 'Phone Number:', effectiveOrder.phone, isDark),
-                        _detailRow(isAm ? 'የማድረሻ ቦታ:' : 'Delivery Location:', '${effectiveOrder.deliveryAddress}, ${effectiveOrder.city}', isDark),
+                        _detailRow(
+                          isAm ? 'የማድረሻ ቦታ:' : 'Delivery Location:',
+                          '${effectiveOrder.deliveryAddress}, ${effectiveOrder.city}',
+                          isDark,
+                        ),
                         _detailRow(isAm ? 'የክፍያ ዘዴ:' : 'Payment Method:', effectiveOrder.paymentMethod, isDark),
                         if (effectiveOrder.bankName != null)
                           _detailRow(isAm ? 'የከፈሉበት ባንክ:' : 'Issuing Bank:', effectiveOrder.bankName!, isDark),
                         if (effectiveOrder.verifyEtRequestId != null)
                           _detailRow('Verify.ET Request ID:', effectiveOrder.verifyEtRequestId!, isDark),
                         _detailRow(
-                          isAm ? 'አጠቃላይ የተከፈለ:' : 'Total Amount Paid:',
+                          isAm ? 'የትዕዛዝ ሁኔታ:' : 'Order Status:',
+                          effectiveOrder.status,
+                          isDark,
+                        ),
+                        _detailRow(
+                          isAm
+                              ? (isVerified ? 'አጠቃላይ የተከፈለ:' : 'አጠቃላይ የሚከፈል:')
+                              : (isVerified ? 'Total Amount Paid:' : 'Total Amount Due:'),
                           '${currencyFormatter.format(effectiveOrder.total)} ETB',
                           isDark,
                           highlight: true,
@@ -241,7 +432,7 @@ class OrderConfirmationScreen extends StatelessWidget {
                                     content: Text(
                                       isAm
                                           ? 'የታክስ ደረሰኝ (Tax Invoice) ተዘጋጅቷል'
-                                          : 'Tax Invoice & Receipt generated for order ${effectiveOrder.orderNumber}.',
+                                          : 'Tax Invoice & BOQ receipt generated for order ${effectiveOrder.orderNumber}.',
                                     ),
                                     backgroundColor: AppColors.redPrimary,
                                     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
@@ -271,25 +462,164 @@ class OrderConfirmationScreen extends StatelessWidget {
     );
   }
 
+  Widget _paymentAccountCard({
+    required BuildContext context,
+    required bool isDark,
+    required bool isAm,
+    required String badgeLabel,
+    required Color badgeColor,
+    required String title,
+    required String accountNumber,
+    required String accountName,
+    required String instruction,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.lightSurface,
+        border: Border.all(
+          color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+          width: 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                color: badgeColor,
+                child: Text(
+                  badgeLabel,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 10,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: accountNumber));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        isAm
+                            ? '$badgeLabel ($accountNumber) ወደ ቅንጥብ ሰሌዳ ተገልብጧል'
+                            : '$badgeLabel ($accountNumber) copied to clipboard!',
+                      ),
+                      backgroundColor: AppColors.redPrimary,
+                      duration: const Duration(seconds: 2),
+                      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                    ),
+                  );
+                },
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  visualDensity: VisualDensity.compact,
+                ),
+                icon: const Icon(Icons.copy, size: 14),
+                label: Text(
+                  isAm ? 'ገልብጥ' : 'Copy',
+                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Text(
+                isAm ? 'የሂሳብ ቁጥር / ስልክ: ' : 'Account / Phone: ',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                ),
+              ),
+              SelectableText(
+                accountNumber,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                  fontFamily: 'monospace',
+                  letterSpacing: 0.5,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Text(
+                isAm ? 'የሂሳብ ስም: ' : 'Account Holder: ',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                ),
+              ),
+              Text(
+                accountName,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            instruction,
+            style: TextStyle(
+              fontSize: 11,
+              height: 1.3,
+              color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _detailRow(String label, String value, bool isDark, {bool highlight = false}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+          Expanded(
+            flex: 4,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+              ),
             ),
           ),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: highlight ? 16 : 13,
-              fontWeight: highlight ? FontWeight.w900 : FontWeight.w700,
-              color: highlight ? AppColors.redPrimary : null,
+          const SizedBox(width: 12),
+          Expanded(
+            flex: 6,
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: TextStyle(
+                fontSize: highlight ? 16 : 13,
+                fontWeight: highlight ? FontWeight.w900 : FontWeight.w700,
+                color: highlight ? AppColors.redPrimary : null,
+              ),
             ),
           ),
         ],

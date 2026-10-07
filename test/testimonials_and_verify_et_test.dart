@@ -42,8 +42,13 @@ void main() {
       expect(bankIds, containsAll(['cbe', 'boa', 'telebirr', 'awash', 'dashen', 'cbebirr', 'siinqee', 'mpesa']));
 
       final cbe = VerifyEtService.getBank('cbe')!;
-      expect(cbe.settlementAccount, equals('1000482919302'));
+      expect(cbe.settlementAccount, equals('1000798561859'));
       expect(cbe.accountHolder, contains('Ethio Premium Trading'));
+
+      final telebirr = VerifyEtService.getBank('telebirr')!;
+      expect(telebirr.settlementAccount, equals('0952161601'));
+      expect(telebirr.settlementAccount.endsWith('01'), isTrue);
+      expect(telebirr.accountHolder, contains('Ethio Premium Trading'));
 
       final boa = VerifyEtService.getBank('boa')!;
       expect(boa.requiresSuffix, isTrue);
@@ -73,7 +78,7 @@ void main() {
               'source': 'account_registry',
               'bank': 'cbe',
               'receiverAccount': '1****7441',
-              'matchedSettlementAccount': '1000482919302',
+              'matchedSettlementAccount': '1000798561859',
               'reason': 'receiver_mask_matches_visible_digits',
             },
           }
@@ -110,7 +115,7 @@ void main() {
         final body = jsonDecode(request.body) as Map<String, dynamic>;
         expect(body['bank'], equals('cbe'));
         expect(body['reference'], equals('fHCxy123456'));
-        expect(body['settlementAccount'], equals('1000482919302'));
+        expect(body['settlementAccount'], equals('1000798561859'));
 
         return http.Response(
           jsonEncode({
@@ -130,7 +135,7 @@ void main() {
                 'timestamp': '2026-02-20T12:00:00.000Z',
                 'settlementAccountMatch': {
                   'matched': true,
-                  'matchedSettlementAccount': '1000482919302',
+                  'matchedSettlementAccount': '1000798561859',
                 }
               }
             ],
