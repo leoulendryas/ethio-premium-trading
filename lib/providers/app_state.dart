@@ -19,6 +19,12 @@ class AppState extends ChangeNotifier {
 
   AppState() {
     _loadPreferences();
+    _loadManagedProducts();
+  }
+
+  Future<void> _loadManagedProducts() async {
+    await ProductRepository.loadCustomProducts();
+    notifyListeners();
   }
 
   // Getters
@@ -197,5 +203,44 @@ class AppState extends ChangeNotifier {
             return b.rating.compareTo(a.rating);
         }
       });
+  }
+
+  // Manager Product Operations
+  List<Product> get allProducts => List.unmodifiable(ProductRepository.products);
+
+  void addProduct(Product product) {
+    ProductRepository.addProduct(product);
+    notifyListeners();
+  }
+
+  void updateProduct(Product product) {
+    ProductRepository.updateProduct(product);
+    notifyListeners();
+  }
+
+  void updateProductPrice(String productId, double newPrice) {
+    final product = ProductRepository.getProductById(productId);
+    if (product != null) {
+      ProductRepository.updateProduct(product.copyWith(priceEtb: newPrice));
+      notifyListeners();
+    }
+  }
+
+  void toggleProductStock(String productId) {
+    final product = ProductRepository.getProductById(productId);
+    if (product != null) {
+      ProductRepository.updateProduct(product.copyWith(inStock: !product.inStock));
+      notifyListeners();
+    }
+  }
+
+  void deleteProduct(String productId) {
+    ProductRepository.deleteProduct(productId);
+    notifyListeners();
+  }
+
+  void resetProductsToDefault() {
+    ProductRepository.resetToDefaultProducts();
+    notifyListeners();
   }
 }

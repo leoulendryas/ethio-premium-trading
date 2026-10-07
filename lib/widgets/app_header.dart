@@ -4,7 +4,6 @@ import '../core/constants/app_assets.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
-import 'verify_et_standalone_dialog.dart';
 
 class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   final String activeRoute;
@@ -25,8 +24,8 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
     final isDark = appState.isDarkMode;
     final isAm = appState.isAmharic;
     final screenWidth = MediaQuery.of(context).size.width;
-    final isDesktop = screenWidth >= 1024;
-    final isTablet = screenWidth >= 640 && screenWidth < 1024;
+    final isDesktop = screenWidth >= 1150;
+    final isTablet = screenWidth >= 640 && screenWidth < 1150;
     final isMobile = screenWidth < 640;
     final isCompactPhone = screenWidth < 400;
 
@@ -115,18 +114,28 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
 
-          const Spacer(),
-
-          // Desktop Navigation Links
           if (isDesktop) ...[
-            _navItem(context, '/', appState.tr('navHome'), activeRoute == '/'),
-            _navItem(context, '/products', appState.tr('navProducts'), activeRoute == '/products'),
-            _navItem(context, '/quote', appState.tr('navQuote'), activeRoute == '/quote'),
-            _navItem(context, '/branches', appState.tr('navBranches'), activeRoute == '/branches'),
-            _navItem(context, '/about', appState.tr('navAbout'), activeRoute == '/about'),
-            _navItem(context, '/faq', appState.tr('navFaq'), activeRoute == '/faq'),
-            _navItem(context, '/contact', appState.tr('navContact'), activeRoute == '/contact'),
             const SizedBox(width: 16),
+            Expanded(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _navItem(context, '/', appState.tr('navHome'), activeRoute == '/'),
+                    _navItem(context, '/products', appState.tr('navProducts'), activeRoute == '/products'),
+                    _navItem(context, '/quote', appState.tr('navQuote'), activeRoute == '/quote'),
+                    _navItem(context, '/branches', appState.tr('navBranches'), activeRoute == '/branches'),
+                    _navItem(context, '/about', appState.tr('navAbout'), activeRoute == '/about'),
+                    _navItem(context, '/faq', appState.tr('navFaq'), activeRoute == '/faq'),
+                    _navItem(context, '/contact', appState.tr('navContact'), activeRoute == '/contact'),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 16),
+          ] else ...[
+            const Spacer(),
           ],
 
           // Language Toggle (EN / AM) - shown on Desktop, Tablet, and Wider Phones (>= 480)
@@ -175,18 +184,6 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
             ),
           ],
 
-          // Verify.ET Receipt Verification Tool - Desktop & Tablet (also available in Drawer on phones)
-          if (isDesktop || isTablet) ...[
-            IconButton(
-              tooltip: isAm ? 'የባንክ ደረሰኝ በVerify.ET አረጋግጥ' : 'Verify Bank Receipt (Verify.ET)',
-              onPressed: () => VerifyEtStandaloneDialog.show(context),
-              icon: const Icon(
-                Icons.verified_outlined,
-                size: 21,
-                color: AppColors.redPrimary,
-              ),
-            ),
-          ],
 
           // Search button
           IconButton(

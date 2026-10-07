@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../core/constants/app_assets.dart';
 import '../models/category.dart';
 import '../models/product.dart';
@@ -60,7 +62,7 @@ class ProductRepository {
     ),
   ];
 
-  static final List<Product> products = [
+  static final List<Product> _defaultProducts = [
     // ==========================================
     // 1. EGA ROOFING SHEETS (ኢጂኤ የጣሪያ ቆርቆሮ)
     // Priced per meter (/m)
@@ -1432,6 +1434,53 @@ class ProductRepository {
       inStock: true,
     ),
   ];
+
+  static List<Product> products = List<Product>.from(_defaultProducts);
+  static const String _storageKey = 'ept_managed_products_v1';
+
+  static Future<void> loadCustomProducts() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final jsonString = prefs.getString(_storageKey);
+      if (jsonString != null && jsonString.isNotEmpty) {
+        final List<dynamic> list = jsonDecode(jsonString) as List<dynamic>;
+        products = list
+            .map((item) => Product.fromJson(item as Map<String, dynamic>))
+            .toList();
+      }
+    } catch (_) {}
+  }
+
+  static Future<void> saveCustomProducts() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final list = products.map((p) => p.toJson()).toList();
+      await prefs.setString(_storageKey, jsonEncode(list));
+    } catch (_) {}
+  }
+
+  static void addProduct(Product product) {
+    products.insert(0, product);
+    saveCustomProducts();
+  }
+
+  static void updateProduct(Product product) {
+    final index = products.indexWhere((p) => p.id == product.id);
+    if (index >= 0) {
+      products[index] = product;
+      saveCustomProducts();
+    }
+  }
+
+  static void deleteProduct(String productId) {
+    products.removeWhere((p) => p.id == productId);
+    saveCustomProducts();
+  }
+
+  static void resetToDefaultProducts() {
+    products = List<Product>.from(_defaultProducts);
+    saveCustomProducts();
+  }
 
   static List<Product> getFeaturedProducts() {
     return products.where((p) => p.isFeatured).toList();

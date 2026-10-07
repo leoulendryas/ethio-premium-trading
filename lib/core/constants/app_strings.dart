@@ -213,6 +213,99 @@ class AppStrings {
       'appDownloadSubtitle': 'Order construction materials directly to your site from your phone.',
       'playStore': 'Google Play Store',
       'appStore': 'Apple App Store',
+
+      // About Page Detailed Sections
+      'aboutUsTitle': 'About Us',
+      'aboutUsSubtitle':
+          'From foundation to finish — powering Ethiopia’s skyline with certified structural steel, EGA roofing, factory cement, and uncompromising reliability.',
+      'whoWeAreTitle': 'Who We Are',
+      'whoWeAreBadge': 'WHO WE ARE',
+      'whoWeAreLead':
+          'Ethio Premium Trading is an established industrial building materials supplier based in Addis Ababa, Ethiopia.',
+      'whoWeAreP1':
+          'We supply contractors, institutional builders, and developers across Ethiopia with certified, high-grade structural supplies directly sourced from premier domestic and international manufacturers.',
+      'whoWeAreP2':
+          'Operating heavy warehousing and distribution hubs in Kality and Merkato, we bridge the gap between heavy industrial mills and active job sites with crane logistics and guaranteed delivery windows.',
+      'ourMissionTitle': 'Our Mission',
+      'ourMissionDesc':
+          'To empower Ethiopia’s construction sector by delivering fully certified, mill-tested building materials at competitive wholesale prices, backed by rapid site delivery and technical integrity.',
+      'ourVisionTitle': 'Our Vision',
+      'ourVisionDesc':
+          'To be East Africa’s most trusted and technologically advanced building supplies network, recognized for elevating quality benchmarks, eliminating project downtime, and supporting durable infrastructure.',
+      'coreValuesTitle': 'Core Values',
+      'coreValuesSubtitle':
+          'The foundational principles that guide every shipment, inspection, and customer relationship.',
+      'valIntegrityTitle': 'Integrity & Transparency',
+      'valIntegrityDesc':
+          'Certified weights, honest mill grades, and transparent wholesale pricing with zero hidden distributor markups.',
+      'valQualityTitle': 'Uncompromising Quality',
+      'valQualityDesc':
+          'Every rebar bundle, cement batch, and EGA roofing sheet strictly adheres to ECAE, ASTM, and EN standards.',
+      'valReliabilityTitle': 'Site Delivery Reliability',
+      'valReliabilityDesc':
+          'Our own heavy transport fleet and crane offloading systems keep your project moving without costly delays.',
+      'valSafetyTitle': 'Structural Safety',
+      'valSafetyDesc':
+          'Supplying high-yield tensile materials engineered to withstand seismic and structural loads for generations.',
+      'valCustomerTitle': 'Builder Partnerships',
+      'valCustomerDesc':
+          'Dedicated estimating engineers, fast BOQ breakdowns, and flexible credit terms for verified contractors.',
+      'valSustainabilityTitle': 'Sustainable Building',
+      'valSustainabilityDesc':
+          'Promoting durable, energy-efficient building solutions while partnering with responsible domestic mills.',
+      'whyChooseUsTitle': 'Why Choose Us',
+      'whyChooseUsSubtitle':
+          'Why top developers, consultants, and contractors choose Ethio Premium Trading as their long-term supply partner.',
+      'wcu1Title': 'Direct Factory Partnerships',
+      'wcu1Desc':
+          'Direct volume allocations from prime mills eliminate intermediary margins, giving you best-in-market wholesale rates.',
+      'wcu2Title': 'Rapid Fleet Logistics',
+      'wcu2Desc':
+          'Guaranteed fast dispatch across Addis Ababa and regional corridors, backed by boom cranes for immediate site placement.',
+      'wcu3Title': 'Strategic Buffer Reserves',
+      'wcu3Desc':
+          'Massive stock reserves across Kality and Merkato depots protect your timeline from sudden market shortages.',
+      'wcu4Title': 'Technical BOQ Estimates',
+      'wcu4Desc':
+          'Send your Bill of Quantities to our engineering desk for rapid, optimized volume breakdowns within hours.',
+      'commitmentToQualityTitle': 'Our Commitment to Quality',
+      'commitmentToQualitySubtitle':
+          'Structural safety is our highest pledge. Every material we dispatch is certified, tested, and 100% guaranteed.',
+      'qualityPillar1Title': 'Mill Test Certificates (MTC)',
+      'qualityPillar1Desc':
+          'Every bundle of rebar (Grade 60 / B500B) comes with traceable heat numbers, yield strength, and chemical analysis certificates.',
+      'qualityPillar2Title': 'Freshness-Checked Cement',
+      'qualityPillar2Desc':
+          'Direct rotation from Dangote, Derba, and Muger factories ensures no stale or hydrated cement bags, with verified 28-day MPa strength.',
+      'qualityPillar3Title': 'Precision Gauge & Zinc Coating',
+      'qualityPillar3Desc':
+          'Guaranteed sheet thickness (0.32mm, 0.40mm, 0.50mm) and high-density zinc/aluminum coatings for maximum corrosion resistance.',
+      'qualityPillar4Title': 'Replacement & Conformity Guarantee',
+      'qualityPillar4Desc':
+          'If any delivered material fails your site engineer’s inspection or ECAE conformity standards, we replace it immediately at zero cost.',
+
+      // 404 Not Found Page
+      'notFoundBadge': 'PAGE NOT FOUND',
+      'notFoundCode': '404',
+      'notFoundTitle': 'Blueprint Missing — Page Not Found',
+      'notFoundDesc':
+          'The material specifications or page you are looking for doesn’t exist, was relocated, or is currently under construction.',
+      'notFoundPath': 'Requested URL: {path}',
+      'goBack': 'Go Back',
+      'backToHome': 'Back to Home',
+      'exploreCatalog': 'Browse Catalog',
+      'quickLinksTitle': 'Looking for Construction Materials?',
+      'quickLinksSubtitle':
+          'Navigate directly to our popular product categories and commercial services:',
+      'quickCatRoofing': 'Roofing Sheets (EGA & CIS)',
+      'quickCatRebar': 'Reinforcement Rebar (ፌሮ)',
+      'quickCatCement': 'Factory Direct Cement',
+      'quickCatSteel': 'Tubolare & Hollow Sections',
+      'needImmediateHelp': 'Need Immediate Assistance?',
+      'needImmediateHelpDesc':
+          'Our materials coordinators are standing by to verify stock, process orders, and answer your technical questions.',
+      'chatOnWhatsApp': 'Chat on WhatsApp',
+      'callSalesDesk': 'Call Sales Desk',
     },
     'am': {
       // Brand
@@ -421,6 +514,98 @@ class AppStrings {
       'appDownloadSubtitle': 'የግንባታ ዕቃዎችን በቀጥታ ከስልክዎ ወደ ሳይትዎ ያዝዙ።',
       'playStore': 'ጉግል ፕሌይ ስቶር',
       'appStore': 'አፕል አፕ ስቶር',
+
+      // About Page Detailed Sections
+      'aboutUsTitle': 'ስለ እኛ',
+      'aboutUsSubtitle':
+          'ከመሰረት እስከ ጣሪያ — በአዲስ አበባና በመላው ኢትዮጵያ ለሚገኙ ግንባታዎች ጥራት ያለው የፌሮ ብረት፣ የኢጂኤ ጣሪያ፣ የፋብሪካ ሲሚንቶና መዋቅራዊ ዕቃዎችን በታማኝነት እናቀርባለን።',
+      'whoWeAreTitle': 'እኛ ማን ነን?',
+      'whoWeAreBadge': 'ስለ ድርጅታችን',
+      'whoWeAreLead':
+          'ኢትዮ ፕሪሚየም ትሬዲንግ ዋና መሥሪያ ቤቱ በአዲስ አበባ የሚገኝ ቀዳሚና አስተማማኝ የግንባታ ዕቃዎች አቅራቢ ድርጅት ነው።',
+      'whoWeAreP1':
+          'በመላው ኢትዮጵያ ለሚገኙ ኮንትራክተሮች፣ አልሚዎችና ግንበኞች ደረጃቸውን የጠበቁ የግንባታ ግብዓቶችን በቀጥታ ከዋና ዋና የሀገር ውስጥና ዓለም አቀፍ አምራቾች እናቀርባለን።',
+      'whoWeAreP2':
+          'በቃሊቲና በመርካቶ በሚገኙ ግዙፍ መጋዘኖቻችንና የከባድ መኪናዎች ስምሪት በመታገዝ በዋና ፋብሪካዎችና በግንባታ ሳይቶች መካከል ፈጣንና አስተማማኝ ድልድይ ሆነን እናገለግላለን።',
+      'ourMissionTitle': 'ተልዕኳችን',
+      'ourMissionDesc':
+          'የተረጋገጠ ጥራት ያላቸውን የግንባታ ዕቃዎች በተመጣጣኝ የጅምላ ዋጋ፣ በፈጣን የሳይት ትራንስፖርትና በከፍተኛ ታማኝነት በማቅረብ የኢትዮጵያን የግንባታ ዘርፍ ማጠናከርና ማገዝ።',
+      'ourVisionTitle': 'ራዕያችን',
+      'ourVisionDesc':
+          'በምስራቅ አፍሪካ ቀዳሚና በቴክኖሎጂ የታገዘ የግንባታ ዕቃዎች አቅራቢ በመሆን የጥራት ደረጃን ማሳደግ፣ የፕሮጀክት መዘግየትን ማስቀረትና ዘላቂ መሰረተ ልማት መገንባት።',
+      'coreValuesTitle': 'መሰረታዊ እሴቶቻችን',
+      'coreValuesSubtitle':
+          'እያንዳንዱን የዕቃ ርክክብ፣ ፍተሻና የደንበኛ ግንኙነት የሚመሩ የማይናወጡ የሥራ መርሆዎቻችን።',
+      'valIntegrityTitle': 'ታማኝነትና ግልጽነት',
+      'valIntegrityDesc':
+          'ትክክለኛ ክብደትና ልኬት፣ የተረጋገጠ የብረት ደረጃ እና ግልጽ የጅምላ ዋጋ ያለ ምንም ድብቅ የደላላ ወጪ።',
+      'valQualityTitle': 'የማይደራደሩበት ጥራት',
+      'valQualityDesc':
+          'እያንዳንዱ የፌሮ ሎት፣ ሲሚንቶና የኢጂኤ ቆርቆሮ የኢትዮጵያ ደረጃዎች ኤጀንሲ (ECAE) እና የዓለም አቀፍ ደረጃዎችን በጥብቅ ያሟላል።',
+      'valReliabilityTitle': 'አስተማማኝ የሳይት አቅርቦት',
+      'valReliabilityDesc':
+          'የራሳችን የከባድ መኪናዎችና ክሬን አቅርቦት የኮንትራክተሩ የሥራ ጊዜ ሳይስተጓጎል ፈጣን የሳይት ርክክብ ያረጋግጣል።',
+      'valSafetyTitle': 'የመዋቅር ደህንነት',
+      'valSafetyDesc':
+          'ለከፍተኛ የመሬት መንቀጥቀጥና መዋቅራዊ ጫና የሚቋቋሙ የተፈተኑ መዋቅራዊ ዕቃዎችን ለትውልድ ማቅረብ።',
+      'valCustomerTitle': 'የግንበኞች አጋርነት',
+      'valCustomerDesc':
+          'የBOQ ግምት እገዛ፣ የቴክኒክ ድጋፍ እና ለታማኝ ኮንትራክተሮች ተለዋዋጭ የክፍያ ሁኔታዎች።',
+      'valSustainabilityTitle': 'ቀጣይነት ያለው ግንባታ',
+      'valSustainabilityDesc':
+          'አካባቢን የሚጠብቁና ኃይል ቆጣቢ የግንባታ ግብዓቶችን እንዲሁም የሀገር ውስጥ አምራቾችን ማበረታታት።',
+      'whyChooseUsTitle': 'ለምን እኛን ይመርጣሉ?',
+      'whyChooseUsSubtitle':
+          'ትልልቅ አልሚዎችና ኮንትራክተሮች ኢትዮ ፕሪሚየም ትሬዲንግን ለረጅም ጊዜ አጋርነት የሚመርጡባቸው ዋና ምክንያቶች።',
+      'wcu1Title': 'ቀጥታ የፋብሪካ የጅምላ ዋጋ',
+      'wcu1Desc':
+          'ከዋና አምራቾች ጋር ቀጥተኛ ስምምነት ስላለን ደላላ የሌለበት እውነተኛ የጅምላ ዋጋ ለደንበኞቻችን እናቀርባለን።',
+      'wcu2Title': 'ፈጣን የማጓጓዣ መርከብና ክሬን',
+      'wcu2Desc':
+          'የራሳችን የጭነት መኪኖችና ክሬኖች በአዲስ አበባና በክልሎች በሚገኙ ሳይቶችዎ ድረስ ዕቃዎችን ያለምንም መዘግየት ያደርሳሉ።',
+      'wcu3Title': 'ግዙፍ የመጠባበቂያ ክምችት',
+      'wcu3Desc':
+          'በቃሊቲና መርካቶ በሚገኙ መጋዘኖቻችን በቂ ክምችት ስላለን ድንገተኛ የገበያ እጥረት ፕሮጀክትዎን አያስተጓጉልም።',
+      'wcu4Title': 'የቴክኒክና የBOQ ግምት እገዛ',
+      'wcu4Desc':
+          'የፕሮጀክትዎን የBOQ ሰነድ ይላኩልን፤ የኢንጂነሪንግ ቡድናችን በጥቂት ሰዓታት ውስጥ ትክክለኛ የዋጋ ዝርዝር ያዘጋጅልዎታል።',
+      'commitmentToQualityTitle': 'ለጥራት ያለን ቁርጠኝነት',
+      'commitmentToQualitySubtitle':
+          'በህንፃና መዋቅር ደህንነት ላይ በፍጹም አንደራደርም። የምናቀርበው እያንዳንዱ ዕቃ የተፈተነ፣ የተረጋገጠና ዋስትና ያለው ነው።',
+      'qualityPillar1Title': 'የፋብሪካ የጥራት ሰርተፊኬት (MTC)',
+      'qualityPillar1Desc':
+          'እያንዳንዱ የፌሮ ብረት ዝርዝር (Grade 60 / B500B) የፋብሪካ የጥራት ሰርተፊኬትና የኬሚካል ይዘት ማረጋገጫ አለው።',
+      'qualityPillar2Title': 'ትኩስና በላብራቶሪ የተረጋገጠ ሲሚንቶ',
+      'qualityPillar2Desc':
+          'ቀጥታ ከዳንጎቴ፣ ደርባና ሙገር ፋብሪካዎች ስለሚጫን የረጠበ ወይም የቆየ ሲሚንቶ የለም፤ የ28 ቀን ጥንካሬው የተረጋገጠ ነው።',
+      'qualityPillar3Title': 'ትክክለኛ የኢጂኤ ውፍረትና ዚንክ ሽፋን',
+      'qualityPillar3Desc':
+          'ትክክለኛ ውፍረት (0.32ሚሜ፣ 0.40ሚሜ፣ 0.50ሚሜ) እና ዝገትን የሚከላከል የዚንክ ሽፋን ስላለው ለኢትዮጵያ የአየር ንብረት አስተማማኝ ነው።',
+      'qualityPillar4Title': 'የመተካትና የጥራት ዋስትና',
+      'qualityPillar4Desc':
+          'በሳይት መሀንዲስ ምርመራ ወይም በECAE ደረጃ መመዘኛ ያላለፈ ማንኛውም ዕቃ ያለ ምንም ተጨማሪ ወጪ ወዲያውኑ ይተካል።',
+
+      // 404 Not Found Page
+      'notFoundBadge': 'ገጹ አልተገኘም',
+      'notFoundCode': '404',
+      'notFoundTitle': 'ገጹ አልተገኘም — የፈለጉት ገጽ የለም',
+      'notFoundDesc':
+          'የጠየቁት ገጽ ወይም የግንባታ ዕቃ ዝርዝር አልተገኘም፤ ተዛውሮ፣ ተሰርዞ ወይም በግንባታ ላይ ሊሆን ይችላል።',
+      'notFoundPath': 'የተጠየቀው አድራሻ: {path}',
+      'goBack': 'ወደ ኋላ ተመለስ',
+      'backToHome': 'ወደ ዋና ገጽ ተመለስ',
+      'exploreCatalog': 'ምርቶችን ይመልከቱ',
+      'quickLinksTitle': 'የግንባታ ዕቃዎችን ይፈልጋሉ?',
+      'quickLinksSubtitle': 'በቀጥታ ወደ ተወዳጅ የምርት ክፍሎችና አገልግሎቶች ይሂዱ:',
+      'quickCatRoofing': 'የጣሪያ ክዳን (ኢጂኤ እና ቆርቆሮ)',
+      'quickCatRebar': 'የፌሮ ብረት',
+      'quickCatCement': 'የፋብሪካ ሲሚንቶ',
+      'quickCatSteel': 'ቱቦላሬና መዋቅራዊ ብረቶች',
+      'needImmediateHelp': 'አስቸኳይ እርዳታ ይፈልጋሉ?',
+      'needImmediateHelpDesc':
+          'የሽያጭና የትራንስፖርት አስተባባሪዎቻችን የክምችት ሁኔታን ለማረጋገጥና ጥያቄዎችዎን ለመመለስ ዝግጁ ናቸው።',
+      'chatOnWhatsApp': 'በዋትስአፕ ያግኙን',
+      'callSalesDesk': 'ለሽያጭ ክፍል ይደውሉ',
     },
   };
 

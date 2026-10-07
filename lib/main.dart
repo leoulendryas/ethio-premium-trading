@@ -12,9 +12,12 @@ import 'screens/contact_screen.dart';
 import 'screens/faq_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/legal_screen.dart';
+import 'screens/manage_screen.dart';
+import 'screens/not_found_screen.dart';
 import 'screens/order_confirmation_screen.dart';
 import 'screens/product_detail_screen.dart';
 import 'screens/quote_screen.dart';
+import 'widgets/floating_whatsapp_button.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,6 +42,14 @@ class EthioPremiumTradingApp extends StatelessWidget {
       themeMode: appState.themeMode,
       theme: AppTheme.lightTheme(appState.isAmharic),
       darkTheme: AppTheme.darkTheme(appState.isAmharic),
+      builder: (context, child) {
+        return Stack(
+          children: [
+            ?child,
+            const FloatingWhatsAppButton(),
+          ],
+        );
+      },
       initialRoute: '/',
       onGenerateRoute: (settings) {
         switch (settings.name) {
@@ -104,13 +115,27 @@ class EthioPremiumTradingApp extends StatelessWidget {
               settings: settings,
               builder: (_) => const LegalScreen(),
             );
+          case '/manage':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const ManageScreen(),
+            );
+          case '/404':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => NotFoundScreen(routePath: settings.name),
+            );
           default:
             return MaterialPageRoute(
               settings: settings,
-              builder: (_) => const HomeScreen(),
+              builder: (_) => NotFoundScreen(routePath: settings.name),
             );
         }
       },
+      onUnknownRoute: (settings) => MaterialPageRoute(
+        settings: settings,
+        builder: (_) => NotFoundScreen(routePath: settings.name),
+      ),
     );
   }
 }

@@ -465,15 +465,18 @@ class HomeScreen extends StatelessWidget {
             children: [
               Container(width: 6, height: 6, color: AppColors.redPrimary),
               const SizedBox(width: 8),
-              Text(
-                isAm
-                    ? 'የኢትዮጵያ ቀዳሚ የኮንስትራክሽን ዕቃዎች አቅራቢ'
-                    : 'ETHIOPIA’S PREMIER CONSTRUCTION SUPPLIER',
-                style: const TextStyle(
-                  color: AppColors.redPrimary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.1,
+              Flexible(
+                child: Text(
+                  isAm
+                      ? 'የኢትዮጵያ ቀዳሚ የኮንስትራክሽን ዕቃዎች አቅራቢ'
+                      : 'ETHIOPIA’S PREMIER CONSTRUCTION SUPPLIER',
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppColors.redPrimary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.1,
+                  ),
                 ),
               ),
             ],
@@ -731,24 +734,29 @@ class HomeScreen extends StatelessWidget {
                   (idx) => const Icon(Icons.star, size: 16, color: AppColors.starGold),
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                color: AppColors.success.withValues(alpha: 0.12),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.verified, size: 12, color: AppColors.success),
-                    const SizedBox(width: 4),
-                    Text(
-                      isAm ? 'የተረጋገጠ አጋር' : 'VERIFIED PARTNER',
-                      style: const TextStyle(
-                        fontSize: 9,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.success,
-                        letterSpacing: 0.5,
+              Flexible(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  color: AppColors.success.withValues(alpha: 0.12),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.verified, size: 12, color: AppColors.success),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          isAm ? 'የተረጋገጠ አጋር' : 'VERIFIED PARTNER',
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.success,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ],

@@ -45,4 +45,96 @@ class Product {
   String getDescription(String lang) => lang == 'am' ? descriptionAm : descriptionEn;
   String getUnit(String lang) => lang == 'am' ? unitAm : unitEn;
   String getCategoryName(String lang) => lang == 'am' ? categoryNameAm : categoryNameEn;
+
+  Product copyWith({
+    String? id,
+    String? nameEn,
+    String? nameAm,
+    String? categoryId,
+    String? categoryNameEn,
+    String? categoryNameAm,
+    double? priceEtb,
+    String? unitEn,
+    String? unitAm,
+    double? rating,
+    int? reviewCount,
+    String? imageUrl,
+    List<String>? gallery,
+    String? descriptionEn,
+    String? descriptionAm,
+    Map<String, String>? specs,
+    bool? isFeatured,
+    bool? isPopular,
+    bool? inStock,
+  }) {
+    return Product(
+      id: id ?? this.id,
+      nameEn: nameEn ?? this.nameEn,
+      nameAm: nameAm ?? this.nameAm,
+      categoryId: categoryId ?? this.categoryId,
+      categoryNameEn: categoryNameEn ?? this.categoryNameEn,
+      categoryNameAm: categoryNameAm ?? this.categoryNameAm,
+      priceEtb: priceEtb ?? this.priceEtb,
+      unitEn: unitEn ?? this.unitEn,
+      unitAm: unitAm ?? this.unitAm,
+      rating: rating ?? this.rating,
+      reviewCount: reviewCount ?? this.reviewCount,
+      imageUrl: imageUrl ?? this.imageUrl,
+      gallery: gallery ?? this.gallery,
+      descriptionEn: descriptionEn ?? this.descriptionEn,
+      descriptionAm: descriptionAm ?? this.descriptionAm,
+      specs: specs ?? this.specs,
+      isFeatured: isFeatured ?? this.isFeatured,
+      isPopular: isPopular ?? this.isPopular,
+      inStock: inStock ?? this.inStock,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'nameEn': nameEn,
+      'nameAm': nameAm,
+      'categoryId': categoryId,
+      'categoryNameEn': categoryNameEn,
+      'categoryNameAm': categoryNameAm,
+      'priceEtb': priceEtb,
+      'unitEn': unitEn,
+      'unitAm': unitAm,
+      'rating': rating,
+      'reviewCount': reviewCount,
+      'imageUrl': imageUrl,
+      'gallery': gallery,
+      'descriptionEn': descriptionEn,
+      'descriptionAm': descriptionAm,
+      'specs': specs,
+      'isFeatured': isFeatured,
+      'isPopular': isPopular,
+      'inStock': inStock,
+    };
+  }
+
+  factory Product.fromJson(Map<String, dynamic> json) {
+    return Product(
+      id: json['id'] as String? ?? '',
+      nameEn: json['nameEn'] as String? ?? '',
+      nameAm: json['nameAm'] as String? ?? '',
+      categoryId: json['categoryId'] as String? ?? '',
+      categoryNameEn: json['categoryNameEn'] as String? ?? '',
+      categoryNameAm: json['categoryNameAm'] as String? ?? '',
+      priceEtb: (json['priceEtb'] as num?)?.toDouble() ?? 0.0,
+      unitEn: json['unitEn'] as String? ?? 'pcs',
+      unitAm: json['unitAm'] as String? ?? 'ፍሬ',
+      rating: (json['rating'] as num?)?.toDouble() ?? 4.8,
+      reviewCount: (json['reviewCount'] as num?)?.toInt() ?? 10,
+      imageUrl: json['imageUrl'] as String? ?? '',
+      gallery: (json['gallery'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? [],
+      descriptionEn: json['descriptionEn'] as String? ?? '',
+      descriptionAm: json['descriptionAm'] as String? ?? '',
+      specs: (json['specs'] as Map<String, dynamic>?)?.map((k, v) => MapEntry(k, v.toString())) ?? {},
+      isFeatured: json['isFeatured'] as bool? ?? false,
+      isPopular: json['isPopular'] as bool? ?? false,
+      inStock: json['inStock'] as bool? ?? true,
+    );
+  }
 }

@@ -130,31 +130,36 @@ class _VerifyEtStandaloneDialogState extends State<VerifyEtStandaloneDialog> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        color: AppColors.redPrimary,
-                        child: const Text(
-                          'VERIFY.ET',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 1,
-                            fontSize: 12,
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          color: AppColors.redPrimary,
+                          child: const Text(
+                            'VERIFY.ET',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        isAm ? 'የባንክ ክፍያ ማረጋገጫ መሳሪያ' : 'Verify Bank Transaction',
-                        style: AppTheme.headingFont(
-                          context,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            isAm ? 'የባንክ ክፍያ ማረጋገጫ መሳሪያ' : 'Verify Bank Transaction',
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.headingFont(
+                              context,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   IconButton(
                     icon: const Icon(Icons.close, size: 20),
