@@ -39,8 +39,7 @@ class AppColors {
   static const Color info = Color(0xFF3B82F6);
   static const Color starGold = Color(0xFFFBBF24);
 
-  // Chapa & Ethiopian FinTech Accents
-  static const Color chapaGreen = Color(0xFF00C06D);
+  // Ethiopian FinTech & Banking Accents
   static const Color telebirrBlue = Color(0xFF005DAA);
   static const Color cbeBirrPurple = Color(0xFF672379);
 }

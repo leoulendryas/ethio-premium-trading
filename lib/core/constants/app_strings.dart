@@ -125,7 +125,7 @@ class AppStrings {
       'clearCart': 'Clear Cart',
       'itemRemoved': 'Item removed from cart',
 
-      // Checkout & Chapa Payment
+      // Checkout & Bank Payment
       'checkoutTitle': 'Checkout & Site Delivery',
       'deliveryDetails': '1. Delivery & Contact Details',
       'fullName': 'Full Name',
@@ -134,10 +134,10 @@ class AppStrings {
       'deliveryAddress': 'Site Address / Street / Landmark',
       'city': 'City / Sub-City',
       'deliveryNotes': 'Site Unloading & Crane Notes (Optional)',
-      'paymentMethod': '2. Payment Method (Chapa Ethiopian Gateway)',
-      'chapaDescription':
-          'Pay instantly via Telebirr, CBE Birr, Awash Birr, or Debit/Credit Card securely processed by Chapa.',
-      'payWithChapa': 'Pay with Chapa',
+      'paymentMethod': '2. Payment Method (Telebirr & CBE Bank Transfer)',
+      'paymentDescription':
+          'Pay directly to Ethio Premium Trading PLC via Telebirr (0952161601) or Commercial Bank of Ethiopia (1000798561859).',
+      'placeOrderAndPay': 'Complete Order & Pay',
       'processingPayment': 'Processing Secure Payment...',
       'orderConfirmed': 'Order Confirmed!',
       'orderThankYou':
@@ -193,7 +193,7 @@ class AppStrings {
           'Everything you need to know about purchasing, delivery logistics, standards, and payment terms.',
       'faqTopicOrdering': 'Ordering & Minimums',
       'faqTopicDelivery': 'Delivery & Logistics',
-      'faqTopicPayment': 'Payment & Chapa Security',
+      'faqTopicPayment': 'Payment Methods (Telebirr & CBE)',
 
       // Branches / Location
       'branchesTitle': 'Our Branch & Location',
@@ -427,7 +427,7 @@ class AppStrings {
       'clearCart': 'ጋሪውን ባዶ አድርግ',
       'itemRemoved': 'ዕቃው ከጋሪ ተወግዷል',
 
-      // Checkout & Chapa Payment
+      // Checkout & Bank Payment
       'checkoutTitle': 'ክፍያና ማጓጓዣ ዝርዝር',
       'deliveryDetails': '1. የመላኪያና አድራሻ መረጃ',
       'fullName': 'ሙሉ ስም',
@@ -436,10 +436,10 @@ class AppStrings {
       'deliveryAddress': 'የሳይት አድራሻ / ሰፈር / የመንገድ ስም',
       'city': 'ከተማ / ክፍለ ከተማ',
       'deliveryNotes': 'የማውረጃ ማስታወሻ (አስፈላጊ ከሆነ)',
-      'paymentMethod': '2. የክፍያ አማራጭ (ቻፓ - Chapa)',
-      'chapaDescription':
-          'በቴሌብር፣ በሲቢኢ ብር (CBE Birr)፣ አዋሽ ብር ወይም በባንክ ካርድ በቻፓ በኩል ክፍያዎን በደህንነት ይፈጽሙ።',
-      'payWithChapa': 'በቻፓ ይክፈሉ',
+      'paymentMethod': '2. የክፍያ አማራጭ (ቴሌብር እና CBE የባንክ ሂሳብ)',
+      'paymentDescription':
+          'ክፍያዎን በቀጥታ ወደ Ethio Premium Trading PLC በቴሌብር (0952161601) ወይም በኢትዮጵያ ንግድ ባንክ (1000798561859) ይክፈሉ።',
+      'placeOrderAndPay': 'ትዕዛዝ አረጋግጥና ክፍያ ፈጽም',
       'processingPayment': 'ክፍያ በመፈጸም ላይ...',
       'orderConfirmed': 'ትዕዛዝዎ ተረጋግጧል!',
       'orderThankYou':
@@ -494,7 +494,7 @@ class AppStrings {
       'faqSubtitle': 'ስለ ትዕዛዝ፣ ማጓጓዣ፣ ጥራትና የክፍያ ሁኔታ የተለመዱ ጥያቄዎችና ምላሾች።',
       'faqTopicOrdering': 'ስለ ትዕዛዝ አሰጣጥ',
       'faqTopicDelivery': 'ስለ ማጓጓዣና አቅርቦት',
-      'faqTopicPayment': 'ስለ ቻፓ ክፍያና ደህንነት',
+      'faqTopicPayment': 'የክፍያ ሁኔታ (ቴሌብር እና CBE)',
 
       // Branches / Location
       'branchesTitle': 'ቅርንጫፍና መገኛችን',

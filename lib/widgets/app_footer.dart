@@ -325,8 +325,8 @@ class AppFooter extends StatelessWidget {
         const SizedBox(height: 12),
         Text(
           isAm
-              ? 'በVerify.ET ቴክኖሎጂ የኢትዮጵያ ንግድ ባንክ፣ አቢሲኒያና ቴሌብር ደረሰኝ በቅጽበት ይረጋገጣል። በቻፓ ኦንላይን ይክፈሉ።'
-              : 'Instant Ethiopian bank transaction verification powered by Verify.ET (CBE, BOA, Telebirr, Awash) & Chapa card checkout.',
+              ? 'ቀጥታ ክፍያ ወደ Ethio Premium Trading PLC በቴሌብር (0952161601) ወይም በኢትዮጵያ ንግድ ባንክ (1000798561859)።'
+              : 'Direct corporate settlement to Ethio Premium Trading PLC via Telebirr (0952161601) or Commercial Bank of Ethiopia (1000798561859).',
           style: TextStyle(
             fontSize: 12,
             height: 1.5,
@@ -338,12 +338,10 @@ class AppFooter extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            _partnerBadge('VERIFY.ET', AppColors.redPrimary),
-            _partnerBadge('CHAPA', AppColors.chapaGreen),
-            _partnerBadge('CBE', AppColors.cbeBirrPurple),
             _partnerBadge('Telebirr', AppColors.telebirrBlue),
+            _partnerBadge('CBE', AppColors.cbeBirrPurple),
             _partnerBadge('BOA', const Color(0xFFD35400)),
-            _partnerBadge('Visa / MC', Colors.blueGrey),
+            _partnerBadge('VERIFY.ET', AppColors.redPrimary),
           ],
         ),
         const SizedBox(height: 14),

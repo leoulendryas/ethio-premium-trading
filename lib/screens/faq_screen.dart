@@ -141,8 +141,8 @@ class FaqScreen extends StatelessWidget {
                         context,
                         title: isAm ? 'ምን ዓይነት የክፍያ አማራጮችን ትቀበላላችሁ?' : 'What payment methods do you accept?',
                         content: isAm
-                            ? 'በVerify.ET የተደገፈ ቀጥታ የባንክ ክፍያ (የኢትዮጵያ ንግድ ባንክ፣ አቢሲኒያ፣ ቴሌብር፣ አዋሽ፣ ዳሸን፣ ሲቢኢ ብር) እንዲሁም በቻፓ (Chapa) በኩል ቪዛ እና ማስተርካርድ እንቀበላለን።'
-                            : 'We accept direct bank transfers with instant verification via Verify.ET (CBE, Bank of Abyssinia, Telebirr, Awash Bank, Dashen, CBE Birr), as well as online debit/credit cards (Visa, Mastercard) processed by Chapa.',
+                            ? 'ወደ "Ethio Premium Trading PLC" በቴሌብር (0952161601) ወይም በኢትዮጵያ ንግድ ባንክ - CBE (1000798561859)፣ እንዲሁም በአቢሲኒያና አዋሽ ባንክ በኩል ቀጥታ የባንክ እና የሞባይል ክፍያዎችን እንቀበላለን።'
+                            : 'We accept direct payments to Ethio Premium Trading PLC via Telebirr (0952161601), Commercial Bank of Ethiopia - CBE (1000798561859), Bank of Abyssinia, and Awash Bank, with fast verification.',
                         isDark: isDark,
                       ),
                       _accordionItem(
