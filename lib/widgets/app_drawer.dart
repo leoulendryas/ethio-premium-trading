@@ -102,6 +102,7 @@ class AppDrawer extends StatelessWidget {
                 children: [
                   _drawerItem(context, '/', Icons.home_outlined, appState.tr('navHome')),
                   _drawerItem(context, '/products', Icons.grid_view_outlined, appState.tr('navProducts')),
+                  _drawerItem(context, '/gallery', Icons.photo_library_outlined, appState.tr('navGallery')),
                   _drawerItem(context, '/quote', Icons.request_quote_outlined, appState.tr('navQuote')),
                   _drawerItem(context, '/branches', Icons.location_on_outlined, appState.tr('navBranches')),
                   _drawerItem(context, '/about', Icons.info_outline, appState.tr('navAbout')),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../core/constants/app_assets.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
@@ -319,6 +320,107 @@ class HomeScreen extends StatelessWidget {
                             runSpacing: 24,
                             children: testimonials.map((t) {
                               return _testimonialCard(context, t, width, isDark, isAm);
+                            }).toList(),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // 5.5. GALLERY SHOWCASE PREVIEW
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(
+                horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
+                vertical: 60,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1300),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SectionHeading(
+                        title: isAm ? 'የሥራዎች እና ሳይት አቅርቦት ማሳያ' : 'Operations & Project Gallery',
+                        subtitle: isAm
+                            ? 'የመጋዘን ክምችት፣ የሳይት ትራንስፖርት እና የግንባታ እቃዎች እንቅስቃሴዎችን በፎቶ ይመልከቱ።'
+                            : 'Authentic photos from our warehouse stockyards, heavy delivery fleet, and active site supplies across Ethiopia.',
+                        actionLabel: isAm ? 'ሙሉ ጋለሪ ይመልከቱ' : 'View Full Gallery',
+                        onActionTap: () => Navigator.of(context).pushNamed('/gallery'),
+                        isAmharic: isAm,
+                        isDark: isDark,
+                      ),
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final colCount = isDesktop ? 4 : (isTablet ? 2 : 1);
+                          final cardWidth = (constraints.maxWidth - (colCount - 1) * 20) / colCount;
+                          final previewImages = AppAssets.galleryImages.take(4).toList();
+
+                          return Wrap(
+                            spacing: 20,
+                            runSpacing: 20,
+                            children: previewImages.map((imgPath) {
+                              final isFirst = imgPath == AppAssets.galleryFirst;
+                              return InkWell(
+                                onTap: () => Navigator.of(context).pushNamed('/gallery'),
+                                borderRadius: BorderRadius.circular(6),
+                                child: Container(
+                                  width: cardWidth,
+                                  height: 220,
+                                  decoration: BoxDecoration(
+                                    color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                                    borderRadius: BorderRadius.circular(6),
+                                    border: Border.all(
+                                      color: isFirst
+                                          ? AppColors.redPrimary
+                                          : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                                      width: isFirst ? 1.8 : 1.0,
+                                    ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.06),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 3),
+                                      ),
+                                    ],
+                                  ),
+                                  clipBehavior: Clip.antiAlias,
+                                  child: Stack(
+                                    children: [
+                                      Positioned.fill(
+                                        child: Image.asset(
+                                          imgPath,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                      if (isFirst)
+                                        Positioned(
+                                          top: 10,
+                                          left: 10,
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                            decoration: BoxDecoration(
+                                              color: AppColors.redPrimary,
+                                              borderRadius: BorderRadius.circular(3),
+                                            ),
+                                            child: Text(
+                                              isAm ? 'ዋና ማሳያ' : 'SPOTLIGHT',
+                                              style: const TextStyle(
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w900,
+                                                color: Colors.white,
+                                                letterSpacing: 0.8,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              );
                             }).toList(),
                           );
                         },

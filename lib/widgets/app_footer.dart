@@ -276,6 +276,7 @@ class AppFooter extends StatelessWidget {
         const SizedBox(height: 16),
         _footerLink(context, '/', appState.tr('navHome'), isDark),
         _footerLink(context, '/products', appState.tr('navProducts'), isDark),
+        _footerLink(context, '/gallery', appState.tr('navGallery'), isDark),
         _footerLink(context, '/quote', appState.tr('navQuote'), isDark),
         _footerLink(context, '/branches', appState.tr('navBranches'), isDark),
         _footerLink(context, '/about', appState.tr('navAbout'), isDark),

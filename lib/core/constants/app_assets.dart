@@ -20,4 +20,23 @@ class AppAssets {
   static const String productCementHabesha = 'assets/images/products/cement_habesha.webp';
   static const String productCementEthio = 'assets/images/products/cement_ethio.webp';
   static const String productCementLemi = 'assets/images/products/cement_lemi.webp';
+
+  // Gallery Images
+  static const String galleryFirst = 'assets/images/gallery/first-gallery.PNG';
+  static const List<String> galleryImages = [
+    'assets/images/gallery/first-gallery.PNG',
+    'assets/images/gallery/IMG_9687.PNG',
+    'assets/images/gallery/IMG_9688.PNG',
+    'assets/images/gallery/IMG_9689.PNG',
+    'assets/images/gallery/IMG_9690.PNG',
+    'assets/images/gallery/IMG_9691.PNG',
+    'assets/images/gallery/IMG_9692.PNG',
+    'assets/images/gallery/IMG_9693.PNG',
+    'assets/images/gallery/IMG_9694.PNG',
+    'assets/images/gallery/IMG_9695.PNG',
+    'assets/images/gallery/IMG_9696.PNG',
+    'assets/images/gallery/IMG_9697.PNG',
+    'assets/images/gallery/IMG_9698.PNG',
+    'assets/images/gallery/IMG_9699.PNG',
+  ];
 }

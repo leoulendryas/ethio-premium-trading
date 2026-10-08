@@ -11,6 +11,7 @@ class AppStrings {
       // Navigation
       'navHome': 'Home',
       'navProducts': 'Products',
+      'navGallery': 'Gallery',
       'navAbout': 'About',
       'navQuote': 'Request a Quote',
       'navBranches': 'Branches',
@@ -306,6 +307,26 @@ class AppStrings {
           'Our materials coordinators are standing by to verify stock, process orders, and answer your technical questions.',
       'chatOnWhatsApp': 'Chat on WhatsApp',
       'callSalesDesk': 'Call Sales Desk',
+
+      // Gallery
+      'galleryTitle': 'Project & Operations Gallery',
+      'gallerySubtitle':
+          'Explore our warehouse stockpiles, direct-to-site fleet deliveries, and heavy construction material operations across Ethiopia.',
+      'galleryBadge': 'VISUAL SHOWCASE',
+      'galleryAllPhotos': 'All Photos',
+      'galleryFilterAll': 'All Operations',
+      'galleryFilterSpotlight': 'Spotlight',
+      'galleryFilterWarehouse': 'Warehouses',
+      'galleryFilterDeliveries': 'Site Fleet',
+      'galleryFilterMaterials': 'Materials',
+      'galleryPhotosCount': '{count} Photos in Gallery',
+      'gallerySpotlightTitle': 'Flagship Operations & Site Delivery',
+      'gallerySpotlightDesc':
+          'Certified high-grade building materials prepared and dispatched daily from our main logistics hubs in Addis Ababa.',
+      'galleryTapToZoom': 'Click or tap any photo for fullscreen view with high-res zoom',
+      'galleryClose': 'Close',
+      'galleryNext': 'Next Photo',
+      'galleryPrevious': 'Previous Photo',
     },
     'am': {
       // Brand
@@ -316,6 +337,7 @@ class AppStrings {
       // Navigation
       'navHome': 'ዋና ገጽ',
       'navProducts': 'ምርቶች',
+      'navGallery': 'ጋለሪ',
       'navAbout': 'ስለ እኛ',
       'navQuote': 'ዋጋ ጠይቅ',
       'navBranches': 'ቅርንጫፎች',
@@ -606,6 +628,26 @@ class AppStrings {
           'የሽያጭና የትራንስፖርት አስተባባሪዎቻችን የክምችት ሁኔታን ለማረጋገጥና ጥያቄዎችዎን ለመመለስ ዝግጁ ናቸው።',
       'chatOnWhatsApp': 'በዋትስአፕ ያግኙን',
       'callSalesDesk': 'ለሽያጭ ክፍል ይደውሉ',
+
+      // Gallery
+      'galleryTitle': 'የሥራዎች እና ምርቶች ፎቶ ማሳያ',
+      'gallerySubtitle':
+          'የመጋዘን ክምችት፣ የሳይት ትራንስፖርት አገልግሎት እና ከፍተኛ ጥራት ያላቸውን የግንባታ ግብዓቶች በፎቶ ይመልከቱ።',
+      'galleryBadge': 'የፎቶ ማሳያ',
+      'galleryAllPhotos': 'ሁሉም ፎቶዎች',
+      'galleryFilterAll': 'ሁሉም የሥራ ፎቶዎች',
+      'galleryFilterSpotlight': 'ዋና ማሳያ',
+      'galleryFilterWarehouse': 'መጋዘኖች',
+      'galleryFilterDeliveries': 'የትራንስፖርት መኪኖች',
+      'galleryFilterMaterials': 'የግንባታ እቃዎች',
+      'galleryPhotosCount': '{count} ፎቶዎች በጋለሪ ውስጥ',
+      'gallerySpotlightTitle': 'ዋና የሥራ እና የሳይት አቅርቦት ማሳያ',
+      'gallerySpotlightDesc':
+          'በአዲስ አበባ እና በመላው ኢትዮጵያ በየቀኑ የሚላኩ የተረጋገጠ ጥራት ያላቸው የግንባታ ግብዓቶች።',
+      'galleryTapToZoom': 'በሙሉ ገጽ ለማየትና ለማጉላት ፎቶውን ይጫኑ',
+      'galleryClose': 'ዝጋ',
+      'galleryNext': 'ቀጣይ ፎቶ',
+      'galleryPrevious': 'ቀዳሚ ፎቶ',
     },
   };
 

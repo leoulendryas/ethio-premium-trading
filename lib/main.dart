@@ -10,6 +10,7 @@ import 'screens/catalog_screen.dart';
 import 'screens/checkout_screen.dart';
 import 'screens/contact_screen.dart';
 import 'screens/faq_screen.dart';
+import 'screens/gallery_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/legal_screen.dart';
 import 'screens/manage_screen.dart';
@@ -89,6 +90,11 @@ class EthioPremiumTradingApp extends StatelessWidget {
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => const QuoteScreen(),
+            );
+          case '/gallery':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const GalleryScreen(),
             );
           case '/about':
             return MaterialPageRoute(

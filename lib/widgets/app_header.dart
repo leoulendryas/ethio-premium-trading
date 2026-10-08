@@ -124,6 +124,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
                   children: [
                     _navItem(context, '/', appState.tr('navHome'), activeRoute == '/'),
                     _navItem(context, '/products', appState.tr('navProducts'), activeRoute == '/products'),
+                    _navItem(context, '/gallery', appState.tr('navGallery'), activeRoute == '/gallery'),
                     _navItem(context, '/quote', appState.tr('navQuote'), activeRoute == '/quote'),
                     _navItem(context, '/branches', appState.tr('navBranches'), activeRoute == '/branches'),
                     _navItem(context, '/about', appState.tr('navAbout'), activeRoute == '/about'),
