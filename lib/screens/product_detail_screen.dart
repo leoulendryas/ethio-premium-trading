@@ -46,21 +46,28 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
 
     final reviews = ReviewService.getReviewsForProduct(product.id);
+    final isApp = appState.isMobileAppMode;
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/products'),
-      endDrawer: const AppDrawer(activeRoute: '/products'),
+      appBar: isApp
+          ? _buildAppDetailAppBar(context, product, appState, isDark)
+          : const AppHeader(activeRoute: '/products'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/products'),
+      bottomNavigationBar: isApp
+          ? _buildAppStickyBottomBar(context, product, appState, isDark, isAm, currencyFormatter)
+          : null,
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Breadcrumbs Bar
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 24,
-                vertical: 16,
-              ),
+            // Breadcrumbs Bar (ONLY on website)
+            if (!isApp)
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : 24,
+                  vertical: 16,
+                ),
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 1300),
@@ -291,9 +298,224 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
               ),
 
-            const AppFooter(),
+            // Footer (ONLY on website)
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 90),
           ],
         ),
+      ),
+    );
+  }
+
+  PreferredSizeWidget _buildAppDetailAppBar(
+    BuildContext context,
+    Product product,
+    AppState appState,
+    bool isDark,
+  ) {
+    return AppBar(
+      backgroundColor: isDark ? AppColors.darkBackground : Colors.white,
+      elevation: 0,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back),
+        color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+        onPressed: () => Navigator.of(context).maybePop(),
+      ),
+      title: Text(
+        product.getName(appState.currentLanguage),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTheme.headingFont(
+          context,
+          fontSize: 15,
+          fontWeight: FontWeight.w700,
+          color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+        ),
+      ),
+      actions: [
+        IconButton(
+          icon: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Icon(
+                Icons.shopping_bag_outlined,
+                color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+              ),
+              if (appState.cartCount > 0)
+                Positioned(
+                  top: -4,
+                  right: -4,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1.5),
+                    decoration: const BoxDecoration(
+                      color: AppColors.redPrimary,
+                    ),
+                    constraints: const BoxConstraints(minWidth: 15, minHeight: 15),
+                    child: Text(
+                      '${appState.cartCount}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          onPressed: () => Navigator.of(context).pushNamed('/cart'),
+        ),
+      ],
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(1),
+        child: Container(
+          color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+          height: 1,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAppStickyBottomBar(
+    BuildContext context,
+    Product product,
+    AppState appState,
+    bool isDark,
+    bool isAm,
+    NumberFormat formatter,
+  ) {
+    final totalPrice = product.priceEtb * _quantity;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkSurface : Colors.white,
+        border: Border(
+          top: BorderSide(
+            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+            width: 1,
+          ),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.08),
+            blurRadius: 8,
+            offset: const Offset(0, -2),
+          ),
+        ],
+      ),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        10,
+        16,
+        MediaQuery.of(context).padding.bottom > 0
+            ? MediaQuery.of(context).padding.bottom + 8
+            : 14,
+      ),
+      child: Row(
+        children: [
+          // Quantity Stepper
+          Container(
+            height: 44,
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.darkCard : AppColors.lightBackground,
+              border: Border.all(
+                color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+              ),
+            ),
+            child: Row(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.remove, size: 16),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () {
+                    if (_quantity > 1) setState(() => _quantity--);
+                  },
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(
+                    '$_quantity',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.add, size: 16),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => setState(() => _quantity++),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+
+          // Add to Cart Button with total price
+          Expanded(
+            child: SizedBox(
+              height: 44,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.redPrimary,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                  elevation: 0,
+                ),
+                onPressed: () {
+                  appState.addToCart(product, quantity: _quantity);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Row(
+                        children: [
+                          const Icon(Icons.check_circle, color: Colors.white, size: 18),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              isAm
+                                  ? '$_quantity ${product.getName('am')} ወደ ጋሪ ታክሏል!'
+                                  : 'Added $_quantity item(s) to cart!',
+                              style: const TextStyle(fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                        ],
+                      ),
+                      backgroundColor: AppColors.pureBlack,
+                      duration: const Duration(seconds: 2),
+                      action: SnackBarAction(
+                        label: isAm ? 'ጋሪ እይ' : 'View Cart',
+                        textColor: AppColors.redPrimary,
+                        onPressed: () => Navigator.of(context).pushNamed('/cart'),
+                      ),
+                    ),
+                  );
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.add_shopping_cart, size: 18),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        '${appState.tr('addToCart')} (${formatter.format(totalPrice)} ETB)',
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

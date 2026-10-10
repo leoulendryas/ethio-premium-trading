@@ -7,6 +7,7 @@ import '../providers/app_state.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../widgets/floating_whatsapp_button.dart';
 import '../widgets/section_heading.dart';
 
@@ -38,9 +39,18 @@ class NotFoundScreen extends StatelessWidget {
         ? routePath!
         : null;
 
+    final isApp = appState.isMobileAppMode;
+
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/404'),
-      endDrawer: const AppDrawer(activeRoute: '/404'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: '404 - Not Found',
+              showSearch: false,
+              showLogo: false,
+              showBackButton: true,
+            )
+          : const AppHeader(activeRoute: '/404'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/404'),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -175,10 +185,15 @@ class NotFoundScreen extends StatelessWidget {
                           // Back to Home Button
                           OutlinedButton.icon(
                             onPressed: () {
-                              Navigator.of(context).pushNamedAndRemoveUntil(
-                                '/',
-                                (route) => false,
-                              );
+                              if (isApp) {
+                                appState.setMobileTab(0);
+                                Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+                              } else {
+                                Navigator.of(context).pushNamedAndRemoveUntil(
+                                  '/',
+                                  (route) => false,
+                                );
+                              }
                             },
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -197,7 +212,12 @@ class NotFoundScreen extends StatelessWidget {
                           // Browse Catalog Button
                           OutlinedButton.icon(
                             onPressed: () {
-                              Navigator.of(context).pushNamed('/products');
+                              if (isApp) {
+                                appState.setMobileTab(1);
+                                Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+                              } else {
+                                Navigator.of(context).pushNamed('/products');
+                              }
                             },
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -409,7 +429,10 @@ class NotFoundScreen extends StatelessWidget {
               ),
             ),
 
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 40),
           ],
         ),
       ),

@@ -6,6 +6,7 @@ import '../providers/app_state.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../widgets/section_heading.dart';
 
 class LegalScreen extends StatelessWidget {
@@ -17,39 +18,48 @@ class LegalScreen extends StatelessWidget {
     final isDark = appState.isDarkMode;
     final isAm = appState.isAmharic;
     final screenWidth = MediaQuery.of(context).size.width;
+    final isApp = appState.isMobileAppMode;
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/legal'),
-      endDrawer: const AppDrawer(activeRoute: '/legal'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: isAm ? 'ሕጋዊ መረጃዎችና ውል' : 'Legal & Privacy Terms',
+              showSearch: false,
+              showLogo: false,
+              showBackButton: true,
+            )
+          : const AppHeader(activeRoute: '/legal'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/legal'),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 24,
-                vertical: 40,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 900),
-                  child: Text(
-                    isAm ? 'ሕጋዊ መረጃዎችና የአገልግሎት ውል' : 'Legal & Terms of Service',
-                    style: AppTheme.headingFont(
-                      context,
-                      fontSize: 34,
-                      fontWeight: FontWeight.w900,
-                      isAmharic: isAm,
+            if (!isApp)
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : 24,
+                  vertical: 40,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 900),
+                    child: Text(
+                      isAm ? 'ሕጋዊ መረጃዎችና የአገልግሎት ውል' : 'Legal & Terms of Service',
+                      style: AppTheme.headingFont(
+                        context,
+                        fontSize: 34,
+                        fontWeight: FontWeight.w900,
+                        isAmharic: isAm,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 20,
-                vertical: 40,
+                horizontal: screenWidth > 1200 ? 60 : (isApp ? 14 : 20),
+                vertical: isApp ? 16 : 40,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -97,7 +107,10 @@ class LegalScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 40),
           ],
         ),
       ),

@@ -10,6 +10,7 @@ import '../widgets/animated_material_cube.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../widgets/app_store_banner.dart';
 import '../widgets/app_product_image.dart';
 import '../widgets/product_card.dart';
@@ -23,6 +24,7 @@ class HomeScreen extends StatelessWidget {
     final appState = context.watch<AppState>();
     final isDark = appState.isDarkMode;
     final isAm = appState.isAmharic;
+    final isApp = appState.isMobileAppMode;
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth >= 1024;
     final isTablet = screenWidth >= 640 && screenWidth < 1024;
@@ -31,32 +33,37 @@ class HomeScreen extends StatelessWidget {
     final testimonials = ReviewService.getFeaturedTestimonials();
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/'),
-      endDrawer: const AppDrawer(activeRoute: '/'),
+      appBar: isApp
+          ? const AppMobileHeader()
+          : const AppHeader(activeRoute: '/'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/'),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // App Store / Play Store announcement banner
-            const AppStoreBanner(),
+            // App Store / Play Store announcement banner (ONLY on website)
+            if (!isApp) const AppStoreBanner(),
 
             // 1. HERO SECTION (Full-Width, High-Impact Architectural)
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.darkBackground : const Color(0xFFF0F0F0),
-                border: Border(
-                  bottom: BorderSide(
-                    color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+            if (isApp)
+              _buildAppHomeHero(context, isDark, isAm, appState)
+            else
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkBackground : const Color(0xFFF0F0F0),
+                  border: Border(
+                    bottom: BorderSide(
+                      color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+                    ),
                   ),
                 ),
-              ),
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
-                vertical: isDesktop ? 80 : 40,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1300),
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
+                  vertical: isDesktop ? 80 : 40,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1300),
                   child: isDesktop
                       ? Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -174,7 +181,13 @@ class HomeScreen extends StatelessWidget {
                         title: appState.tr('shopByCategory'),
                         subtitle: appState.tr('categorySubtitle'),
                         actionLabel: isAm ? 'ሁሉንም እይ' : 'View Full Catalog',
-                        onActionTap: () => Navigator.of(context).pushNamed('/products'),
+                        onActionTap: () {
+                          if (isApp) {
+                            appState.setMobileTab(1);
+                          } else {
+                            Navigator.of(context).pushNamed('/products');
+                          }
+                        },
                         isAmharic: isAm,
                         isDark: isDark,
                       ),
@@ -215,7 +228,13 @@ class HomeScreen extends StatelessWidget {
                         title: appState.tr('popularThisMonth'),
                         subtitle: appState.tr('popularSubtitle'),
                         actionLabel: isAm ? 'ተጨማሪ ምርቶች' : 'View All Products',
-                        onActionTap: () => Navigator.of(context).pushNamed('/products'),
+                        onActionTap: () {
+                          if (isApp) {
+                            appState.setMobileTab(1);
+                          } else {
+                            Navigator.of(context).pushNamed('/products');
+                          }
+                        },
                         isAmharic: isAm,
                         isDark: isDark,
                       ),
@@ -431,8 +450,9 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
 
-            // 6. ABOUT TEASER SECTION (Editorial Split)
-            Container(
+            // 6. ABOUT TEASER SECTION (Editorial Split - ONLY on website)
+            if (!isApp)
+              Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(
                 horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
@@ -517,7 +537,13 @@ class HomeScreen extends StatelessWidget {
                       ),
                       const SizedBox(width: 24),
                       ElevatedButton(
-                        onPressed: () => Navigator.of(context).pushNamed('/quote'),
+                        onPressed: () {
+                          if (isApp) {
+                            appState.setMobileTab(2);
+                          } else {
+                            Navigator.of(context).pushNamed('/quote');
+                          }
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.pureBlack,
                           foregroundColor: AppColors.pureWhite,
@@ -538,8 +564,240 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
 
-            // 8. UNIVERSAL FOOTER
-            const AppFooter(),
+            // 8. UNIVERSAL FOOTER (ONLY on website)
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 90),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAppHomeHero(
+    BuildContext context,
+    bool isDark,
+    bool isAm,
+    AppState appState,
+  ) {
+    return Container(
+      width: double.infinity,
+      color: isDark ? AppColors.darkBackground : const Color(0xFFF0F0F0),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Architectural Red Pill
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                color: AppColors.redPrimary,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.bolt, size: 12, color: Colors.white),
+                    const SizedBox(width: 4),
+                    Text(
+                      isAm ? 'ቀጥታ የፋብሪካ አቅርቦት' : 'DIRECT FACTORY DISPATCH',
+                      style: const TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                        letterSpacing: 0.8,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                ),
+                child: Text(
+                  isAm ? 'አዲስ አበባ እና ክልሎች' : 'ADDIS ABABA & REGIONS',
+                  style: TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+
+          // High-impact mobile title
+          Text(
+            isAm
+                ? 'ፕሪሚየም የኮንስትራክሽን ዕቃዎች ለግንባታዎ'
+                : 'Certified Construction Materials for Your Site',
+            style: AppTheme.headingFont(
+              context,
+              fontSize: 22,
+              fontWeight: FontWeight.w900,
+              height: 1.25,
+              color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+              isAmharic: isAm,
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // Mobile App Search Bar (1-tap jump to catalog search)
+          InkWell(
+            onTap: () => appState.setMobileTab(1),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.darkSurface : Colors.white,
+                border: Border.all(
+                  color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.search, size: 20, color: AppColors.redPrimary),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      isAm
+                          ? 'ሲሚንቶ፣ ፌሮ፣ ቆርቆሮ፣ ሴራሚክ ይፈልጉ...'
+                          : 'Search cement, rebar, roofing, tiles...',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    color: AppColors.redPrimary.withValues(alpha: 0.12),
+                    child: Text(
+                      isAm ? 'ፈልግ' : 'Browse',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.redPrimary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          // Quick Category Pills
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                _quickCatPill(context, appState, 'roofing', isAm ? 'ቆርቆሮ' : 'Roofing', Icons.roofing, isDark),
+                const SizedBox(width: 8),
+                _quickCatPill(context, appState, 'structural-steel', isAm ? 'መዋቅራዊ ብረት' : 'Steel', Icons.view_in_ar, isDark),
+                const SizedBox(width: 8),
+                _quickCatPill(context, appState, 'rebar', isAm ? 'ፌሮ' : 'Rebar', Icons.line_weight, isDark),
+                const SizedBox(width: 8),
+                _quickCatPill(context, appState, 'cement', isAm ? 'ሲሚንቶ' : 'Cement', Icons.inventory_2_outlined, isDark),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // Contractor RFQ Banner
+          InkWell(
+            onTap: () => appState.setMobileTab(2), // Jump to Quote tab
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.darkCard : Colors.white,
+                border: Border(
+                  left: const BorderSide(color: AppColors.redPrimary, width: 3),
+                  top: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                  right: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                  bottom: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                ),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.request_quote_outlined, color: AppColors.redPrimary, size: 24),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isAm ? 'የኮንትራክተር የዋጋ መጠየቂያ (RFQ)' : 'Contractor Project Estimate (BoQ)',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w800,
+                            color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                          ),
+                        ),
+                        Text(
+                          isAm ? 'ቀጥታ የፋብሪካ የጅምላ ዋጋ በደቂቃዎች ውስጥ' : 'Direct wholesale commercial pricing',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.redPrimary),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _quickCatPill(
+    BuildContext context,
+    AppState appState,
+    String catId,
+    String label,
+    IconData icon,
+    bool isDark,
+  ) {
+    return InkWell(
+      onTap: () {
+        appState.setSelectedCategory(catId);
+        appState.setMobileTab(1);
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: isDark ? AppColors.darkSurface : Colors.white,
+          border: Border.all(
+            color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 14, color: AppColors.redPrimary),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+                color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+              ),
+            ),
           ],
         ),
       ),
@@ -734,7 +992,11 @@ class HomeScreen extends StatelessWidget {
       child: InkWell(
         onTap: () {
           appState.setSelectedCategory(cat.id);
-          Navigator.of(context).pushNamed('/products');
+          if (appState.isMobileAppMode) {
+            appState.setMobileTab(1);
+          } else {
+            Navigator.of(context).pushNamed('/products');
+          }
         },
         child: Stack(
           fit: StackFit.expand,

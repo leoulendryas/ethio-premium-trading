@@ -8,6 +8,7 @@ import '../services/product_repository.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../widgets/product_card.dart';
 
 class CatalogScreen extends StatefulWidget {
@@ -38,6 +39,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
     final appState = context.watch<AppState>();
     final isDark = appState.isDarkMode;
     final isAm = appState.isAmharic;
+    final isApp = appState.isMobileAppMode;
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth >= 1024;
     final isTablet = screenWidth >= 640 && screenWidth < 1024;
@@ -45,22 +47,30 @@ class _CatalogScreenState extends State<CatalogScreen> {
     final filteredProducts = appState.getFilteredProducts();
 
     return Scaffold(
-      appBar: AppHeader(
-        activeRoute: '/products',
-        onSearchPressed: () {},
-      ),
-      endDrawer: const AppDrawer(activeRoute: '/products'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: isAm ? 'የምርት ማውጫ' : 'Materials Catalog',
+              showSearch: false,
+            )
+          : AppHeader(
+              activeRoute: '/products',
+              onSearchPressed: () {},
+            ),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/products'),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Page Header Banner
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 24,
-                vertical: 40,
-              ),
+            // Page Header (App-tailored vs Website-tailored)
+            if (isApp)
+              _buildAppCatalogHeader(context, appState, isDark, isAm, filteredProducts.length)
+            else
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : 24,
+                  vertical: 40,
+                ),
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 1300),
@@ -238,8 +248,176 @@ class _CatalogScreenState extends State<CatalogScreen> {
               ),
             ),
 
-            const AppFooter(),
+            // Footer (ONLY on website)
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 90),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAppCatalogHeader(
+    BuildContext context,
+    AppState appState,
+    bool isDark,
+    bool isAm,
+    int productCount,
+  ) {
+    return Container(
+      width: double.infinity,
+      color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Live Search Input Box
+          Container(
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.darkCard : Colors.white,
+              border: Border.all(
+                color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+              ),
+            ),
+            child: TextField(
+              controller: _searchController,
+              onChanged: (val) => appState.setSearchQuery(val),
+              style: TextStyle(
+                color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                fontSize: 14,
+              ),
+              decoration: InputDecoration(
+                hintText: isAm ? 'ሲሚንቶ፣ ፌሮ፣ ቆርቆሮ ይፈልጉ...' : 'Search cement, steel, roofing...',
+                hintStyle: TextStyle(
+                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                  fontSize: 13,
+                ),
+                prefixIcon: const Icon(Icons.search, size: 20, color: AppColors.redPrimary),
+                suffixIcon: _searchController.text.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(Icons.clear, size: 18),
+                        onPressed: () {
+                          _searchController.clear();
+                          appState.setSearchQuery('');
+                        },
+                      )
+                    : null,
+                border: InputBorder.none,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          // Horizontal Category Filter Pills
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                _appCategoryPill(
+                  context,
+                  label: appState.tr('catAll'),
+                  isSelected: appState.selectedCategoryId == null,
+                  onTap: () => appState.setSelectedCategory(null),
+                  isDark: isDark,
+                ),
+                const SizedBox(width: 8),
+                ...ProductRepository.categories.map((c) {
+                  final isSelected = appState.selectedCategoryId == c.id;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: _appCategoryPill(
+                      context,
+                      label: c.getName(appState.currentLanguage),
+                      isSelected: isSelected,
+                      onTap: () => appState.setSelectedCategory(isSelected ? null : c.id),
+                      isDark: isDark,
+                    ),
+                  );
+                }),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          // Result Count and Filter & Sort Trigger
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                isAm ? '$productCount እቃዎች ተገኝተዋል' : '$productCount materials available',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                ),
+              ),
+              InkWell(
+                onTap: () => _showMobileFilters(context, appState, isDark),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: isDark ? AppColors.darkCard : Colors.white,
+                    border: Border.all(
+                      color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.tune, size: 14, color: AppColors.redPrimary),
+                      const SizedBox(width: 6),
+                      Text(
+                        isAm ? 'ማጣሪያ / አቀማመጥ' : 'Filter & Sort',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _appCategoryPill(
+    BuildContext context, {
+    required String label,
+    required bool isSelected,
+    required VoidCallback onTap,
+    required bool isDark,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? AppColors.redPrimary
+              : (isDark ? AppColors.darkCard : Colors.white),
+          border: Border.all(
+            color: isSelected
+                ? AppColors.redPrimary
+                : (isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+            color: isSelected
+                ? Colors.white
+                : (isDark ? AppColors.pureWhite : AppColors.lightTextPrimary),
+          ),
         ),
       ),
     );

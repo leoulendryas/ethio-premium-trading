@@ -7,6 +7,7 @@ import '../providers/app_state.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../widgets/section_heading.dart';
 
 class GalleryPhoto {
@@ -241,22 +242,31 @@ class _GalleryScreenState extends State<GalleryScreen> {
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth >= 1100;
     final isTablet = screenWidth >= 640 && screenWidth < 1100;
+    final isApp = appState.isMobileAppMode;
 
     final horizontalPadding = screenWidth > 1200
         ? 60.0
-        : (screenWidth > 600 ? 32.0 : 18.0);
+        : (screenWidth > 600 ? 32.0 : (isApp ? 14.0 : 18.0));
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/gallery'),
-      endDrawer: const AppDrawer(activeRoute: '/gallery'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: isAm ? 'የስራዎችና የጭነት ጋለሪ' : 'Operations & Fleet Gallery',
+              showSearch: false,
+              showLogo: false,
+              showBackButton: true,
+            )
+          : const AppHeader(activeRoute: '/gallery'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/gallery'),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // ==========================================
-            // 1. HERO HEADER
+            // 1. HERO HEADER (Website only)
             // ==========================================
-            _buildHeroHeader(context, appState, isDark, isAm, screenWidth, horizontalPadding),
+            if (!isApp)
+              _buildHeroHeader(context, appState, isDark, isAm, screenWidth, horizontalPadding),
 
             // ==========================================
             // 2. SPOTLIGHT SHOWCASE (first-gallery.PNG)
@@ -281,7 +291,10 @@ class _GalleryScreenState extends State<GalleryScreen> {
             // ==========================================
             // 6. FOOTER
             // ==========================================
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 40),
           ],
         ),
       ),

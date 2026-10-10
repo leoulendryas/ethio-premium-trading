@@ -7,6 +7,7 @@ import '../providers/app_state.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../widgets/app_product_image.dart';
 
 class CartScreen extends StatelessWidget {
@@ -20,56 +21,93 @@ class CartScreen extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth >= 1024;
     final currencyFormatter = NumberFormat('#,##0.00', 'en_US');
+    final isApp = appState.isMobileAppMode;
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/cart'),
-      endDrawer: const AppDrawer(activeRoute: '/cart'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: appState.tr('cartTitle'),
+              showSearch: false,
+              showLogo: !Navigator.of(context).canPop(),
+              showBackButton: Navigator.of(context).canPop(),
+            )
+          : const AppHeader(activeRoute: '/cart'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/cart'),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Header
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 24,
-                vertical: 40,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1200),
+            // Header (Website vs Mobile App)
+            if (isApp)
+              if (appState.cartItems.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        appState.tr('cartTitle'),
-                        style: AppTheme.headingFont(
-                          context,
-                          fontSize: 32,
-                          fontWeight: FontWeight.w900,
-                          isAmharic: isAm,
+                        '${appState.cartCount} ${isAm ? 'እቃዎች በጋሪዎ ውስጥ' : 'items in cart'}',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
                         ),
                       ),
-                      if (appState.cartItems.isNotEmpty)
-                        TextButton.icon(
-                          onPressed: () => appState.clearCart(),
-                          icon: const Icon(Icons.delete_outline, size: 16),
-                          label: Text(appState.tr('clearCart')),
-                          style: TextButton.styleFrom(
-                            foregroundColor: Colors.redAccent,
+                      TextButton.icon(
+                        onPressed: () => appState.clearCart(),
+                        icon: const Icon(Icons.delete_outline, size: 16),
+                        label: Text(appState.tr('clearCart')),
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.redAccent,
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                const SizedBox.shrink()
+            else
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : 24,
+                  vertical: 40,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1200),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          appState.tr('cartTitle'),
+                          style: AppTheme.headingFont(
+                            context,
+                            fontSize: 32,
+                            fontWeight: FontWeight.w900,
+                            isAmharic: isAm,
                           ),
                         ),
-                    ],
+                        if (appState.cartItems.isNotEmpty)
+                          TextButton.icon(
+                            onPressed: () => appState.clearCart(),
+                            icon: const Icon(Icons.delete_outline, size: 16),
+                            label: Text(appState.tr('clearCart')),
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.redAccent,
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
             // Content
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 20,
-                vertical: 40,
+                horizontal: screenWidth > 1200 ? 60 : (isApp ? 16 : 20),
+                vertical: isApp ? 12 : 40,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -104,7 +142,10 @@ class CartScreen extends StatelessWidget {
               ),
             ),
 
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 90),
           ],
         ),
       ),
@@ -130,7 +171,13 @@ class CartScreen extends StatelessWidget {
           ),
           const SizedBox(height: 28),
           ElevatedButton(
-            onPressed: () => Navigator.of(context).pushReplacementNamed('/products'),
+            onPressed: () {
+              if (appState.isMobileAppMode) {
+                appState.setMobileTab(1);
+              } else {
+                Navigator.of(context).pushReplacementNamed('/products');
+              }
+            },
             child: Text(appState.tr('continueShopping')),
           ),
         ],

@@ -7,6 +7,7 @@ import '../providers/app_state.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../widgets/app_product_image.dart';
 import '../widgets/section_heading.dart';
 
@@ -21,22 +22,31 @@ class AboutScreen extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth >= 1024;
     final isTablet = screenWidth >= 640 && screenWidth < 1024;
+    final isApp = appState.isMobileAppMode;
     final contentPadding = EdgeInsets.symmetric(
-      horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 18),
-      vertical: screenWidth > 600 ? 60 : 40,
+      horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : (isApp ? 14 : 18)),
+      vertical: isApp ? 20 : (screenWidth > 600 ? 60 : 40),
     );
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/about'),
-      endDrawer: const AppDrawer(activeRoute: '/about'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: isAm ? 'ስለ እኛ' : 'About Us',
+              showSearch: false,
+              showLogo: false,
+              showBackButton: true,
+            )
+          : const AppHeader(activeRoute: '/about'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/about'),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // ==========================================
-            // 1. ABOUT US (Hero & Executive Overview)
+            // 1. ABOUT US (Hero - Website only)
             // ==========================================
-            _buildAboutUsHero(context, appState, isDark, isAm, screenWidth),
+            if (!isApp)
+              _buildAboutUsHero(context, appState, isDark, isAm, screenWidth),
 
             // ==========================================
             // 2. WHO WE ARE
@@ -107,7 +117,10 @@ class AboutScreen extends StatelessWidget {
               ),
             ),
 
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 40),
           ],
         ),
       ),

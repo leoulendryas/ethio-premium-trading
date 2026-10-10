@@ -6,6 +6,7 @@ import '../providers/app_state.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../widgets/section_heading.dart';
 
 class FaqScreen extends StatelessWidget {
@@ -17,55 +18,64 @@ class FaqScreen extends StatelessWidget {
     final isDark = appState.isDarkMode;
     final isAm = appState.isAmharic;
     final screenWidth = MediaQuery.of(context).size.width;
+    final isApp = appState.isMobileAppMode;
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/faq'),
-      endDrawer: const AppDrawer(activeRoute: '/faq'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: isAm ? 'ተደጋጋሚ ጥያቄዎች' : 'FAQ & Knowledge Hub',
+              showSearch: false,
+              showLogo: false,
+              showBackButton: true,
+            )
+          : const AppHeader(activeRoute: '/faq'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/faq'),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Page Header
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 24,
-                vertical: 40,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1000),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        appState.tr('faqTitle'),
-                        style: AppTheme.headingFont(
-                          context,
-                          fontSize: 34,
-                          fontWeight: FontWeight.w900,
-                          isAmharic: isAm,
+            // Page Header (Website only)
+            if (!isApp)
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : 24,
+                  vertical: 40,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1000),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          appState.tr('faqTitle'),
+                          style: AppTheme.headingFont(
+                            context,
+                            fontSize: 34,
+                            fontWeight: FontWeight.w900,
+                            isAmharic: isAm,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        appState.tr('faqSubtitle'),
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                        const SizedBox(height: 8),
+                        Text(
+                          appState.tr('faqSubtitle'),
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
             // FAQ Accordion Groups
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 20,
-                vertical: 40,
+                horizontal: screenWidth > 1200 ? 60 : (isApp ? 14 : 20),
+                vertical: isApp ? 16 : 40,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -167,7 +177,10 @@ class FaqScreen extends StatelessWidget {
               ),
             ),
 
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 40),
           ],
         ),
       ),

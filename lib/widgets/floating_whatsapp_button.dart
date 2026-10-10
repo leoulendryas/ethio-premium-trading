@@ -61,14 +61,12 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton> {
       bottomOffset = 26.0 + safeAreaBottom;
     }
 
-    // Try reading AppState if available in context
-    AppState? appState;
-    try {
-      appState = context.watch<AppState>();
-    } catch (_) {
-      // Fallback if rendered outside provider
-    }
     final isAm = appState?.isAmharic ?? false;
+    final isApp = appState?.isMobileAppMode ?? false;
+    if (isApp) {
+      return const SizedBox.shrink();
+    }
+
     final labelText = isAm
         ? 'በዋትስአፕ ያግኙን'
         : 'Chat on WhatsApp';

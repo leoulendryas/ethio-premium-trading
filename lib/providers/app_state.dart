@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/constants/app_strings.dart';
@@ -9,6 +10,11 @@ class AppState extends ChangeNotifier {
   String _currentLanguage = 'en';
   ThemeMode _themeMode = ThemeMode.dark;
   final List<CartItem> _cartItems = [];
+
+  // Mobile App Mode (Spotify/standard native app layout vs website)
+  // Defaults to true on native Android/iOS builds, false on Web (can be toggled or queried)
+  bool _isMobileAppMode = !kIsWeb && !const bool.fromEnvironment('FLUTTER_TEST');
+  int _selectedMobileTab = 0; // 0: Home, 1: Products, 2: Quote, 3: Cart, 4: More
 
   // Filter & Search states
   String _searchQuery = '';
@@ -33,6 +39,9 @@ class AppState extends ChangeNotifier {
   ThemeMode get themeMode => _themeMode;
   bool get isDarkMode => _themeMode == ThemeMode.dark;
   List<CartItem> get cartItems => List.unmodifiable(_cartItems);
+
+  bool get isMobileAppMode => _isMobileAppMode;
+  int get selectedMobileTab => _selectedMobileTab;
 
   String get searchQuery => _searchQuery;
   String? get selectedCategoryId => _selectedCategoryId;
@@ -62,8 +71,40 @@ class AppState extends ChangeNotifier {
       _currentLanguage = prefs.getString('pref_lang') ?? 'en';
       final isDark = prefs.getBool('pref_dark_mode') ?? true;
       _themeMode = isDark ? ThemeMode.dark : ThemeMode.light;
+
+      if (prefs.containsKey('pref_mobile_app_mode')) {
+        _isMobileAppMode = prefs.getBool('pref_mobile_app_mode') ?? _isMobileAppMode;
+      } else if (kIsWeb) {
+        final uri = Uri.base;
+        if (uri.queryParameters['mode'] == 'app' || uri.queryParameters['app'] == '1') {
+          _isMobileAppMode = true;
+        }
+      }
+
       notifyListeners();
     } catch (_) {}
+  }
+
+  void setMobileTab(int index) {
+    if (_selectedMobileTab != index) {
+      _selectedMobileTab = index;
+      notifyListeners();
+    }
+  }
+
+  Future<void> setMobileAppMode(bool value) async {
+    if (_isMobileAppMode != value) {
+      _isMobileAppMode = value;
+      notifyListeners();
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('pref_mobile_app_mode', value);
+      } catch (_) {}
+    }
+  }
+
+  Future<void> toggleMobileAppMode() async {
+    await setMobileAppMode(!_isMobileAppMode);
   }
 
   Future<void> toggleLanguage() async {

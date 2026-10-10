@@ -19,6 +19,7 @@ import 'screens/order_confirmation_screen.dart';
 import 'screens/product_detail_screen.dart';
 import 'screens/quote_screen.dart';
 import 'widgets/floating_whatsapp_button.dart';
+import 'widgets/mobile_app_shell.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,7 +58,10 @@ class EthioPremiumTradingApp extends StatelessWidget {
           case '/':
             return MaterialPageRoute(
               settings: settings,
-              builder: (_) => const HomeScreen(),
+              builder: (ctx) {
+                final isApp = ctx.watch<AppState>().isMobileAppMode;
+                return isApp ? const MobileAppShell() : const HomeScreen();
+              },
             );
           case '/products':
             return MaterialPageRoute(

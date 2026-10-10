@@ -9,6 +9,7 @@ import '../providers/app_state.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../services/verify_et_service.dart';
 import '../widgets/verify_et_payment_dialog.dart';
 
@@ -158,9 +159,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final isDesktop = screenWidth >= 1024;
     final currencyFormatter = NumberFormat('#,##0.00', 'en_US');
 
+    final isApp = appState.isMobileAppMode;
+
     if (appState.cartItems.isEmpty) {
       return Scaffold(
-        appBar: const AppHeader(activeRoute: '/cart'),
+        appBar: isApp
+            ? AppMobileHeader(
+                title: appState.tr('cartEmpty'),
+                showSearch: false,
+                showLogo: false,
+                showBackButton: true,
+              )
+            : const AppHeader(activeRoute: '/cart'),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -168,7 +178,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               Text(appState.tr('cartEmpty')),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () => Navigator.of(context).pushReplacementNamed('/products'),
+                onPressed: () {
+                  if (isApp) {
+                    appState.setMobileTab(1);
+                    Navigator.of(context).maybePop();
+                  } else {
+                    Navigator.of(context).pushReplacementNamed('/products');
+                  }
+                },
                 child: Text(appState.tr('continueShopping')),
               ),
             ],
@@ -178,40 +195,48 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     }
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/cart'),
-      endDrawer: const AppDrawer(activeRoute: '/cart'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: isAm ? 'የትዕዛዝ ክፍያ' : 'Checkout & Settlement',
+              showSearch: false,
+              showLogo: false,
+              showBackButton: true,
+            )
+          : const AppHeader(activeRoute: '/cart'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/cart'),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Page Header
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 24,
-                vertical: 40,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1200),
-                  child: Text(
-                    appState.tr('checkoutTitle'),
-                    style: AppTheme.headingFont(
-                      context,
-                      fontSize: 32,
-                      fontWeight: FontWeight.w900,
-                      isAmharic: isAm,
+            // Page Header (Website only)
+            if (!isApp)
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : 24,
+                  vertical: 40,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1200),
+                    child: Text(
+                      appState.tr('checkoutTitle'),
+                      style: AppTheme.headingFont(
+                        context,
+                        fontSize: 32,
+                        fontWeight: FontWeight.w900,
+                        isAmharic: isAm,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
 
             // Form + Order Summary
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 20,
-                vertical: 40,
+                horizontal: screenWidth > 1200 ? 60 : (isApp ? 16 : 20),
+                vertical: isApp ? 16 : 40,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -256,7 +281,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ),
             ),
 
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 40),
           ],
         ),
       ),

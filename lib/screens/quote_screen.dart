@@ -8,6 +8,7 @@ import '../services/quote_service.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 
 class QuoteScreen extends StatefulWidget {
   const QuoteScreen({super.key});
@@ -71,56 +72,104 @@ class _QuoteScreenState extends State<QuoteScreen> {
     final isDark = appState.isDarkMode;
     final isAm = appState.isAmharic;
     final screenWidth = MediaQuery.of(context).size.width;
-    final isDesktop = screenWidth >= 1024;
+    final isApp = appState.isMobileAppMode;
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/quote'),
-      endDrawer: const AppDrawer(activeRoute: '/quote'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: isAm ? 'የዋጋ መጠየቂያ (RFQ)' : 'Request a Quote',
+              showSearch: false,
+              showLogo: !Navigator.of(context).canPop(),
+              showBackButton: Navigator.of(context).canPop(),
+            )
+          : const AppHeader(activeRoute: '/quote'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/quote'),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Page Header
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 24,
-                vertical: 40,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1100),
+            // Page Header (Website vs App)
+            if (isApp)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: isDark ? AppColors.darkCard : AppColors.lightSurface,
+                    border: Border(
+                      left: const BorderSide(color: AppColors.redPrimary, width: 3),
+                      top: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                      right: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                      bottom: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                    ),
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        appState.tr('quoteTitle'),
-                        style: AppTheme.headingFont(
-                          context,
-                          fontSize: 34,
-                          fontWeight: FontWeight.w900,
-                          isAmharic: isAm,
+                        isAm ? 'የኮንትራክተሮች የጅምላ ዋጋ መጠየቂያ (RFQ)' : 'Commercial Project Estimate (BoQ)',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 4),
                       Text(
-                        appState.tr('quoteIntro'),
+                        isAm
+                            ? 'ቀጥታ የፋብሪካ ዋጋ እና የሳይት ትራንስፖርት ስሌት በደቂቃዎች ውስጥ ይደርስዎታል'
+                            : 'Direct wholesale pricing and site logistics calculations dispatched to your site team',
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 11.5,
                           color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
                         ),
                       ),
                     ],
                   ),
                 ),
+              )
+            else
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : 24,
+                  vertical: 40,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1100),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          appState.tr('quoteTitle'),
+                          style: AppTheme.headingFont(
+                            context,
+                            fontSize: 34,
+                            fontWeight: FontWeight.w900,
+                            isAmharic: isAm,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          appState.tr('quoteIntro'),
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-            ),
 
             // Form or Confirmation Area
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 20,
-                vertical: 40,
+                horizontal: screenWidth > 1200 ? 60 : (isApp ? 16 : 20),
+                vertical: isApp ? 14 : 40,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -153,7 +202,10 @@ class _QuoteScreenState extends State<QuoteScreen> {
               ),
             ),
 
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 90),
           ],
         ),
       ),
@@ -162,7 +214,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
 
   Widget _formCard(BuildContext context, AppState appState, bool isDark, bool isAm) {
     return Container(
-      padding: const EdgeInsets.all(32),
+      padding: EdgeInsets.all(appState.isMobileAppMode ? 16 : 32),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkCard : AppColors.lightCard,
         border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),

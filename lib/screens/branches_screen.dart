@@ -9,6 +9,7 @@ import '../services/branch_service.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 
 class BranchesScreen extends StatelessWidget {
   const BranchesScreen({super.key});
@@ -36,55 +37,64 @@ class BranchesScreen extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth >= 1024;
     final branch = BranchService.mainBranch;
+    final isApp = appState.isMobileAppMode;
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/branches'),
-      endDrawer: const AppDrawer(activeRoute: '/branches'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: isAm ? 'ቅርንጫፎች እና መጋዘኖች' : 'Branches & Distribution',
+              showSearch: false,
+              showLogo: false,
+              showBackButton: true,
+            )
+          : const AppHeader(activeRoute: '/branches'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/branches'),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Page Header
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 24,
-                vertical: 40,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1100),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        appState.tr('branchesTitle'),
-                        style: AppTheme.headingFont(
-                          context,
-                          fontSize: 34,
-                          fontWeight: FontWeight.w900,
-                          isAmharic: isAm,
+            // Page Header (Website only)
+            if (!isApp)
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : 24,
+                  vertical: 40,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1100),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          appState.tr('branchesTitle'),
+                          style: AppTheme.headingFont(
+                            context,
+                            fontSize: 34,
+                            fontWeight: FontWeight.w900,
+                            isAmharic: isAm,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        appState.tr('branchesSubtitle'),
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                        const SizedBox(height: 8),
+                        Text(
+                          appState.tr('branchesSubtitle'),
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
             // Main Location Presentation
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 20,
-                vertical: 40,
+                horizontal: screenWidth > 1200 ? 60 : (isApp ? 14 : 20),
+                vertical: isApp ? 16 : 40,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -94,7 +104,10 @@ class BranchesScreen extends StatelessWidget {
               ),
             ),
 
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 40),
           ],
         ),
       ),

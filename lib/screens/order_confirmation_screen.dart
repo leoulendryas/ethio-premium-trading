@@ -11,6 +11,7 @@ import '../services/verify_et_service.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../widgets/verify_et_payment_dialog.dart';
 
 class OrderConfirmationScreen extends StatefulWidget {
@@ -101,17 +102,29 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
         );
 
     final isVerified = effectiveOrder.isBankVerified;
+    final isApp = appState.isMobileAppMode;
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/'),
-      endDrawer: const AppDrawer(activeRoute: '/'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: isAm ? 'የትዕዛዝ ማረጋገጫ' : 'Order Confirmation',
+              showSearch: false,
+              showLogo: false,
+              showBackButton: true,
+              onBackTap: () {
+                appState.setMobileTab(0);
+                Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+              },
+            )
+          : const AppHeader(activeRoute: '/'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/'),
       body: SingleChildScrollView(
         child: Column(
           children: [
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 20,
-                vertical: 60,
+                horizontal: screenWidth > 1200 ? 60 : (isApp ? 14 : 20),
+                vertical: isApp ? 20 : 60,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -443,7 +456,14 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
                               label: Text(appState.tr('downloadReceipt')),
                             ),
                             ElevatedButton.icon(
-                              onPressed: () => Navigator.of(context).pushReplacementNamed('/products'),
+                              onPressed: () {
+                                if (isApp) {
+                                  appState.setMobileTab(1);
+                                  Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+                                } else {
+                                  Navigator.of(context).pushReplacementNamed('/products');
+                                }
+                              },
                               icon: const Icon(Icons.storefront, size: 18),
                               label: Text(appState.tr('continueShopping')),
                             ),
@@ -455,7 +475,10 @@ class _OrderConfirmationScreenState extends State<OrderConfirmationScreen> {
                 ),
               ),
             ),
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 60),
           ],
         ),
       ),

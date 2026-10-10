@@ -9,6 +9,7 @@ import '../services/contact_service.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_footer.dart';
 import '../widgets/app_header.dart';
+import '../widgets/app_mobile_header.dart';
 import '../widgets/social_links_bar.dart';
 
 class ContactScreen extends StatefulWidget {
@@ -79,55 +80,64 @@ class _ContactScreenState extends State<ContactScreen> {
     final isAm = appState.isAmharic;
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth >= 1024;
+    final isApp = appState.isMobileAppMode;
 
     return Scaffold(
-      appBar: const AppHeader(activeRoute: '/contact'),
-      endDrawer: const AppDrawer(activeRoute: '/contact'),
+      appBar: isApp
+          ? AppMobileHeader(
+              title: isAm ? 'ያግኙን' : 'Contact & Dispatch',
+              showSearch: false,
+              showLogo: false,
+              showBackButton: true,
+            )
+          : const AppHeader(activeRoute: '/contact'),
+      endDrawer: isApp ? null : const AppDrawer(activeRoute: '/contact'),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Page Header
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 24,
-                vertical: 40,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1100),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        appState.tr('contactTitle'),
-                        style: AppTheme.headingFont(
-                          context,
-                          fontSize: 34,
-                          fontWeight: FontWeight.w900,
-                          isAmharic: isAm,
+            // Page Header (Website only)
+            if (!isApp)
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : 24,
+                  vertical: 40,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1100),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          appState.tr('contactTitle'),
+                          style: AppTheme.headingFont(
+                            context,
+                            fontSize: 34,
+                            fontWeight: FontWeight.w900,
+                            isAmharic: isAm,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        appState.tr('contactIntro'),
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                        const SizedBox(height: 8),
+                        Text(
+                          appState.tr('contactIntro'),
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
             // Content: Form & Info Block
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 20,
-                vertical: 40,
+                horizontal: screenWidth > 1200 ? 60 : (isApp ? 14 : 20),
+                vertical: isApp ? 16 : 40,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -158,7 +168,10 @@ class _ContactScreenState extends State<ContactScreen> {
               ),
             ),
 
-            const AppFooter(),
+            if (!isApp)
+              const AppFooter()
+            else
+              const SizedBox(height: 40),
           ],
         ),
       ),
