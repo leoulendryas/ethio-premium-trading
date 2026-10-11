@@ -10,11 +10,13 @@ import 'app_product_image.dart';
 class ProductCard extends StatefulWidget {
   final Product product;
   final VoidCallback? onTap;
+  final bool? isCompact;
 
   const ProductCard({
     super.key,
     required this.product,
     this.onTap,
+    this.isCompact,
   });
 
   @override
@@ -31,6 +33,7 @@ class _ProductCardState extends State<ProductCard> {
     final isAm = appState.isAmharic;
     final p = widget.product;
     final currencyFormatter = NumberFormat('#,##0', 'en_US');
+    final isMobile = widget.isCompact ?? (MediaQuery.of(context).size.width < 640);
 
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
@@ -65,12 +68,13 @@ class _ProductCardState extends State<ProductCard> {
               },
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
               // Product Image container with Category Tag & In Stock
               Stack(
                 children: [
                   Container(
-                    height: 200,
+                    height: isMobile ? 96 : 200,
                     width: double.infinity,
                     color: isDark ? AppColors.darkCard : const Color(0xFFEAEAEA),
                     child: AppProductImage(
@@ -79,7 +83,7 @@ class _ProductCardState extends State<ProductCard> {
                       errorBuilder: (ctx, err, stack) => Center(
                         child: Icon(
                           Icons.construction,
-                          size: 48,
+                          size: isMobile ? 32 : 48,
                           color: isDark ? AppColors.darkBorderLight : Colors.grey,
                         ),
                       ),
@@ -87,17 +91,20 @@ class _ProductCardState extends State<ProductCard> {
                   ),
                   // Category Badge (Sharp)
                   Positioned(
-                    top: 12,
-                    left: 12,
+                    top: isMobile ? 6 : 12,
+                    left: isMobile ? 6 : 12,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isMobile ? 5 : 10,
+                        vertical: isMobile ? 2 : 4,
+                      ),
                       color: AppColors.pureBlack.withValues(alpha: 0.85),
                       child: Text(
                         p.getCategoryName(appState.currentLanguage).toUpperCase(),
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: isMobile ? 8 : 10,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8,
+                          letterSpacing: isMobile ? 0.4 : 0.8,
                           color: AppColors.pureWhite,
                         ),
                       ),
@@ -105,15 +112,18 @@ class _ProductCardState extends State<ProductCard> {
                   ),
                   // In Stock Tag
                   Positioned(
-                    top: 12,
-                    right: 12,
+                    top: isMobile ? 6 : 12,
+                    right: isMobile ? 6 : 12,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isMobile ? 5 : 8,
+                        vertical: isMobile ? 2 : 4,
+                      ),
                       color: p.inStock ? AppColors.success : AppColors.warning,
                       child: Text(
                         p.inStock ? appState.tr('inStock') : appState.tr('outOfStock'),
-                        style: const TextStyle(
-                          fontSize: 9,
+                        style: TextStyle(
+                          fontSize: isMobile ? 8 : 9,
                           fontWeight: FontWeight.w800,
                           color: AppColors.pureWhite,
                         ),
@@ -125,80 +135,80 @@ class _ProductCardState extends State<ProductCard> {
 
               // Product Info & Price
               Padding(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(isMobile ? 8 : 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     // Rating & Review count
                     Row(
                       children: [
-                        const Icon(Icons.star, size: 14, color: AppColors.starGold),
-                        const SizedBox(width: 4),
+                        Icon(Icons.star, size: isMobile ? 11 : 14, color: AppColors.starGold),
+                        const SizedBox(width: 3),
                         Text(
                           p.rating.toStringAsFixed(1),
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: isMobile ? 10.5 : 12,
                             fontWeight: FontWeight.w700,
                             color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
                           ),
                         ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: 3),
                         Text(
                           '(${p.reviewCount})',
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: isMobile ? 9.5 : 11,
                             color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: isMobile ? 3 : 8),
 
                     // Title
                     Text(
                       p.getName(appState.currentLanguage),
-                      maxLines: 2,
+                      maxLines: isMobile ? 1 : 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.headingFont(
                         context,
-                        fontSize: 15,
+                        fontSize: isMobile ? 12 : 15,
                         fontWeight: FontWeight.w700,
                         color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
                         isAmharic: isAm,
                       ),
                     ),
-                    const SizedBox(height: 6),
-
-                    // Unit
-                    Text(
-                      p.getUnit(appState.currentLanguage),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                    if (!isMobile) ...[
+                      const SizedBox(height: 6),
+                      // Unit
+                      Text(
+                        p.getUnit(appState.currentLanguage),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 14),
+                    ],
+                    SizedBox(height: isMobile ? 4 : 14),
 
                     // Price & Add to Cart button
                     Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${currencyFormatter.format(p.priceEtb)} ${appState.tr('unitEtb')}',
-                                style: AppTheme.headingFont(
-                                  context,
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.redPrimary,
-                                ),
-                              ),
-                            ],
+                          child: Text(
+                            '${currencyFormatter.format(p.priceEtb)} ${appState.tr('unitEtb')}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.headingFont(
+                              context,
+                              fontSize: isMobile ? 12.5 : 17,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.redPrimary,
+                            ),
                           ),
                         ),
+                        const SizedBox(width: 4),
                         // Quick Add to Cart button
                         InkWell(
                           onTap: () {
@@ -217,7 +227,10 @@ class _ProductCardState extends State<ProductCard> {
                             );
                           },
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isMobile ? 7 : 14,
+                              vertical: isMobile ? 6 : 8,
+                            ),
                             decoration: const BoxDecoration(
                               color: AppColors.redPrimary,
                               borderRadius: BorderRadius.zero,
@@ -225,16 +238,18 @@ class _ProductCardState extends State<ProductCard> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(Icons.add, size: 16, color: AppColors.pureWhite),
-                                const SizedBox(width: 4),
-                                Text(
-                                  appState.tr('addToCart'),
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.pureWhite,
+                                Icon(Icons.add, size: isMobile ? 14 : 16, color: AppColors.pureWhite),
+                                if (!isMobile) ...[
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    appState.tr('addToCart'),
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.pureWhite,
+                                    ),
                                   ),
-                                ),
+                                ],
                               ],
                             ),
                           ),

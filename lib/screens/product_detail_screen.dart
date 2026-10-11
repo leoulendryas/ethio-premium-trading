@@ -27,6 +27,36 @@ class ProductDetailScreen extends StatefulWidget {
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
   int _selectedImageIndex = 0;
   int _quantity = 1;
+  late final TextEditingController _qtyController;
+
+  @override
+  void initState() {
+    super.initState();
+    _qtyController = TextEditingController(text: '$_quantity');
+  }
+
+  @override
+  void dispose() {
+    _qtyController.dispose();
+    super.dispose();
+  }
+
+  void _updateQuantity(int newQty) {
+    if (newQty < 1) newQty = 1;
+    setState(() {
+      _quantity = newQty;
+      _qtyController.text = '$_quantity';
+    });
+  }
+
+  void _onQtyTextChanged(String val) {
+    final parsed = int.tryParse(val.trim());
+    if (parsed != null && parsed > 0) {
+      setState(() {
+        _quantity = parsed;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -414,104 +444,168 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ? MediaQuery.of(context).padding.bottom + 8
             : 14,
       ),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // Quantity Stepper
-          Container(
-            height: 44,
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.darkCard : AppColors.lightBackground,
-              border: Border.all(
-                color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
-              ),
-            ),
-            child: Row(
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.remove, size: 16),
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () {
-                    if (_quantity > 1) setState(() => _quantity--);
-                  },
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(
-                    '$_quantity',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
-                    ),
+          // Quantity Stepper + Kuntal Input Field
+          Row(
+            children: [
+              // Stepper with editable text field
+              Container(
+                height: 42,
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkCard : AppColors.lightBackground,
+                  border: Border.all(
+                    color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
                   ),
                 ),
-                IconButton(
-                  icon: const Icon(Icons.add, size: 16),
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => setState(() => _quantity++),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-
-          // Add to Cart Button with total price
-          Expanded(
-            child: SizedBox(
-              height: 44,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.redPrimary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-                  elevation: 0,
-                ),
-                onPressed: () {
-                  appState.addToCart(product, quantity: _quantity);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Row(
-                        children: [
-                          const Icon(Icons.check_circle, color: Colors.white, size: 18),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              isAm
-                                  ? '$_quantity ${product.getName('am')} ወደ ጋሪ ታክሏል!'
-                                  : 'Added $_quantity item(s) to cart!',
-                              style: const TextStyle(fontWeight: FontWeight.w600),
-                            ),
-                          ),
-                        ],
-                      ),
-                      backgroundColor: AppColors.pureBlack,
-                      duration: const Duration(seconds: 2),
-                      action: SnackBarAction(
-                        label: isAm ? 'ጋሪ እይ' : 'View Cart',
-                        textColor: AppColors.redPrimary,
-                        onPressed: () => Navigator.of(context).pushNamed('/cart'),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.remove, size: 16),
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () {
+                        if (_quantity > 1) _updateQuantity(_quantity - 1);
+                      },
+                    ),
+                    SizedBox(
+                      width: 44,
+                      child: TextField(
+                        controller: _qtyController,
+                        keyboardType: TextInputType.number,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                        ),
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
+                          isDense: true,
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                        onChanged: _onQtyTextChanged,
                       ),
                     ),
-                  );
-                },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.add_shopping_cart, size: 18),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        '${appState.tr('addToCart')} (${formatter.format(totalPrice)} ETB)',
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
+                    IconButton(
+                      icon: const Icon(Icons.add, size: 16),
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => _updateQuantity(_quantity + 1),
                     ),
                   ],
                 ),
+              ),
+              const SizedBox(width: 8),
+
+              // Dedicated field next to stepper to write kuntal easily
+              Expanded(
+                child: Container(
+                  height: 42,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  decoration: BoxDecoration(
+                    color: isDark ? AppColors.darkCard : AppColors.lightBackground,
+                    border: Border.all(
+                      color: AppColors.redPrimary.withValues(alpha: 0.7),
+                      width: 1.2,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.edit_note, size: 18, color: AppColors.redPrimary),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: TextField(
+                          controller: _qtyController,
+                          keyboardType: TextInputType.number,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                          ),
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            isDense: true,
+                            hintText: isAm ? 'ኩንታል ጻፍ...' : 'Write kuntal...',
+                            hintStyle: TextStyle(
+                              fontSize: 11.5,
+                              color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                            ),
+                            suffixText: isAm ? 'ኩንታል' : 'Kuntal',
+                            suffixStyle: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.redPrimary,
+                            ),
+                            contentPadding: EdgeInsets.zero,
+                          ),
+                          onChanged: _onQtyTextChanged,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+
+          // Add to Cart Button with total price
+          SizedBox(
+            height: 44,
+            width: double.infinity,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.redPrimary,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                elevation: 0,
+              ),
+              onPressed: () {
+                appState.addToCart(product, quantity: _quantity);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Row(
+                      children: [
+                        const Icon(Icons.check_circle, color: Colors.white, size: 18),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            isAm
+                                ? '$_quantity ${product.getName('am')} ወደ ጋሪ ታክሏል!'
+                                : 'Added $_quantity item(s) to cart!',
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ],
+                    ),
+                    backgroundColor: AppColors.pureBlack,
+                    duration: const Duration(seconds: 2),
+                    action: SnackBarAction(
+                      label: isAm ? 'ጋሪ እይ' : 'View Cart',
+                      textColor: AppColors.redPrimary,
+                      onPressed: () => Navigator.of(context).pushNamed('/cart'),
+                    ),
+                  ),
+                );
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.add_shopping_cart, size: 18),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      '${appState.tr('addToCart')} (${formatter.format(totalPrice)} ETB)',
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -636,13 +730,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         const SizedBox(height: 12),
 
         // Rating
-        Row(
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 4,
+          runSpacing: 4,
           children: [
             ...List.generate(
               5,
               (idx) => const Icon(Icons.star, size: 18, color: AppColors.starGold),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 4),
             Text(
               '${product.rating} (${product.reviewCount} ${isAm ? "ግምገማዎች" : "verified ratings"})',
               style: TextStyle(
@@ -656,9 +753,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         const SizedBox(height: 20),
 
         // Price
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
           children: [
             Text(
               '${formatter.format(product.priceEtb)} ${appState.tr('unitEtb')}',
@@ -669,7 +767,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 color: AppColors.redPrimary,
               ),
             ),
-            const SizedBox(width: 8),
             Text(
               '/ ${product.getUnit(appState.currentLanguage)}',
               style: TextStyle(
@@ -692,38 +789,103 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         ),
         const SizedBox(height: 28),
 
-        // Quantity Selector & Steppers
-        Row(
+        // Quantity Selector & Steppers + Kuntal Input Field
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 10,
           children: [
             Text(
-              '${appState.tr('qty')}:',
+              isAm ? 'መጠን / ኩንታል:' : 'Qty / Kuntal:',
               style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
             ),
-            const SizedBox(width: 16),
+            // Stepper with editable text field
             Container(
+              height: 44,
               decoration: BoxDecoration(
+                color: isDark ? AppColors.darkCard : AppColors.lightBackground,
                 border: Border.all(
                   color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
                 ),
               ),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
                     icon: const Icon(Icons.remove, size: 16),
                     onPressed: () {
-                      if (_quantity > 1) setState(() => _quantity--);
+                      if (_quantity > 1) _updateQuantity(_quantity - 1);
                     },
                   ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text(
-                      '$_quantity',
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                  SizedBox(
+                    width: 50,
+                    child: TextField(
+                      controller: _qtyController,
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                      ),
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        isDense: true,
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      onChanged: _onQtyTextChanged,
                     ),
                   ),
                   IconButton(
                     icon: const Icon(Icons.add, size: 16),
-                    onPressed: () => setState(() => _quantity++),
+                    onPressed: () => _updateQuantity(_quantity + 1),
+                  ),
+                ],
+              ),
+            ),
+            // Dedicated place to write kuntal directly for large amounts
+            Container(
+              height: 44,
+              width: 175,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.darkCard : AppColors.lightBackground,
+                border: Border.all(
+                  color: AppColors.redPrimary.withValues(alpha: 0.7),
+                  width: 1.2,
+                ),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.edit_note, size: 18, color: AppColors.redPrimary),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: TextField(
+                      controller: _qtyController,
+                      keyboardType: TextInputType.number,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                      ),
+                      decoration: InputDecoration(
+                        border: InputBorder.none,
+                        isDense: true,
+                        hintText: isAm ? 'ኩንታል ጻፍ...' : 'Write kuntal...',
+                        hintStyle: TextStyle(
+                          fontSize: 12,
+                          color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                        ),
+                        suffixText: isAm ? 'ኩንታል' : 'Kuntal',
+                        suffixStyle: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.redPrimary,
+                        ),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      onChanged: _onQtyTextChanged,
+                    ),
                   ),
                 ],
               ),
@@ -834,10 +996,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 6,
             children: [
-              Row(
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
                 children: [
                   Text(
                     r.authorName,
@@ -847,7 +1015,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     color: AppColors.success.withValues(alpha: 0.2),
@@ -863,6 +1030,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ],
               ),
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: List.generate(
                   5,
                   (i) => Icon(

@@ -262,13 +262,16 @@ class CartScreen extends StatelessWidget {
                                 constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                                 onPressed: () => appState.updateQuantity(p.id, -1),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 10),
-                                child: Text(
-                                  '${item.quantity}',
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w800,
+                              InkWell(
+                                onTap: () => _showEditQuantityDialog(context, appState, p.id, item.quantity),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                  child: Text(
+                                    '${item.quantity}',
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -404,6 +407,48 @@ class CartScreen extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  void _showEditQuantityDialog(
+    BuildContext context,
+    AppState appState,
+    String productId,
+    int currentQty,
+  ) {
+    final controller = TextEditingController(text: '$currentQty');
+    final isAm = appState.isAmharic;
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(isAm ? 'መጠን / ኩንታል ይጻፉ' : 'Enter Quantity / Kuntal'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            hintText: isAm ? 'ኩንታል ወይም ብዛት' : 'Quantity / Kuntal',
+            suffixText: isAm ? 'ኩንታል' : 'Units',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(isAm ? 'ሰርዝ' : 'Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              final val = int.tryParse(controller.text.trim());
+              if (val != null) {
+                appState.setQuantity(productId, val);
+              }
+              Navigator.pop(ctx);
+            },
+            child: Text(isAm ? 'አረጋግጥ' : 'Update'),
+          ),
+        ],
+      ),
     );
   }
 }

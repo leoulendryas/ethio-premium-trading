@@ -108,6 +108,123 @@ class MoreScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
 
+          // Settings Section: Theme and Language Toggles
+          _sectionTitle(isAm ? 'ቅንብሮች እና ምርጫዎች' : 'SETTINGS & PREFERENCES', isDark),
+          const SizedBox(height: 8),
+
+          // 1. Theme Mode Toggle (Dark / Light)
+          Container(
+            margin: const EdgeInsets.only(bottom: 8),
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.darkCard : AppColors.lightSurface,
+              border: Border.all(
+                color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+              ),
+            ),
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+              leading: Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                  border: Border.all(
+                    color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+                  ),
+                ),
+                child: Icon(
+                  isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                  size: 20,
+                  color: AppColors.redPrimary,
+                ),
+              ),
+              title: Text(
+                isAm ? 'የገጽታ ቀለም (ጥቁር / ነጭ)' : 'Theme (Dark / Light Mode)',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                ),
+              ),
+              subtitle: Text(
+                isAm
+                    ? (isDark ? 'ጥቁር ገጽታ (Dark Mode) በርቷል' : 'ነጭ ገጽታ (Light Mode) በርቷል')
+                    : (isDark ? 'Dark Mode active' : 'Light Mode active'),
+                style: TextStyle(
+                  fontSize: 11.5,
+                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                ),
+              ),
+              trailing: Switch(
+                value: isDark,
+                activeThumbColor: AppColors.redPrimary,
+                onChanged: (_) => appState.toggleTheme(),
+              ),
+              onTap: () => appState.toggleTheme(),
+            ),
+          ),
+
+          // 2. Language Toggle (English / Amharic)
+          Container(
+            margin: const EdgeInsets.only(bottom: 8),
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.darkCard : AppColors.lightSurface,
+              border: Border.all(
+                color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+              ),
+            ),
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+              leading: Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                  border: Border.all(
+                    color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+                  ),
+                ),
+                child: const Icon(Icons.language, size: 20, color: AppColors.redPrimary),
+              ),
+              title: Text(
+                isAm ? 'ቋንቋ (Language)' : 'Language (ቋንቋ)',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                ),
+              ),
+              subtitle: Text(
+                isAm ? 'አማርኛ (Amharic) ተመርጧል' : 'English (እንግሊዝኛ) selected',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                ),
+              ),
+              trailing: InkWell(
+                onTap: () => appState.toggleLanguage(),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: AppColors.redPrimary.withValues(alpha: 0.15),
+                    border: Border.all(color: AppColors.redPrimary),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    isAm ? 'አማ -> EN' : 'EN -> አማ',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.redPrimary,
+                    ),
+                  ),
+                ),
+              ),
+              onTap: () => appState.toggleLanguage(),
+            ),
+          ),
+          const SizedBox(height: 20),
+
           // Section 1: Depots & Operations
           _sectionTitle(isAm ? 'ስርጭት እና ማረጋገጫ' : 'DEPOTS & VERIFICATION', isDark),
           const SizedBox(height: 8),

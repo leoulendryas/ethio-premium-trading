@@ -61,6 +61,11 @@ class _FloatingWhatsAppButtonState extends State<FloatingWhatsAppButton> {
       bottomOffset = 26.0 + safeAreaBottom;
     }
 
+    AppState? appState;
+    try {
+      appState = context.watch<AppState>();
+    } catch (_) {}
+
     final isAm = appState?.isAmharic ?? false;
     final isApp = appState?.isMobileAppMode ?? false;
     if (isApp) {

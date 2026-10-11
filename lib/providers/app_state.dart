@@ -166,6 +166,18 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  void setQuantity(String productId, int newQty) {
+    final index = _cartItems.indexWhere((item) => item.product.id == productId);
+    if (index >= 0) {
+      if (newQty <= 0) {
+        _cartItems.removeAt(index);
+      } else {
+        _cartItems[index].quantity = newQty;
+      }
+      notifyListeners();
+    }
+  }
+
   void clearCart() {
     _cartItems.clear();
     notifyListeners();

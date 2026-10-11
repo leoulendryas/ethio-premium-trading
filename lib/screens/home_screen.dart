@@ -240,16 +240,21 @@ class HomeScreen extends StatelessWidget {
                       ),
                       LayoutBuilder(
                         builder: (context, constraints) {
-                          final colCount = isDesktop ? 3 : (isTablet ? 2 : 1);
-                          final width = (constraints.maxWidth - (colCount - 1) * 24) / colCount;
+                          final isMobile = !isDesktop && !isTablet;
+                          final colCount = isDesktop ? 3 : 2;
+                          final spacing = isDesktop ? 24.0 : (isTablet ? 16.0 : 10.0);
+                          final width = (constraints.maxWidth - (colCount - 1) * spacing) / colCount;
 
                           return Wrap(
-                            spacing: 24,
-                            runSpacing: 24,
+                            spacing: spacing,
+                            runSpacing: spacing,
                             children: popularProducts.take(6).map((prod) {
                               return SizedBox(
                                 width: width,
-                                child: ProductCard(product: prod),
+                                child: ProductCard(
+                                  product: prod,
+                                  isCompact: isMobile,
+                                ),
                               );
                             }).toList(),
                           );

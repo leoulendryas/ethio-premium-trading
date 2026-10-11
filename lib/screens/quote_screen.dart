@@ -72,6 +72,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
     final isDark = appState.isDarkMode;
     final isAm = appState.isAmharic;
     final screenWidth = MediaQuery.of(context).size.width;
+    final isDesktop = screenWidth >= 1024;
     final isApp = appState.isMobileAppMode;
 
     return Scaffold(

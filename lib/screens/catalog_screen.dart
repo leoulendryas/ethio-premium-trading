@@ -152,8 +152,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
             // Content Area with Desktop Sidebar or Mobile Filters
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 20,
-                vertical: 40,
+                horizontal: isDesktop ? (screenWidth > 1200 ? 60 : 20) : (isTablet ? 20 : 12),
+                vertical: isDesktop ? 40 : (isTablet ? 30 : 16),
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -175,47 +175,53 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            // Mobile/Tablet Filter Button & Sort Header
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                // Results Count
-                                Text(
-                                  appState.tr('showingResults', params: {
-                                    'count': filteredProducts.length.toString(),
-                                  }),
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                    color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                            // Mobile/Tablet Filter Button & Sort Header (website mode only)
+                            if (!isApp) ...[
+                              Wrap(
+                                alignment: WrapAlignment.spaceBetween,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                spacing: 12,
+                                runSpacing: 10,
+                                children: [
+                                  // Results Count
+                                  Text(
+                                    appState.tr('showingResults', params: {
+                                      'count': filteredProducts.length.toString(),
+                                    }),
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                                    ),
                                   ),
-                                ),
 
-                                Row(
-                                  children: [
-                                    // Mobile Filter BottomSheet Trigger
-                                    if (!isDesktop) ...[
-                                      OutlinedButton.icon(
-                                        onPressed: () => _openMobileFilterSheet(context, appState),
-                                        icon: const Icon(Icons.tune, size: 16),
-                                        label: Text(isAm ? 'ማጣሪያ' : 'Filter'),
-                                        style: OutlinedButton.styleFrom(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 14,
-                                            vertical: 10,
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      // Mobile Filter BottomSheet Trigger
+                                      if (!isDesktop) ...[
+                                        OutlinedButton.icon(
+                                          onPressed: () => _openMobileFilterSheet(context, appState),
+                                          icon: const Icon(Icons.tune, size: 16),
+                                          label: Text(isAm ? 'ማጣሪያ' : 'Filter'),
+                                          style: OutlinedButton.styleFrom(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 14,
+                                              vertical: 10,
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                    ],
+                                        const SizedBox(width: 12),
+                                      ],
 
-                                    // Sort dropdown
-                                    _sortDropdown(context, appState, isDark, isAm),
-                                  ],
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 24),
+                                      // Sort dropdown
+                                      _sortDropdown(context, appState, isDark, isAm),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 24),
+                            ],
 
                             // Products Grid or Empty State
                             if (filteredProducts.isEmpty)
@@ -223,17 +229,22 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             else
                               LayoutBuilder(
                                 builder: (context, constraints) {
-                                  final colCount = isDesktop ? 3 : (isTablet ? 2 : 1);
+                                  final isMobile = !isDesktop && !isTablet;
+                                  final colCount = isDesktop ? 3 : 2;
+                                  final spacing = isDesktop ? 20.0 : (isTablet ? 16.0 : 10.0);
                                   final cardWidth =
-                                      (constraints.maxWidth - (colCount - 1) * 20) / colCount;
+                                      (constraints.maxWidth - (colCount - 1) * spacing) / colCount;
 
                                   return Wrap(
-                                    spacing: 20,
-                                    runSpacing: 20,
+                                    spacing: spacing,
+                                    runSpacing: spacing,
                                     children: filteredProducts.map((p) {
                                       return SizedBox(
                                         width: cardWidth,
-                                        child: ProductCard(product: p),
+                                        child: ProductCard(
+                                          product: p,
+                                          isCompact: isMobile,
+                                        ),
                                       );
                                     }).toList(),
                                   );
@@ -346,16 +357,19 @@ class _CatalogScreenState extends State<CatalogScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                isAm ? '$productCount እቃዎች ተገኝተዋል' : '$productCount materials available',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+              Expanded(
+                child: Text(
+                  isAm ? '$productCount እቃዎች ተገኝተዋል' : '$productCount materials available',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                  ),
                 ),
               ),
+              const SizedBox(width: 8),
               InkWell(
-                onTap: () => _showMobileFilters(context, appState, isDark),
+                onTap: () => _openMobileFilterSheet(context, appState),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(

@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../core/constants/app_assets.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/app_state.dart';
@@ -60,64 +59,21 @@ class AppMobileHeader extends StatelessWidget implements PreferredSizeWidget {
                 color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
                 onPressed: onBackTap ?? () => Navigator.of(context).maybePop(),
               ),
-            if (showLogo) ...[
-              // Red Architectural Brand Mark
-              Container(
-                width: 28,
-                height: 28,
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  color: AppColors.redPrimary,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Image.asset(
-                  AppAssets.logo,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Center(
-                    child: Text(
-                      'EPT',
-                      style: AppTheme.headingFont(
-                        context,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.pureWhite,
-                      ),
-                    ),
-                  ),
+            Expanded(
+              child: Text(
+                title ?? (isAm ? 'ኢትዮ ፕሪሚየም' : 'ETHIO PREMIUM'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.headingFont(
+                  context,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: isAm ? 0 : 0.8,
+                  color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                  isAmharic: isAm,
                 ),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  title ?? (isAm ? 'ኢትዮ ፕሪሚየም' : 'ETHIO PREMIUM'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.headingFont(
-                    context,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: isAm ? 0 : 0.8,
-                    color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
-                    isAmharic: isAm,
-                  ),
-                ),
-              ),
-            ] else ...[
-              Expanded(
-                child: Text(
-                  title ?? '',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.headingFont(
-                    context,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
-                    isAmharic: isAm,
-                  ),
-                ),
-              ),
-            ],
+            ),
 
             // Cart Icon (if showCart is true)
             if (showCart)
@@ -179,50 +135,6 @@ class AppMobileHeader extends StatelessWidget implements PreferredSizeWidget {
                   }
                 },
               ),
-
-            // Language Toggle (EN / አማ)
-            InkWell(
-              onTap: () => appState.toggleLanguage(),
-              borderRadius: BorderRadius.circular(4),
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 4),
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-                decoration: BoxDecoration(
-                  color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-                  border: Border.all(
-                    color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
-                  ),
-                  borderRadius: BorderRadius.circular(3),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.language, size: 13, color: AppColors.redPrimary),
-                    const SizedBox(width: 4),
-                    Text(
-                      isAm ? 'EN' : 'አማ',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                        color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            // Theme Toggle
-            IconButton(
-              icon: Icon(
-                isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-                size: 19,
-                color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
-              ),
-              visualDensity: VisualDensity.compact,
-              tooltip: isDark ? 'Light Mode' : 'Dark Mode',
-              onPressed: () => appState.toggleTheme(),
-            ),
 
             // Web preview switch badge (only when tested on web)
             if (kIsWeb)
