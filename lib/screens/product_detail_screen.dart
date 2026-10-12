@@ -778,6 +778,112 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         ),
         const SizedBox(height: 20),
 
+         // VAT Option Selector in Product Details
+         Container(
+           padding: const EdgeInsets.all(12),
+           decoration: BoxDecoration(
+             color: isDark ? AppColors.darkCard : AppColors.lightCard,
+             border: Border.all(
+               color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+             ),
+           ),
+           child: Column(
+             crossAxisAlignment: CrossAxisAlignment.start,
+             children: [
+               Row(
+                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                 children: [
+                   Text(
+                     isAm ? 'የየታክስ (VAT) ምርጫ' : 'VAT OPTION',
+                     style: const TextStyle(
+                       fontSize: 12,
+                       fontWeight: FontWeight.w800,
+                       color: AppColors.redPrimary,
+                     ),
+                   ),
+                   Text(
+                     appState.pricesWithVat
+                         ? (isAm ? 'ከ 15% VAT ጋር' : 'With VAT (+15%)')
+                         : (isAm ? 'ያለ VAT (መደበኛ)' : 'Without VAT'),
+                     style: TextStyle(
+                       fontSize: 12,
+                       fontWeight: FontWeight.w700,
+                       color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                     ),
+                   ),
+                 ],
+               ),
+               const SizedBox(height: 8),
+               Row(
+                 children: [
+                   Expanded(
+                     child: InkWell(
+                       onTap: () => appState.setPricesWithVat(false),
+                       child: Container(
+                         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                         decoration: BoxDecoration(
+                           color: !appState.pricesWithVat
+                               ? AppColors.redPrimary
+                               : (isDark ? AppColors.darkSurface : Colors.white),
+                           border: Border.all(
+                             color: !appState.pricesWithVat
+                                 ? AppColors.redPrimary
+                                 : (isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
+                           ),
+                         ),
+                         child: Center(
+                           child: Text(
+                             isAm ? 'ያለ VAT' : 'Without VAT',
+                             style: TextStyle(
+                               fontSize: 11,
+                               fontWeight: !appState.pricesWithVat ? FontWeight.w800 : FontWeight.w600,
+                               color: !appState.pricesWithVat
+                                   ? Colors.white
+                                   : (isDark ? AppColors.pureWhite : AppColors.lightTextPrimary),
+                             ),
+                           ),
+                         ),
+                       ),
+                     ),
+                   ),
+                   const SizedBox(width: 8),
+                   Expanded(
+                     child: InkWell(
+                       onTap: () => appState.setPricesWithVat(true),
+                       child: Container(
+                         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                         decoration: BoxDecoration(
+                           color: appState.pricesWithVat
+                               ? AppColors.redPrimary
+                               : (isDark ? AppColors.darkSurface : Colors.white),
+                           border: Border.all(
+                             color: appState.pricesWithVat
+                                 ? AppColors.redPrimary
+                                 : (isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
+                           ),
+                         ),
+                         child: Center(
+                           child: Text(
+                             isAm ? 'ከ 15% VAT ጋር' : 'With VAT (+15%)',
+                             style: TextStyle(
+                               fontSize: 11,
+                               fontWeight: appState.pricesWithVat ? FontWeight.w800 : FontWeight.w600,
+                               color: appState.pricesWithVat
+                                   ? Colors.white
+                                   : (isDark ? AppColors.pureWhite : AppColors.lightTextPrimary),
+                             ),
+                           ),
+                         ),
+                       ),
+                     ),
+                   ),
+                 ],
+               ),
+             ],
+           ),
+         ),
+         const SizedBox(height: 20),
+
         // Description
         Text(
           product.getDescription(appState.currentLanguage),
