@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -6,6 +8,7 @@ import '../core/constants/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../models/product.dart';
 import '../providers/app_state.dart';
+import '../widgets/app_product_image.dart';
 import '../widgets/verify_et_standalone_dialog.dart';
 
 class ManageScreen extends StatefulWidget {
@@ -1508,6 +1511,17 @@ class _ManageScreenState extends State<ManageScreen> {
     );
   }
 
+  Widget _imagePresetChip(String label, String path, TextEditingController controller, StateSetter setDialogState) {
+    return ActionChip(
+      label: Text(label, style: const TextStyle(fontSize: 11)),
+      onPressed: () {
+        setDialogState(() {
+          controller.text = path;
+        });
+      },
+    );
+  }
+
   void _showAddProductDialog(AppState appState, bool isAm) {
     _showProductFormDialog(
       appState: appState,
@@ -1683,16 +1697,98 @@ class _ManageScreenState extends State<ManageScreen> {
                       ),
                       const SizedBox(height: 12),
 
-                      // Image URL / Asset
-                      TextFormField(
-                        controller: imageUrlController,
-                        decoration: const InputDecoration(
-                          labelText: 'Image Asset or URL',
-                          border: OutlineInputBorder(),
-                          helperText: 'e.g. assets/images/ega.jpg or web url',
-                        ),
-                      ),
-                      const SizedBox(height: 12),
+                       // Image URL / Asset & Local Upload
+                       Row(
+                         children: [
+                           Expanded(
+                             child: TextFormField(
+                               controller: imageUrlController,
+                               onChanged: (_) => setDialogState(() {}),
+                               decoration: const InputDecoration(
+                                 labelText: 'Image Asset, URL or Base64 *',
+                                 border: OutlineInputBorder(),
+                                 helperText: 'Paste URL, pick preset, or upload local image file',
+                               ),
+                             ),
+                           ),
+                           const SizedBox(width: 8),
+                           ElevatedButton.icon(
+                             onPressed: () async {
+                               try {
+                                 final result = await FilePicker.platform.pickFiles(
+                                   type: FileType.image,
+                                   allowMultiple: false,
+                                   withData: true,
+                                 );
+                                 if (!context.mounted) return;
+                                 if (result != null && result.files.single.bytes != null) {
+                                   final bytes = result.files.single.bytes!;
+                                   final ext = result.files.single.extension ?? 'png';
+                                   final base64Str = base64Encode(bytes);
+                                   setDialogState(() {
+                                     imageUrlController.text = 'data:image/$ext;base64,$base64Str';
+                                   });
+                                   ScaffoldMessenger.of(context).showSnackBar(
+                                     const SnackBar(
+                                       content: Text('Local image uploaded successfully!'),
+                                       backgroundColor: AppColors.success,
+                                     ),
+                                   );
+                                 }
+                               } catch (e) {
+                                 ScaffoldMessenger.of(context).showSnackBar(
+                                   SnackBar(
+                                     content: Text('Failed to pick image: $e'),
+                                     backgroundColor: AppColors.redPrimary,
+                                   ),
+                                 );
+                               }
+                             },
+                             icon: const Icon(Icons.upload_file, size: 16),
+                             label: Text(isAm ? 'ምስል ጫን' : 'Upload'),
+                             style: ElevatedButton.styleFrom(
+                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+                             ),
+                           ),
+                         ],
+                       ),
+                       const SizedBox(height: 8),
+                       if (imageUrlController.text.trim().isNotEmpty) ...[
+                         Row(
+                           children: [
+                             Container(
+                               height: 60,
+                               width: 60,
+                               decoration: BoxDecoration(
+                                 border: Border.all(color: Colors.grey),
+                               ),
+                               child: AppProductImage(
+                                 imagePath: imageUrlController.text.trim(),
+                                 fit: BoxFit.cover,
+                               ),
+                             ),
+                             const SizedBox(width: 12),
+                             const Text(
+                               'Image Preview Active',
+                               style: TextStyle(fontSize: 12, color: Colors.grey, fontStyle: FontStyle.italic),
+                             ),
+                           ],
+                         ),
+                         const SizedBox(height: 8),
+                       ],
+                       Wrap(
+                         spacing: 6,
+                         runSpacing: 6,
+                         children: [
+                           _imagePresetChip('Dangote', AppAssets.productCementDangote, imageUrlController, setDialogState),
+                           _imagePresetChip('Habesha', AppAssets.productCementHabesha, imageUrlController, setDialogState),
+                           _imagePresetChip('Rebar', AppAssets.productRebar, imageUrlController, setDialogState),
+                           _imagePresetChip('SHS Steel', AppAssets.productSteelShs, imageUrlController, setDialogState),
+                           _imagePresetChip('EGA Roof', AppAssets.productEga, imageUrlController, setDialogState),
+                           _imagePresetChip('CIS Sheet', AppAssets.productCisGalvanized, imageUrlController, setDialogState),
+                         ],
+                       ),
+                       const SizedBox(height: 12),
 
                       // Description EN
                       TextFormField(

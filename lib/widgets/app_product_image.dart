@@ -1,8 +1,9 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../core/constants/app_colors.dart';
 
-/// Reusable image widget that automatically handles both local asset paths
-/// and remote network URLs with loading and fallback handling.
+/// Reusable image widget that automatically handles local asset paths,
+/// remote network URLs, and base64 data URIs with loading and fallback handling.
 class AppProductImage extends StatelessWidget {
   final String imagePath;
   final BoxFit fit;
@@ -23,6 +24,30 @@ class AppProductImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (imagePath.startsWith('data:image/')) {
+      try {
+        final commaIndex = imagePath.indexOf(',');
+        if (commaIndex != -1) {
+          final base64Str = imagePath.substring(commaIndex + 1);
+          final bytes = base64Decode(base64Str);
+          return Image.memory(
+            bytes,
+            width: width,
+            height: height,
+            fit: fit,
+            errorBuilder: errorBuilder ??
+                (ctx, err, stack) => Center(
+                      child: Icon(
+                        Icons.image_not_supported,
+                        size: width != null && width! < 100 ? 28 : 48,
+                        color: AppColors.darkBorderLight,
+                      ),
+                    ),
+          );
+        }
+      } catch (_) {}
+    }
+
     final isNetwork = imagePath.startsWith('http://') || imagePath.startsWith('https://');
 
     if (isNetwork) {
