@@ -49,6 +49,17 @@ class AppState extends ChangeNotifier {
   double get maxPrice => _maxPrice;
   String get sortBy => _sortBy;
 
+  bool _pricesWithVat = false;
+  bool get pricesWithVat => _pricesWithVat;
+  void setPricesWithVat(bool value) {
+    if (_pricesWithVat != value) {
+      _pricesWithVat = value;
+      notifyListeners();
+    }
+  }
+  void togglePricesWithVat() => setPricesWithVat(!_pricesWithVat);
+  double getProductDisplayPrice(Product p) => _pricesWithVat ? p.priceEtb * 1.15 : p.priceEtb;
+
   int get cartCount => _cartItems.fold(0, (sum, item) => sum + item.quantity);
 
   double get subtotal =>
@@ -56,7 +67,7 @@ class AppState extends ChangeNotifier {
 
   double get vat => subtotal * 0.15; // Ethiopian 15% VAT
 
-  double get deliveryFee => _cartItems.isEmpty ? 0.0 : (subtotal > 200000 ? 0.0 : 2500.0);
+  double get deliveryFee => 0.0;
 
   double get total => subtotal + vat + deliveryFee;
 

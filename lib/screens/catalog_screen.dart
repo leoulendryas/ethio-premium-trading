@@ -437,6 +437,98 @@ class _CatalogScreenState extends State<CatalogScreen> {
     );
   }
 
+  Widget _vatSelector(BuildContext context, AppState appState, bool isDark, bool isAm) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          isAm ? 'የታክስ (VAT) ምርጫ' : 'VAT OPTION',
+          style: AppTheme.headingFont(
+            context,
+            fontSize: 14,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1,
+            color: AppColors.redPrimary,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          isAm ? 'ዋጋዎች ከ VAT ጋር ወይስ ያለ VAT?' : 'Include 15% VAT in prices?',
+          style: TextStyle(
+            fontSize: 12,
+            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: InkWell(
+                onTap: () => appState.setPricesWithVat(false),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                  decoration: BoxDecoration(
+                    color: !appState.pricesWithVat
+                        ? AppColors.redPrimary
+                        : (isDark ? AppColors.darkCard : Colors.white),
+                    border: Border.all(
+                      color: !appState.pricesWithVat
+                          ? AppColors.redPrimary
+                          : (isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      isAm ? 'ያለ VAT (መደበኛ)' : 'Without VAT',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: !appState.pricesWithVat ? FontWeight.w800 : FontWeight.w600,
+                        color: !appState.pricesWithVat
+                            ? Colors.white
+                            : (isDark ? AppColors.pureWhite : AppColors.lightTextPrimary),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: InkWell(
+                onTap: () => appState.setPricesWithVat(true),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                  decoration: BoxDecoration(
+                    color: appState.pricesWithVat
+                        ? AppColors.redPrimary
+                        : (isDark ? AppColors.darkCard : Colors.white),
+                    border: Border.all(
+                      color: appState.pricesWithVat
+                          ? AppColors.redPrimary
+                          : (isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      isAm ? 'ከ 15% VAT ጋር' : 'With VAT (+15%)',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: appState.pricesWithVat ? FontWeight.w800 : FontWeight.w600,
+                        color: appState.pricesWithVat
+                            ? Colors.white
+                            : (isDark ? AppColors.pureWhite : AppColors.lightTextPrimary),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   Widget _filterSidebar(
     BuildContext context,
     AppState appState,
@@ -483,6 +575,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 20),
+          Divider(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
+          const SizedBox(height: 20),
+
+          _vatSelector(context, appState, isDark, isAm),
           const SizedBox(height: 20),
           Divider(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
           const SizedBox(height: 20),
@@ -705,6 +802,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         ],
                       ),
                       const SizedBox(height: 16),
+                      _vatSelector(context, appState, appState.isDarkMode, appState.isAmharic),
+                      const SizedBox(height: 24),
+                      Divider(color: appState.isDarkMode ? AppColors.darkBorder : AppColors.lightBorder),
+                      const SizedBox(height: 24),
                       Text(
                         appState.tr('filterByCategory'),
                         style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),

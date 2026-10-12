@@ -339,14 +339,6 @@ class CartScreen extends StatelessWidget {
           _summaryRow(appState.tr('subtotal'), '${formatter.format(appState.subtotal)} ETB', isDark),
           const SizedBox(height: 12),
           _summaryRow(appState.tr('estimatedVat'), '${formatter.format(appState.vat)} ETB', isDark),
-          const SizedBox(height: 12),
-          _summaryRow(
-            appState.tr('siteDelivery'),
-            appState.deliveryFee == 0
-                ? (appState.isAmharic ? 'ነጻ ማድረሻ' : 'FREE (Over 200k ETB)')
-                : '${formatter.format(appState.deliveryFee)} ETB',
-            isDark,
-          ),
           const SizedBox(height: 20),
           Divider(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
           const SizedBox(height: 20),

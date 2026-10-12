@@ -196,9 +196,9 @@ class _ProductCardState extends State<ProductCard> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Expanded(
-                          child: Text(
-                            '${currencyFormatter.format(p.priceEtb)} ${appState.tr('unitEtb')}',
-                            maxLines: 1,
+                            child: Text(
+                              '${currencyFormatter.format(appState.getProductDisplayPrice(p))} ${appState.tr('unitEtb')}',
+                              maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTheme.headingFont(
                               context,

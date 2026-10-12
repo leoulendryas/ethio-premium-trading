@@ -634,14 +634,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           _summaryRow(appState.tr('subtotal'), '${formatter.format(appState.subtotal)} ETB', isDark),
           const SizedBox(height: 10),
           _summaryRow(appState.tr('estimatedVat'), '${formatter.format(appState.vat)} ETB', isDark),
-          const SizedBox(height: 10),
-          _summaryRow(
-            appState.tr('siteDelivery'),
-            appState.deliveryFee == 0
-                ? (isAm ? 'ነጻ' : 'FREE')
-                : '${formatter.format(appState.deliveryFee)} ETB',
-            isDark,
-          ),
           const SizedBox(height: 16),
           Divider(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
           const SizedBox(height: 16),

@@ -417,7 +417,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     bool isAm,
     NumberFormat formatter,
   ) {
-    final totalPrice = product.priceEtb * _quantity;
+    final totalPrice = appState.getProductDisplayPrice(product) * _quantity;
 
     return Container(
       decoration: BoxDecoration(
@@ -759,7 +759,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           runSpacing: 4,
           children: [
             Text(
-              '${formatter.format(product.priceEtb)} ${appState.tr('unitEtb')}',
+              '${formatter.format(appState.getProductDisplayPrice(product))} ${appState.tr('unitEtb')}',
               style: AppTheme.headingFont(
                 context,
                 fontSize: 32,
