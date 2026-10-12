@@ -98,8 +98,8 @@ class HomeScreen extends StatelessWidget {
             Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
-                vertical: 50,
+                horizontal: isApp ? 0 : (screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20)),
+                vertical: isApp ? 30 : 50,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -107,56 +107,104 @@ class HomeScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SectionHeading(
-                        title: appState.tr('valuePropsTitle'),
-                        isAmharic: isAm,
-                        isDark: isDark,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
+                        child: SectionHeading(
+                          title: appState.tr('valuePropsTitle'),
+                          isAmharic: isAm,
+                          isDark: isDark,
+                        ),
                       ),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final colCount = isDesktop ? 4 : (isTablet ? 2 : 1);
-                          final width = (constraints.maxWidth - (colCount - 1) * 20) / colCount;
-
-                          return Wrap(
-                            spacing: 20,
-                            runSpacing: 20,
+                      if (isApp)
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
                             children: [
                               _valueCard(
                                 context,
-                                width: width,
+                                width: 260,
                                 icon: Icons.verified_outlined,
                                 title: appState.tr('vp1Title'),
                                 desc: appState.tr('vp1Desc'),
                                 isDark: isDark,
                               ),
+                              const SizedBox(width: 12),
                               _valueCard(
                                 context,
-                                width: width,
+                                width: 260,
                                 icon: Icons.local_shipping_outlined,
                                 title: appState.tr('vp2Title'),
                                 desc: appState.tr('vp2Desc'),
                                 isDark: isDark,
                               ),
+                              const SizedBox(width: 12),
                               _valueCard(
                                 context,
-                                width: width,
+                                width: 260,
                                 icon: Icons.handshake_outlined,
                                 title: appState.tr('vp3Title'),
                                 desc: appState.tr('vp3Desc'),
                                 isDark: isDark,
                               ),
+                              const SizedBox(width: 12),
                               _valueCard(
                                 context,
-                                width: width,
+                                width: 260,
                                 icon: Icons.price_check_outlined,
                                 title: appState.tr('vp4Title'),
                                 desc: appState.tr('vp4Desc'),
                                 isDark: isDark,
                               ),
                             ],
-                          );
-                        },
-                      ),
+                          ),
+                        )
+                      else
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final colCount = isDesktop ? 4 : (isTablet ? 2 : 1);
+                            final width = (constraints.maxWidth - (colCount - 1) * 20) / colCount;
+
+                            return Wrap(
+                              spacing: 20,
+                              runSpacing: 20,
+                              children: [
+                                _valueCard(
+                                  context,
+                                  width: width,
+                                  icon: Icons.verified_outlined,
+                                  title: appState.tr('vp1Title'),
+                                  desc: appState.tr('vp1Desc'),
+                                  isDark: isDark,
+                                ),
+                                _valueCard(
+                                  context,
+                                  width: width,
+                                  icon: Icons.local_shipping_outlined,
+                                  title: appState.tr('vp2Title'),
+                                  desc: appState.tr('vp2Desc'),
+                                  isDark: isDark,
+                                ),
+                                _valueCard(
+                                  context,
+                                  width: width,
+                                  icon: Icons.handshake_outlined,
+                                  title: appState.tr('vp3Title'),
+                                  desc: appState.tr('vp3Desc'),
+                                  isDark: isDark,
+                                ),
+                                _valueCard(
+                                  context,
+                                  width: width,
+                                  icon: Icons.price_check_outlined,
+                                  title: appState.tr('vp4Title'),
+                                  desc: appState.tr('vp4Desc'),
+                                  isDark: isDark,
+                                ),
+                              ],
+                            );
+                          },
+                        ),
                     ],
                   ),
                 ),
@@ -168,8 +216,8 @@ class HomeScreen extends StatelessWidget {
               width: double.infinity,
               color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
-                vertical: 60,
+                horizontal: isApp ? 0 : (screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20)),
+                vertical: isApp ? 30 : 60,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -177,34 +225,54 @@ class HomeScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SectionHeading(
-                        title: appState.tr('shopByCategory'),
-                        subtitle: appState.tr('categorySubtitle'),
-                        actionLabel: isAm ? 'ሁሉንም እይ' : 'View Full Catalog',
-                        onActionTap: () {
-                          if (isApp) {
-                            appState.setMobileTab(1);
-                          } else {
-                            Navigator.of(context).pushNamed('/products');
-                          }
-                        },
-                        isAmharic: isAm,
-                        isDark: isDark,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
+                        child: SectionHeading(
+                          title: appState.tr('shopByCategory'),
+                          subtitle: appState.tr('categorySubtitle'),
+                          actionLabel: isAm ? 'ሁሉንም እይ' : 'View Full Catalog',
+                          onActionTap: () {
+                            if (isApp) {
+                              appState.setMobileTab(1);
+                            } else {
+                              Navigator.of(context).pushNamed('/products');
+                            }
+                          },
+                          isAmharic: isAm,
+                          isDark: isDark,
+                        ),
                       ),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final colCount = isDesktop ? 4 : (isTablet ? 2 : 1);
-                          final width = (constraints.maxWidth - (colCount - 1) * 20) / colCount;
-
-                          return Wrap(
-                            spacing: 20,
-                            runSpacing: 20,
+                      if (isApp)
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
                             children: ProductRepository.categories.map((cat) {
-                              return _categoryCard(context, cat, width, isDark, isAm, appState);
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 12),
+                                child: SizedBox(
+                                  width: 170,
+                                  child: _categoryCard(context, cat, 170, isDark, isAm, appState),
+                                ),
+                              );
                             }).toList(),
-                          );
-                        },
-                      ),
+                          ),
+                        )
+                      else
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final colCount = isDesktop ? 4 : (isTablet ? 2 : 1);
+                            final width = (constraints.maxWidth - (colCount - 1) * 20) / colCount;
+
+                            return Wrap(
+                              spacing: 20,
+                              runSpacing: 20,
+                              children: ProductRepository.categories.map((cat) {
+                                return _categoryCard(context, cat, width, isDark, isAm, appState);
+                              }).toList(),
+                            );
+                          },
+                        ),
                     ],
                   ),
                 ),
@@ -215,8 +283,8 @@ class HomeScreen extends StatelessWidget {
             Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
-                vertical: 60,
+                horizontal: isApp ? 0 : (screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20)),
+                vertical: isApp ? 30 : 60,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -224,42 +292,65 @@ class HomeScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SectionHeading(
-                        title: appState.tr('popularThisMonth'),
-                        subtitle: appState.tr('popularSubtitle'),
-                        actionLabel: isAm ? 'ተጨማሪ ምርቶች' : 'View All Products',
-                        onActionTap: () {
-                          if (isApp) {
-                            appState.setMobileTab(1);
-                          } else {
-                            Navigator.of(context).pushNamed('/products');
-                          }
-                        },
-                        isAmharic: isAm,
-                        isDark: isDark,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
+                        child: SectionHeading(
+                          title: appState.tr('popularThisMonth'),
+                          subtitle: appState.tr('popularSubtitle'),
+                          actionLabel: isAm ? 'ተጨማሪ ምርቶች' : 'View All Products',
+                          onActionTap: () {
+                            if (isApp) {
+                              appState.setMobileTab(1);
+                            } else {
+                              Navigator.of(context).pushNamed('/products');
+                            }
+                          },
+                          isAmharic: isAm,
+                          isDark: isDark,
+                        ),
                       ),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final isMobile = !isDesktop && !isTablet;
-                          final colCount = isDesktop ? 3 : 2;
-                          final spacing = isDesktop ? 24.0 : (isTablet ? 16.0 : 10.0);
-                          final width = (constraints.maxWidth - (colCount - 1) * spacing) / colCount;
-
-                          return Wrap(
-                            spacing: spacing,
-                            runSpacing: spacing,
+                      if (isApp)
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
                             children: popularProducts.take(6).map((prod) {
-                              return SizedBox(
-                                width: width,
-                                child: ProductCard(
-                                  product: prod,
-                                  isCompact: isMobile,
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 12),
+                                child: SizedBox(
+                                  width: 170,
+                                  child: ProductCard(
+                                    product: prod,
+                                    isCompact: true,
+                                  ),
                                 ),
                               );
                             }).toList(),
-                          );
-                        },
-                      ),
+                          ),
+                        )
+                      else
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final isMobile = !isDesktop && !isTablet;
+                            final colCount = isDesktop ? 3 : 2;
+                            final spacing = isDesktop ? 24.0 : (isTablet ? 16.0 : 10.0);
+                            final width = (constraints.maxWidth - (colCount - 1) * spacing) / colCount;
+
+                            return Wrap(
+                              spacing: spacing,
+                              runSpacing: spacing,
+                              children: popularProducts.take(6).map((prod) {
+                                return SizedBox(
+                                  width: width,
+                                  child: ProductCard(
+                                    product: prod,
+                                    isCompact: isMobile,
+                                  ),
+                                );
+                              }).toList(),
+                            );
+                          },
+                        ),
                     ],
                   ),
                 ),
@@ -271,8 +362,8 @@ class HomeScreen extends StatelessWidget {
               width: double.infinity,
               color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
-                vertical: 60,
+                horizontal: isApp ? 0 : (screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20)),
+                vertical: isApp ? 30 : 60,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -280,74 +371,97 @@ class HomeScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SectionHeading(
-                        title: isAm ? 'የኮንትራክተሮችና ግንበኞች ምስክርነት' : 'Trusted by Leading Builders',
-                        subtitle: isAm
-                            ? 'በአዲስ አበባና በመላው ኢትዮጵያ የሚገኙ ታዋቂ ግንበኞችና ሪልስቴቶች ስለ እኛ የሚናገሩት።'
-                            : 'What engineers and project directors across Ethiopia say about our supply reliability.',
-                        isAmharic: isAm,
-                        isDark: isDark,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
+                        child: SectionHeading(
+                          title: isAm ? 'የኮንትራክተሮችና ግንበኞች ምስክርነት' : 'Trusted by Leading Builders',
+                          subtitle: isAm
+                              ? 'በአዲስ አበባና በመላው ኢትዮጵያ የሚገኙ ታዋቂ ግንበኞችና ሪልስቴቶች ስለ እኛ የሚናገሩት።'
+                              : 'What engineers and project directors across Ethiopia say about our supply reliability.',
+                          isAmharic: isAm,
+                          isDark: isDark,
+                        ),
                       ),
                       // Institutional Client Strip
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: [
-                          'Ovid Construction',
-                          'Ovid Tin and Nail Manufacturing',
-                          'Tracon Real Estate',
-                          'Beaeka Trading',
-                          'SAMBEK Real Estate',
-                          'ENY Real Estate',
-                          'OBM Construction',
-                          'Dezacon Construction',
-                        ].map((company) {
-                          return Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                            decoration: BoxDecoration(
-                              color: isDark ? AppColors.darkCard : AppColors.lightCard,
-                              border: Border.all(
-                                color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
+                        child: Wrap(
+                          spacing: 10,
+                          runSpacing: 10,
+                          children: [
+                            'Ovid Construction',
+                            'Ovid Tin and Nail Manufacturing',
+                            'Tracon Real Estate',
+                            'Beaeka Trading',
+                            'SAMBEK Real Estate',
+                            'ENY Real Estate',
+                            'OBM Construction',
+                            'Dezacon Construction',
+                          ].map((company) {
+                            return Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                              decoration: BoxDecoration(
+                                color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                                border: Border.all(
+                                  color: isDark ? AppColors.darkBorderLight : AppColors.lightBorder,
+                                ),
                               ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  width: 6,
-                                  height: 6,
-                                  color: AppColors.redPrimary,
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  company,
-                                  style: AppTheme.headingFont(
-                                    context,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 0.3,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 6,
+                                    height: 6,
+                                    color: AppColors.redPrimary,
                                   ),
-                                ),
-                              ],
-                            ),
-                          );
-                        }).toList(),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    company,
+                                    style: AppTheme.headingFont(
+                                      context,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 0.3,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
+                        ),
                       ),
                       const SizedBox(height: 36),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final colCount = isDesktop ? 3 : (constraints.maxWidth > 700 ? 2 : 1);
-                          final width = (constraints.maxWidth - (colCount - 1) * 24) / colCount;
-
-                          return Wrap(
-                            spacing: 24,
-                            runSpacing: 24,
+                      if (isApp)
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
                             children: testimonials.map((t) {
-                              return _testimonialCard(context, t, width, isDark, isAm);
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 12),
+                                child: SizedBox(
+                                  width: 280,
+                                  child: _testimonialCard(context, t, 280, isDark, isAm),
+                                ),
+                              );
                             }).toList(),
-                          );
-                        },
-                      ),
+                          ),
+                        )
+                      else
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final colCount = isDesktop ? 3 : (constraints.maxWidth > 700 ? 2 : 1);
+                            final width = (constraints.maxWidth - (colCount - 1) * 24) / colCount;
+
+                            return Wrap(
+                              spacing: 24,
+                              runSpacing: 24,
+                              children: testimonials.map((t) {
+                                return _testimonialCard(context, t, width, isDark, isAm);
+                              }).toList(),
+                            );
+                          },
+                        ),
                     ],
                   ),
                 ),
@@ -358,8 +472,8 @@ class HomeScreen extends StatelessWidget {
             Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
-                vertical: 60,
+                horizontal: isApp ? 0 : (screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20)),
+                vertical: isApp ? 30 : 60,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -367,88 +481,155 @@ class HomeScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SectionHeading(
-                        title: isAm ? 'የሥራዎች እና ሳይት አቅርቦት ማሳያ' : 'Operations & Project Gallery',
-                        subtitle: isAm
-                            ? 'የመጋዘን ክምችት፣ የሳይት ትራንስፖርት እና የግንባታ እቃዎች እንቅስቃሴዎችን በፎቶ ይመልከቱ።'
-                            : 'Authentic photos from our warehouse stockyards, heavy delivery fleet, and active site supplies across Ethiopia.',
-                        actionLabel: isAm ? 'ሙሉ ጋለሪ ይመልከቱ' : 'View Full Gallery',
-                        onActionTap: () => Navigator.of(context).pushNamed('/gallery'),
-                        isAmharic: isAm,
-                        isDark: isDark,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
+                        child: SectionHeading(
+                          title: isAm ? 'የሥራዎች እና ሳይት አቅርቦት ማሳያ' : 'Operations & Project Gallery',
+                          subtitle: isAm
+                              ? 'የመጋዘን ክምችት፣ የሳይት ትራንስፖርት እና የግንባታ እቃዎች እንቅስቃሴዎችን በፎቶ ይመልከቱ።'
+                              : 'Authentic photos from our warehouse stockyards, heavy delivery fleet, and active site supplies across Ethiopia.',
+                          actionLabel: isAm ? 'ሙሉ ጋለሪ ይመልከቱ' : 'View Full Gallery',
+                          onActionTap: () => Navigator.of(context).pushNamed('/gallery'),
+                          isAmharic: isAm,
+                          isDark: isDark,
+                        ),
                       ),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final colCount = isDesktop ? 4 : (isTablet ? 2 : 1);
-                          final cardWidth = (constraints.maxWidth - (colCount - 1) * 20) / colCount;
-                          final previewImages = AppAssets.galleryImages.take(4).toList();
-
-                          return Wrap(
-                            spacing: 20,
-                            runSpacing: 20,
-                            children: previewImages.map((imgPath) {
+                      if (isApp)
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
+                            children: AppAssets.galleryImages.take(4).map((imgPath) {
                               final isFirst = imgPath == AppAssets.galleryFirst;
-                              return InkWell(
-                                onTap: () => Navigator.of(context).pushNamed('/gallery'),
-                                borderRadius: BorderRadius.circular(6),
-                                child: Container(
-                                  width: cardWidth,
-                                  height: 220,
-                                  decoration: BoxDecoration(
-                                    color: isDark ? AppColors.darkCard : AppColors.lightCard,
-                                    borderRadius: BorderRadius.circular(6),
-                                    border: Border.all(
-                                      color: isFirst
-                                          ? AppColors.redPrimary
-                                          : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                                      width: isFirst ? 1.8 : 1.0,
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 12),
+                                child: InkWell(
+                                  onTap: () => Navigator.of(context).pushNamed('/gallery'),
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: Container(
+                                    width: 200,
+                                    height: 180,
+                                    decoration: BoxDecoration(
+                                      color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                                      borderRadius: BorderRadius.circular(6),
+                                      border: Border.all(
+                                        color: isFirst
+                                            ? AppColors.redPrimary
+                                            : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                                        width: isFirst ? 1.8 : 1.0,
+                                      ),
                                     ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.06),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 3),
-                                      ),
-                                    ],
-                                  ),
-                                  clipBehavior: Clip.antiAlias,
-                                  child: Stack(
-                                    children: [
-                                      Positioned.fill(
-                                        child: Image.asset(
-                                          imgPath,
-                                          fit: BoxFit.cover,
+                                    clipBehavior: Clip.antiAlias,
+                                    child: Stack(
+                                      children: [
+                                        Positioned.fill(
+                                          child: Image.asset(
+                                            imgPath,
+                                            fit: BoxFit.cover,
+                                          ),
                                         ),
-                                      ),
-                                      if (isFirst)
-                                        Positioned(
-                                          top: 10,
-                                          left: 10,
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                            decoration: BoxDecoration(
-                                              color: AppColors.redPrimary,
-                                              borderRadius: BorderRadius.circular(3),
-                                            ),
-                                            child: Text(
-                                              isAm ? 'ዋና ማሳያ' : 'SPOTLIGHT',
-                                              style: const TextStyle(
-                                                fontSize: 10,
-                                                fontWeight: FontWeight.w900,
-                                                color: Colors.white,
-                                                letterSpacing: 0.8,
+                                        if (isFirst)
+                                          Positioned(
+                                            top: 8,
+                                            left: 8,
+                                            child: Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                                              decoration: BoxDecoration(
+                                                color: AppColors.redPrimary,
+                                                borderRadius: BorderRadius.circular(3),
+                                              ),
+                                              child: Text(
+                                                isAm ? 'ዋና ማሳያ' : 'SPOTLIGHT',
+                                                style: const TextStyle(
+                                                  fontSize: 9,
+                                                  fontWeight: FontWeight.w900,
+                                                  color: Colors.white,
+                                                  letterSpacing: 0.8,
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ),
                               );
                             }).toList(),
-                          );
-                        },
-                      ),
+                          ),
+                        )
+                      else
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final colCount = isDesktop ? 4 : (isTablet ? 2 : 1);
+                            final cardWidth = (constraints.maxWidth - (colCount - 1) * 20) / colCount;
+                            final previewImages = AppAssets.galleryImages.take(4).toList();
+
+                            return Wrap(
+                              spacing: 20,
+                              runSpacing: 20,
+                              children: previewImages.map((imgPath) {
+                                final isFirst = imgPath == AppAssets.galleryFirst;
+                                return InkWell(
+                                  onTap: () => Navigator.of(context).pushNamed('/gallery'),
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: Container(
+                                    width: cardWidth,
+                                    height: 220,
+                                    decoration: BoxDecoration(
+                                      color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                                      borderRadius: BorderRadius.circular(6),
+                                      border: Border.all(
+                                        color: isFirst
+                                            ? AppColors.redPrimary
+                                            : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                                        width: isFirst ? 1.8 : 1.0,
+                                      ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.06),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 3),
+                                        ),
+                                      ],
+                                    ),
+                                    clipBehavior: Clip.antiAlias,
+                                    child: Stack(
+                                      children: [
+                                        Positioned.fill(
+                                          child: Image.asset(
+                                            imgPath,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                        if (isFirst)
+                                          Positioned(
+                                            top: 10,
+                                            left: 10,
+                                            child: Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                              decoration: BoxDecoration(
+                                                color: AppColors.redPrimary,
+                                                borderRadius: BorderRadius.circular(3),
+                                              ),
+                                              child: Text(
+                                                isAm ? 'ዋና ማሳያ' : 'SPOTLIGHT',
+                                                style: const TextStyle(
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w900,
+                                                  color: Colors.white,
+                                                  letterSpacing: 0.8,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                            );
+                          },
+                        ),
                     ],
                   ),
                 ),
