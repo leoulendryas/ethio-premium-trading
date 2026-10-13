@@ -27,6 +27,7 @@ class ProductDetailScreen extends StatefulWidget {
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
   int _selectedImageIndex = 0;
   int _quantity = 1;
+  String _selectedRoofingColor = 'Steel Color (Alu-Zinc)';
   late final TextEditingController _qtyController;
 
   @override
@@ -998,6 +999,25 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
           ],
         ),
+        // Roofing Sheet Color Selector (if roofing category)
+        if (product.categoryId == 'roofing') ...[
+          const SizedBox(height: 24),
+          Text(
+            isAm ? 'የቆርቆሮ ከለር (ቀለም) ይምረጡ:' : 'Select Roofing Sheet Color:',
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              _colorOption(context, 'Red (ቀይ)', const Color(0xFFD32F2F), isDark, isAm),
+              _colorOption(context, 'Green (አረንጓዴ)', const Color(0xFF388E3C), isDark, isAm),
+              _colorOption(context, 'Blue (ሰማያዊ)', const Color(0xFF1976D2), isDark, isAm),
+              _colorOption(context, 'Steel Color (የብረት ከለር)', const Color(0xFF9E9E9E), isDark, isAm),
+            ],
+          ),
+        ],
         const SizedBox(height: 28),
 
         // Action Buttons: Add to Cart + Request Bulk Quote
@@ -1007,11 +1027,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           children: [
             ElevatedButton.icon(
               onPressed: () {
-                appState.addToCart(product, quantity: _quantity);
+                appState.addToCart(
+                  product,
+                  quantity: _quantity,
+                  selectedColor: product.categoryId == 'roofing' ? _selectedRoofingColor : null,
+                );
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
-                      '$_quantity x ${product.getName(appState.currentLanguage)} ${isAm ? "ወደ ጋሪ ተጨምሯል" : "added to cart"}',
+                      '$_quantity x ${product.getName(appState.currentLanguage)}${product.categoryId == 'roofing' ? ' ($_selectedRoofingColor)' : ''} ${isAm ? "ወደ ጋሪ ተጨምሯል" : "added to cart"}',
                     ),
                     backgroundColor: AppColors.redPrimary,
                     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
@@ -1167,6 +1191,47 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _colorOption(BuildContext context, String colorName, Color colorVal, bool isDark, bool isAm) {
+    final isSelected = _selectedRoofingColor == colorName;
+    return InkWell(
+      onTap: () => setState(() => _selectedRoofingColor = colorName),
+      borderRadius: BorderRadius.circular(4),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.redPrimary.withValues(alpha: 0.15) : (isDark ? AppColors.darkCard : AppColors.lightBackground),
+          border: Border.all(
+            color: isSelected ? AppColors.redPrimary : (isDark ? AppColors.darkBorderLight : AppColors.lightBorder),
+            width: isSelected ? 1.5 : 1.0,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 14,
+              height: 14,
+              decoration: BoxDecoration(
+                color: colorVal,
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white, width: 1.5),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              colorName,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

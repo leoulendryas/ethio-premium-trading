@@ -297,6 +297,21 @@ class CartScreen extends StatelessWidget {
                         fontWeight: FontWeight.w800,
                       ),
                     ),
+                    if (item.selectedColor != null) ...[
+                      const SizedBox(height: 4),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        color: AppColors.redPrimary.withValues(alpha: 0.12),
+                        child: Text(
+                          'Color: ${item.selectedColor}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.redPrimary,
+                          ),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 4),
                     Text(
                       '${formatter.format(p.priceEtb)} ${appState.tr('unitEtb')} / ${p.getUnit(appState.currentLanguage)}',

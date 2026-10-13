@@ -148,13 +148,14 @@ class AppState extends ChangeNotifier {
   }
 
   // Cart operations
-  void addToCart(Product product, {int quantity = 1}) {
-    final existingIndex =
-        _cartItems.indexWhere((item) => item.product.id == product.id);
+  void addToCart(Product product, {int quantity = 1, String? selectedColor}) {
+    final existingIndex = _cartItems.indexWhere(
+      (item) => item.product.id == product.id && item.selectedColor == selectedColor,
+    );
     if (existingIndex >= 0) {
       _cartItems[existingIndex].quantity += quantity;
     } else {
-      _cartItems.add(CartItem(product: product, quantity: quantity));
+      _cartItems.add(CartItem(product: product, quantity: quantity, selectedColor: selectedColor));
     }
     notifyListeners();
   }
