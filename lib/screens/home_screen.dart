@@ -15,6 +15,8 @@ import '../widgets/app_store_banner.dart';
 import '../widgets/app_product_image.dart';
 import '../widgets/product_card.dart';
 import '../widgets/section_heading.dart';
+import '../widgets/material_calculator_dialog.dart';
+import '../widgets/verify_et_standalone_dialog.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -40,13 +42,9 @@ class HomeScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // App Store / Play Store announcement banner (ONLY on website)
-            if (!isApp) const AppStoreBanner(),
-
-            // 1. HERO SECTION (Full-Width, High-Impact Architectural)
-            if (isApp)
-              _buildAppHomeHero(context, isDark, isAm, appState)
-            else
+            if (!isApp) ...[
+              // Website layout
+              const AppStoreBanner(),
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
@@ -64,102 +62,52 @@ class HomeScreen extends StatelessWidget {
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1300),
-                  child: isDesktop
-                      ? Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            // Left Hero Text
-                            Expanded(
-                              flex: 6,
-                              child: _heroContent(context, isDark, isAm, appState),
-                            ),
-                            const SizedBox(width: 40),
-                            // Right 3D Rotating Material Showcase
-                            Expanded(
-                              flex: 5,
-                              child: Center(
-                                child: AnimatedMaterialCube(isAmharic: isAm),
+                    child: isDesktop
+                        ? Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                flex: 6,
+                                child: _heroContent(context, isDark, isAm, appState),
                               ),
-                            ),
-                          ],
-                        )
-                      : Column(
-                          children: [
-                            _heroContent(context, isDark, isAm, appState),
-                            const SizedBox(height: 40),
-                            AnimatedMaterialCube(isAmharic: isAm),
-                          ],
-                        ),
+                              const SizedBox(width: 40),
+                              Expanded(
+                                flex: 5,
+                                child: Center(
+                                  child: AnimatedMaterialCube(isAmharic: isAm),
+                                ),
+                              ),
+                            ],
+                          )
+                        : Column(
+                            children: [
+                              _heroContent(context, isDark, isAm, appState),
+                              const SizedBox(height: 40),
+                              AnimatedMaterialCube(isAmharic: isAm),
+                            ],
+                          ),
+                  ),
                 ),
               ),
-            ),
 
-            // 2. VALUE PROPOSITIONS STRIP (4 Sharp High-Contrast Cards)
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(
-                horizontal: isApp ? 0 : (screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20)),
-                vertical: isApp ? 30 : 50,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1300),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
-                        child: SectionHeading(
+              // 2. VALUE PROPOSITIONS STRIP
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
+                  vertical: 50,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1300),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SectionHeading(
                           title: appState.tr('valuePropsTitle'),
                           isAmharic: isAm,
                           isDark: isDark,
                         ),
-                      ),
-                      if (isApp)
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            children: [
-                              _valueCard(
-                                context,
-                                width: 260,
-                                icon: Icons.verified_outlined,
-                                title: appState.tr('vp1Title'),
-                                desc: appState.tr('vp1Desc'),
-                                isDark: isDark,
-                              ),
-                              const SizedBox(width: 12),
-                              _valueCard(
-                                context,
-                                width: 260,
-                                icon: Icons.local_shipping_outlined,
-                                title: appState.tr('vp2Title'),
-                                desc: appState.tr('vp2Desc'),
-                                isDark: isDark,
-                              ),
-                              const SizedBox(width: 12),
-                              _valueCard(
-                                context,
-                                width: 260,
-                                icon: Icons.handshake_outlined,
-                                title: appState.tr('vp3Title'),
-                                desc: appState.tr('vp3Desc'),
-                                isDark: isDark,
-                              ),
-                              const SizedBox(width: 12),
-                              _valueCard(
-                                context,
-                                width: 260,
-                                icon: Icons.price_check_outlined,
-                                title: appState.tr('vp4Title'),
-                                desc: appState.tr('vp4Desc'),
-                                isDark: isDark,
-                              ),
-                            ],
-                          ),
-                        )
-                      else
                         LayoutBuilder(
                           builder: (context, constraints) {
                             final colCount = isDesktop ? 4 : (isTablet ? 2 : 1);
@@ -205,60 +153,34 @@ class HomeScreen extends StatelessWidget {
                             );
                           },
                         ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            // 3. CATEGORY GRID (Clickable Cards with direct filter routing)
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: isApp ? 0 : (screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20)),
-                vertical: isApp ? 30 : 60,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1300),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
-                        child: SectionHeading(
+              // 3. CATEGORY GRID
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
+                  vertical: 60,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1300),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SectionHeading(
                           title: appState.tr('shopByCategory'),
                           subtitle: appState.tr('categorySubtitle'),
                           actionLabel: isAm ? 'ሁሉንም እይ' : 'View Full Catalog',
-                          onActionTap: () {
-                            if (isApp) {
-                              appState.setMobileTab(1);
-                            } else {
-                              Navigator.of(context).pushNamed('/products');
-                            }
-                          },
+                          onActionTap: () => Navigator.of(context).pushNamed('/products'),
                           isAmharic: isAm,
                           isDark: isDark,
                         ),
-                      ),
-                      if (isApp)
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            children: ProductRepository.categories.map((cat) {
-                              return Padding(
-                                padding: const EdgeInsets.only(right: 12),
-                                child: SizedBox(
-                                  width: 170,
-                                  child: _categoryCard(context, cat, 170, isDark, isAm, appState),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                        )
-                      else
                         LayoutBuilder(
                           builder: (context, constraints) {
                             final colCount = isDesktop ? 4 : (isTablet ? 2 : 1);
@@ -273,62 +195,33 @@ class HomeScreen extends StatelessWidget {
                             );
                           },
                         ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            // 4. POPULAR THIS MONTH (Featured Products Grid)
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(
-                horizontal: isApp ? 0 : (screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20)),
-                vertical: isApp ? 30 : 60,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1300),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
-                        child: SectionHeading(
+              // 4. POPULAR THIS MONTH
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
+                  vertical: 60,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1300),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SectionHeading(
                           title: appState.tr('popularThisMonth'),
                           subtitle: appState.tr('popularSubtitle'),
                           actionLabel: isAm ? 'ተጨማሪ ምርቶች' : 'View All Products',
-                          onActionTap: () {
-                            if (isApp) {
-                              appState.setMobileTab(1);
-                            } else {
-                              Navigator.of(context).pushNamed('/products');
-                            }
-                          },
+                          onActionTap: () => Navigator.of(context).pushNamed('/products'),
                           isAmharic: isAm,
                           isDark: isDark,
                         ),
-                      ),
-                      if (isApp)
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            children: popularProducts.take(6).map((prod) {
-                              return Padding(
-                                padding: const EdgeInsets.only(right: 12),
-                                child: SizedBox(
-                                  width: 170,
-                                  child: ProductCard(
-                                    product: prod,
-                                    isCompact: true,
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                        )
-                      else
                         LayoutBuilder(
                           builder: (context, constraints) {
                             final isMobile = !isDesktop && !isTablet;
@@ -351,29 +244,27 @@ class HomeScreen extends StatelessWidget {
                             );
                           },
                         ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            // 5. TESTIMONIALS / CONTRACTOR TRUST
-            Container(
-              width: double.infinity,
-              color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
-              padding: EdgeInsets.symmetric(
-                horizontal: isApp ? 0 : (screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20)),
-                vertical: isApp ? 30 : 60,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1300),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
-                        child: SectionHeading(
+              // 5. TESTIMONIALS
+              Container(
+                width: double.infinity,
+                color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
+                  vertical: 60,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1300),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SectionHeading(
                           title: isAm ? 'የኮንትራክተሮችና ግንበኞች ምስክርነት' : 'Trusted by Leading Builders',
                           subtitle: isAm
                               ? 'በአዲስ አበባና በመላው ኢትዮጵያ የሚገኙ ታዋቂ ግንበኞችና ሪልስቴቶች ስለ እኛ የሚናገሩት።'
@@ -381,11 +272,7 @@ class HomeScreen extends StatelessWidget {
                           isAmharic: isAm,
                           isDark: isDark,
                         ),
-                      ),
-                      // Institutional Client Strip
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
-                        child: Wrap(
+                        Wrap(
                           spacing: 10,
                           runSpacing: 10,
                           children: [
@@ -409,11 +296,7 @@ class HomeScreen extends StatelessWidget {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Container(
-                                    width: 6,
-                                    height: 6,
-                                    color: AppColors.redPrimary,
-                                  ),
+                                  Container(width: 6, height: 6, color: AppColors.redPrimary),
                                   const SizedBox(width: 8),
                                   Text(
                                     company,
@@ -429,25 +312,7 @@ class HomeScreen extends StatelessWidget {
                             );
                           }).toList(),
                         ),
-                      ),
-                      const SizedBox(height: 36),
-                      if (isApp)
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            children: testimonials.map((t) {
-                              return Padding(
-                                padding: const EdgeInsets.only(right: 12),
-                                child: SizedBox(
-                                  width: 280,
-                                  child: _testimonialCard(context, t, 280, isDark, isAm),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                        )
-                      else
+                        const SizedBox(height: 36),
                         LayoutBuilder(
                           builder: (context, constraints) {
                             final colCount = isDesktop ? 3 : (constraints.maxWidth > 700 ? 2 : 1);
@@ -462,28 +327,26 @@ class HomeScreen extends StatelessWidget {
                             );
                           },
                         ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            // 5.5. GALLERY SHOWCASE PREVIEW
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(
-                horizontal: isApp ? 0 : (screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20)),
-                vertical: isApp ? 30 : 60,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1300),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: isApp ? 16 : 0),
-                        child: SectionHeading(
+              // 5.5 GALLERY PREVIEW
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
+                  vertical: 60,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1300),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SectionHeading(
                           title: isAm ? 'የሥራዎች እና ሳይት አቅርቦት ማሳያ' : 'Operations & Project Gallery',
                           subtitle: isAm
                               ? 'የመጋዘን ክምችት፣ የሳይት ትራንስፖርት እና የግንባታ እቃዎች እንቅስቃሴዎችን በፎቶ ይመልከቱ።'
@@ -493,71 +356,6 @@ class HomeScreen extends StatelessWidget {
                           isAmharic: isAm,
                           isDark: isDark,
                         ),
-                      ),
-                      if (isApp)
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            children: AppAssets.galleryImages.take(4).map((imgPath) {
-                              final isFirst = imgPath == AppAssets.galleryFirst;
-                              return Padding(
-                                padding: const EdgeInsets.only(right: 12),
-                                child: InkWell(
-                                  onTap: () => Navigator.of(context).pushNamed('/gallery'),
-                                  borderRadius: BorderRadius.circular(6),
-                                  child: Container(
-                                    width: 200,
-                                    height: 180,
-                                    decoration: BoxDecoration(
-                                      color: isDark ? AppColors.darkCard : AppColors.lightCard,
-                                      borderRadius: BorderRadius.circular(6),
-                                      border: Border.all(
-                                        color: isFirst
-                                            ? AppColors.redPrimary
-                                            : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
-                                        width: isFirst ? 1.8 : 1.0,
-                                      ),
-                                    ),
-                                    clipBehavior: Clip.antiAlias,
-                                    child: Stack(
-                                      children: [
-                                        Positioned.fill(
-                                          child: Image.asset(
-                                            imgPath,
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ),
-                                        if (isFirst)
-                                          Positioned(
-                                            top: 8,
-                                            left: 8,
-                                            child: Container(
-                                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                                              decoration: BoxDecoration(
-                                                color: AppColors.redPrimary,
-                                                borderRadius: BorderRadius.circular(3),
-                                              ),
-                                              child: Text(
-                                                isAm ? 'ዋና ማሳያ' : 'SPOTLIGHT',
-                                                style: const TextStyle(
-                                                  fontSize: 9,
-                                                  fontWeight: FontWeight.w900,
-                                                  color: Colors.white,
-                                                  letterSpacing: 0.8,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                        )
-                      else
                         LayoutBuilder(
                           builder: (context, constraints) {
                             final colCount = isDesktop ? 4 : (isTablet ? 2 : 1);
@@ -584,22 +382,12 @@ class HomeScreen extends StatelessWidget {
                                             : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
                                         width: isFirst ? 1.8 : 1.0,
                                       ),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.06),
-                                          blurRadius: 8,
-                                          offset: const Offset(0, 3),
-                                        ),
-                                      ],
                                     ),
                                     clipBehavior: Clip.antiAlias,
                                     child: Stack(
                                       children: [
                                         Positioned.fill(
-                                          child: Image.asset(
-                                            imgPath,
-                                            fit: BoxFit.cover,
-                                          ),
+                                          child: Image.asset(imgPath, fit: BoxFit.cover),
                                         ),
                                         if (isFirst)
                                           Positioned(
@@ -630,131 +418,266 @@ class HomeScreen extends StatelessWidget {
                             );
                           },
                         ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            // 6. ABOUT TEASER SECTION (Editorial Split - ONLY on website)
-            if (!isApp)
+              // 6. ABOUT TEASER
               Container(
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
-                vertical: 70,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1300),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: isDark ? AppColors.darkCard : AppColors.lightSurface,
-                      border: Border.all(
-                        color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : (screenWidth > 600 ? 32 : 20),
+                  vertical: 70,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1300),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: isDark ? AppColors.darkCard : AppColors.lightSurface,
+                        border: Border.all(
+                          color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+                        ),
                       ),
+                      padding: EdgeInsets.all(isDesktop ? 48 : 24),
+                      child: isDesktop
+                          ? Row(
+                              children: [
+                                Expanded(
+                                  flex: 6,
+                                  child: _aboutTeaserText(context, isDark, isAm, appState),
+                                ),
+                                const SizedBox(width: 48),
+                                Expanded(
+                                  flex: 4,
+                                  child: _aboutTeaserStats(context, isDark, isAm),
+                                ),
+                              ],
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _aboutTeaserText(context, isDark, isAm, appState),
+                                const SizedBox(height: 32),
+                                _aboutTeaserStats(context, isDark, isAm),
+                              ],
+                            ),
                     ),
-                    padding: EdgeInsets.all(isDesktop ? 48 : 24),
-                    child: isDesktop
-                        ? Row(
-                            children: [
-                              Expanded(
-                                flex: 6,
-                                child: _aboutTeaserText(context, isDark, isAm, appState),
-                              ),
-                              const SizedBox(width: 48),
-                              Expanded(
-                                flex: 4,
-                                child: _aboutTeaserStats(context, isDark, isAm),
-                              ),
-                            ],
-                          )
-                        : Column(
+                  ),
+                ),
+              ),
+
+              // 7. CTA BANNER
+              Container(
+                width: double.infinity,
+                color: AppColors.redPrimary,
+                padding: EdgeInsets.symmetric(
+                  horizontal: screenWidth > 1200 ? 60 : 24,
+                  vertical: 50,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1100),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              _aboutTeaserText(context, isDark, isAm, appState),
-                              const SizedBox(height: 32),
-                              _aboutTeaserStats(context, isDark, isAm),
+                              Text(
+                                appState.tr('bannerTitle'),
+                                style: AppTheme.headingFont(
+                                  context,
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppColors.pureWhite,
+                                  isAmharic: isAm,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                appState.tr('bannerSubtitle'),
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  color: Colors.white70,
+                                  height: 1.4,
+                                ),
+                              ),
                             ],
                           ),
-                  ),
-                ),
-              ),
-            ),
-
-            // 7. CTA BANNER (Push to Request a Quote)
-            Container(
-              width: double.infinity,
-              color: AppColors.redPrimary,
-              padding: EdgeInsets.symmetric(
-                horizontal: screenWidth > 1200 ? 60 : 24,
-                vertical: 50,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1100),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              appState.tr('bannerTitle'),
-                              style: AppTheme.headingFont(
-                                context,
-                                fontSize: 28,
-                                fontWeight: FontWeight.w900,
-                                color: AppColors.pureWhite,
-                                isAmharic: isAm,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              appState.tr('bannerSubtitle'),
-                              style: const TextStyle(
-                                fontSize: 15,
-                                color: Colors.white70,
-                                height: 1.4,
-                              ),
-                            ),
-                          ],
                         ),
-                      ),
-                      const SizedBox(width: 24),
-                      ElevatedButton(
-                        onPressed: () {
-                          if (isApp) {
-                            appState.setMobileTab(2);
-                          } else {
-                            Navigator.of(context).pushNamed('/quote');
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.pureBlack,
-                          foregroundColor: AppColors.pureWhite,
-                          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 20),
-                        ),
-                        child: Text(
-                          appState.tr('bannerCta'),
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.5,
+                        const SizedBox(width: 24),
+                        ElevatedButton(
+                          onPressed: () => Navigator.of(context).pushNamed('/quote'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.pureBlack,
+                            foregroundColor: AppColors.pureWhite,
+                            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 20),
+                          ),
+                          child: Text(
+                            appState.tr('bannerCta'),
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.5,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            // 8. UNIVERSAL FOOTER (ONLY on website)
-            if (!isApp)
-              const AppFooter()
-            else
+              // 8. UNIVERSAL FOOTER
+              const AppFooter(),
+            ] else ...[
+              // Dedicated Native Mobile App Home Dashboard
+              _buildAppHomeHero(context, isDark, isAm, appState),
+              _buildAppUtilitiesGrid(context, appState, isDark, isAm),
+
+              // Popular Materials Section
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          isAm ? 'ታዋቂ የኮንስትራክሽን እቃዎች' : 'POPULAR MATERIALS',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.1,
+                            color: AppColors.redPrimary,
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => appState.setMobileTab(1),
+                          child: Text(
+                            isAm ? 'ሁሉንም እይ' : 'View All',
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: popularProducts.take(6).map((prod) {
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 12),
+                            child: SizedBox(
+                              width: 170,
+                              child: ProductCard(
+                                product: prod,
+                                isCompact: true,
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Categories Quick Access Section
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isAm ? 'ምድቦች በቅርንጫፍ' : 'SHOP BY CATEGORY',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.1,
+                        color: AppColors.redPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: ProductRepository.categories.map((cat) {
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 12),
+                            child: SizedBox(
+                              width: 160,
+                              child: _categoryCard(context, cat, 160, isDark, isAm, appState),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Contractor Direct Hotline Banner
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.redPrimary,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.support_agent, color: Colors.white, size: 32),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            isAm ? 'ለኮንትራክተሮች የድጋፍ መስመር' : 'Contractor Support Hotline',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            isAm ? 'ለትላልቅ ግንባታዎች ቀጥታ ስርጭት እና ቅናሽ' : 'Direct dispatch & wholesale project support',
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              color: Colors.white70,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    ElevatedButton(
+                      onPressed: () => appState.setMobileTab(2),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: AppColors.redPrimary,
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      ),
+                      child: Text(
+                        isAm ? 'ጥያቄ' : 'RFQ',
+                        style: const TextStyle(fontWeight: FontWeight.w900),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
               const SizedBox(height: 90),
+            ],
           ],
         ),
       ),
@@ -1094,6 +1017,138 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+
+  Widget _buildAppUtilitiesGrid(BuildContext context, AppState appState, bool isDark, bool isAm) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            isAm ? 'ፈጣን አገልግሎቶች እና መሳሪያዎች' : 'QUICK APP SERVICES',
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.1,
+              color: AppColors.redPrimary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _appUtilityCard(
+                  context,
+                  icon: Icons.request_quote_outlined,
+                  title: isAm ? 'የዋጋ መጠየቂያ (RFQ)' : 'Request Quote',
+                  subtitle: isAm ? 'የጅምላ ዋጋ ስሌት' : 'Wholesale BoQ',
+                  onTap: () => appState.setMobileTab(2),
+                  isDark: isDark,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _appUtilityCard(
+                  context,
+                  icon: Icons.calculate_outlined,
+                  title: isAm ? 'የዋጋ ማሰሊያ' : 'Cost Calculator',
+                  subtitle: isAm ? 'ግንባታ እቃዎች ስሌት' : 'Estimate Cost',
+                  onTap: () => MaterialCalculatorDialog.show(context),
+                  isDark: isDark,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _appUtilityCard(
+                  context,
+                  icon: Icons.verified_outlined,
+                  title: isAm ? 'ደረሰኝ ማረጋገጫ' : 'Verify Receipt',
+                  subtitle: 'Verify.ET Live',
+                  onTap: () => VerifyEtStandaloneDialog.show(context),
+                  isDark: isDark,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _appUtilityCard(
+                  context,
+                  icon: Icons.location_on_outlined,
+                  title: isAm ? 'መጋዘኖችና ቅርንጫፎች' : 'Depots & Hubs',
+                  subtitle: isAm ? 'ቦሌ፣ መርካቶ' : 'Bole, Merkato',
+                  onTap: () => Navigator.of(context).pushNamed('/branches'),
+                  isDark: isDark,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _appUtilityCard(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+    required bool isDark,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(6),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: isDark ? AppColors.darkCard : AppColors.lightCard,
+          border: Border.all(
+            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              color: AppColors.redPrimary.withValues(alpha: 0.12),
+              child: Icon(icon, color: AppColors.redPrimary, size: 20),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w800,
+                      color: isDark ? AppColors.pureWhite : AppColors.lightTextPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
