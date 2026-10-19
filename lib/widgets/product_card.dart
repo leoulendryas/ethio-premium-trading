@@ -130,6 +130,49 @@ class _ProductCardState extends State<ProductCard> {
                       ),
                     ),
                   ),
+                  // Discount Badge
+                  if (p.hasDiscount)
+                    Positioned(
+                      bottom: isMobile ? 6 : 10,
+                      left: isMobile ? 6 : 10,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: isMobile ? 6 : 8,
+                          vertical: isMobile ? 2.5 : 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.redPrimary,
+                          borderRadius: BorderRadius.circular(4),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.45),
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.local_offer,
+                              size: isMobile ? 9 : 12,
+                              color: AppColors.pureWhite,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              '-${p.discountPercent.toStringAsFixed(p.discountPercent.truncateToDouble() == p.discountPercent ? 0 : 1)}% ${isAm ? "ቅናሽ" : "OFF"}',
+                              style: TextStyle(
+                                fontSize: isMobile ? 8.5 : 10.5,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 0.4,
+                                color: AppColors.pureWhite,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                 ],
               ),
 
@@ -196,16 +239,51 @@ class _ProductCardState extends State<ProductCard> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Expanded(
-                            child: Text(
-                              '${currencyFormatter.format(appState.getProductDisplayPrice(p))} ${appState.tr('unitEtb')}',
-                              maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTheme.headingFont(
-                              context,
-                              fontSize: isMobile ? 12.5 : 17,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.redPrimary,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (p.hasDiscount) ...[
+                                Wrap(
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  spacing: 6,
+                                  runSpacing: 2,
+                                  children: [
+                                    Text(
+                                      '${currencyFormatter.format(appState.getProductDisplayPrice(p))} ${appState.tr('unitEtb')}',
+                                      style: AppTheme.headingFont(
+                                        context,
+                                        fontSize: isMobile ? 12 : 16,
+                                        fontWeight: FontWeight.w900,
+                                        color: AppColors.redPrimary,
+                                      ),
+                                    ),
+                                    Text(
+                                      '${currencyFormatter.format(appState.getProductOriginalDisplayPrice(p))} ${appState.tr('unitEtb')}',
+                                      style: TextStyle(
+                                        fontSize: isMobile ? 9.5 : 11.5,
+                                        fontWeight: FontWeight.w600,
+                                        decoration: TextDecoration.lineThrough,
+                                        decorationColor: Colors.red.shade400,
+                                        color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ] else ...[
+                                Text(
+                                  '${currencyFormatter.format(appState.getProductDisplayPrice(p))} ${appState.tr('unitEtb')}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTheme.headingFont(
+                                    context,
+                                    fontSize: isMobile ? 12.5 : 17,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.redPrimary,
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
                         const SizedBox(width: 4),

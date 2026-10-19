@@ -11,7 +11,9 @@ class CartItem {
     this.selectedColor,
   });
 
-  double get totalPrice => product.priceEtb * quantity;
+  double get unitPrice => product.hasDiscount ? product.discountedPriceEtb : product.priceEtb;
+
+  double get totalPrice => unitPrice * quantity;
 
   CartItem copyWith({
     Product? product,

@@ -312,15 +312,63 @@ class CartScreen extends StatelessWidget {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 4),
-                    Text(
-                      '${formatter.format(p.priceEtb)} ${appState.tr('unitEtb')} / ${p.getUnit(appState.currentLanguage)}',
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: AppColors.redPrimary,
-                        fontWeight: FontWeight.w600,
+                    if (p.hasDiscount) ...[
+                      const SizedBox(height: 4),
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 6,
+                        children: [
+                          Text(
+                            '${formatter.format(p.discountedPriceEtb)} ${appState.tr('unitEtb')}',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: AppColors.redPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            '${formatter.format(p.priceEtb)} ${appState.tr('unitEtb')}',
+                            style: TextStyle(
+                              fontSize: 11,
+                              decoration: TextDecoration.lineThrough,
+                              color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                            decoration: BoxDecoration(
+                              color: AppColors.redPrimary,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                            child: Text(
+                              '-${p.discountPercent.toInt()}%',
+                              style: const TextStyle(
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '/ ${p.getUnit(appState.currentLanguage)}',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                    ] else ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        '${formatter.format(p.priceEtb)} ${appState.tr('unitEtb')} / ${p.getUnit(appState.currentLanguage)}',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: AppColors.redPrimary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 10),
 
                     // Quantity Steppers

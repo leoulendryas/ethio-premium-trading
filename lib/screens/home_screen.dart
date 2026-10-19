@@ -1263,46 +1263,54 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    color: AppColors.redPrimary,
-                    child: Text(
-                      '${cat.itemCount} ${isAm ? "ዕቃዎች" : "MATERIALS"}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.8,
+              padding: const EdgeInsets.all(14),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.bottomLeft,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: width > 40 ? width - 28 : 200),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        color: AppColors.redPrimary,
+                        child: Text(
+                          '${cat.itemCount} ${isAm ? "ዕቃዎች" : "MATERIALS"}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: 8),
+                      Text(
+                        cat.getName(appState.currentLanguage),
+                        style: AppTheme.headingFont(
+                          context,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.pureWhite,
+                          isAmharic: isAm,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        cat.getDescription(appState.currentLanguage),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 11.5,
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    cat.getName(appState.currentLanguage),
-                    style: AppTheme.headingFont(
-                      context,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.pureWhite,
-                      isAmharic: isAm,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    cat.getDescription(appState.currentLanguage),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Colors.white70,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ],

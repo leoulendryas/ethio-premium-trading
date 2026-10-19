@@ -1024,6 +1024,7 @@ class _ManageScreenState extends State<ManageScreen> {
                 DataColumn(label: Text(isAm ? 'የምርት ስም' : 'Product Name', style: const TextStyle(fontWeight: FontWeight.w700))),
                 DataColumn(label: Text(isAm ? 'ምድብ' : 'Category', style: const TextStyle(fontWeight: FontWeight.w700))),
                 DataColumn(label: Text(isAm ? 'ዋጋ (ETB)' : 'Price (ETB)', style: const TextStyle(fontWeight: FontWeight.w700))),
+                DataColumn(label: Text(isAm ? 'ቅናሽ (%)' : 'Discount (%)', style: const TextStyle(fontWeight: FontWeight.w700))),
                 DataColumn(label: Text(isAm ? 'ስቶክ ሁኔታ' : 'Stock Status', style: const TextStyle(fontWeight: FontWeight.w700))),
                 const DataColumn(label: Text('Featured', style: TextStyle(fontWeight: FontWeight.w700))),
                 DataColumn(label: Text(isAm ? 'እርምጃዎች' : 'Actions', style: const TextStyle(fontWeight: FontWeight.w700))),
@@ -1121,21 +1122,51 @@ class _ManageScreenState extends State<ManageScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                '${product.priceEtb.toStringAsFixed(product.priceEtb.truncateToDouble() == product.priceEtb ? 0 : 2)} ETB',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 14,
-                                  color: AppColors.redPrimary,
+                              if (product.hasDiscount) ...[
+                                Text(
+                                  '${product.discountedPriceEtb.toStringAsFixed(product.discountedPriceEtb.truncateToDouble() == product.discountedPriceEtb ? 0 : 2)} ETB',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 14,
+                                    color: AppColors.redPrimary,
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                '/ ${isAm ? product.unitAm : product.unitEn}',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                                Row(
+                                  children: [
+                                    Text(
+                                      '${product.priceEtb.toStringAsFixed(product.priceEtb.truncateToDouble() == product.priceEtb ? 0 : 2)} ETB',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        decoration: TextDecoration.lineThrough,
+                                        color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                                      ),
+                                    ),
+                                    Text(
+                                      ' / ${isAm ? product.unitAm : product.unitEn}',
+                                      style: TextStyle(
+                                        fontSize: 10.5,
+                                        color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
+                              ] else ...[
+                                Text(
+                                  '${product.priceEtb.toStringAsFixed(product.priceEtb.truncateToDouble() == product.priceEtb ? 0 : 2)} ETB',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 14,
+                                    color: AppColors.redPrimary,
+                                  ),
+                                ),
+                                Text(
+                                  '/ ${isAm ? product.unitAm : product.unitEn}',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                                  ),
+                                ),
+                              ],
                             ],
                           ),
                           const SizedBox(width: 8),
@@ -1143,6 +1174,46 @@ class _ManageScreenState extends State<ManageScreen> {
                             icon: const Icon(Icons.edit_note, size: 20),
                             tooltip: 'Quick Edit Price',
                             onPressed: () => _showQuickPriceEditDialog(product, appState, isAm),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // Discount (%) column
+                    DataCell(
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (product.hasDiscount)
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(
+                                color: AppColors.redPrimary.withAlpha(25),
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(color: AppColors.redPrimary.withAlpha(90)),
+                              ),
+                              child: Text(
+                                '-${product.discountPercent.toStringAsFixed(product.discountPercent.truncateToDouble() == product.discountPercent ? 0 : 1)}%',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.redPrimary,
+                                ),
+                              ),
+                            )
+                          else
+                            Text(
+                              isAm ? 'ቅናሽ የለም (0%)' : 'None (0%)',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                              ),
+                            ),
+                          const SizedBox(width: 4),
+                          IconButton(
+                            icon: const Icon(Icons.percent, size: 16, color: AppColors.redPrimary),
+                            tooltip: isAm ? 'ቅናሽ አስተካክል' : 'Set Discount %',
+                            onPressed: () => _showDiscountDialog(product, appState, isAm),
                           ),
                         ],
                       ),
@@ -1279,7 +1350,10 @@ class _ManageScreenState extends State<ManageScreen> {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Row(
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -1296,7 +1370,23 @@ class _ManageScreenState extends State<ManageScreen> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 6),
+                              if (product.hasDiscount)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.redPrimary.withAlpha(25),
+                                    borderRadius: BorderRadius.circular(4),
+                                    border: Border.all(color: AppColors.redPrimary.withAlpha(80)),
+                                  ),
+                                  child: Text(
+                                    '-${product.discountPercent.toStringAsFixed(product.discountPercent.truncateToDouble() == product.discountPercent ? 0 : 1)}%',
+                                    style: const TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.redPrimary,
+                                    ),
+                                  ),
+                                ),
                               if (product.isFeatured)
                                 const Icon(Icons.star, size: 14, color: AppColors.starGold),
                             ],
@@ -1315,25 +1405,65 @@ class _ManageScreenState extends State<ManageScreen> {
                     // Price
                     Row(
                       children: [
-                        Text(
-                          '${product.priceEtb.toStringAsFixed(product.priceEtb.truncateToDouble() == product.priceEtb ? 0 : 2)} ETB',
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.redPrimary,
-                          ),
-                        ),
-                        Text(
-                          ' / ${isAm ? product.unitAm : product.unitEn}',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
-                          ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (product.hasDiscount) ...[
+                              Text(
+                                '${product.discountedPriceEtb.toStringAsFixed(product.discountedPriceEtb.truncateToDouble() == product.discountedPriceEtb ? 0 : 2)} ETB',
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.redPrimary,
+                                ),
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    '${product.priceEtb.toStringAsFixed(product.priceEtb.truncateToDouble() == product.priceEtb ? 0 : 2)} ETB',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      decoration: TextDecoration.lineThrough,
+                                      color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                                    ),
+                                  ),
+                                  Text(
+                                    ' / ${isAm ? product.unitAm : product.unitEn}',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ] else ...[
+                              Text(
+                                '${product.priceEtb.toStringAsFixed(product.priceEtb.truncateToDouble() == product.priceEtb ? 0 : 2)} ETB',
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.redPrimary,
+                                ),
+                              ),
+                              Text(
+                                ' / ${isAm ? product.unitAm : product.unitEn}',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                                ),
+                              ),
+                            ],
+                          ],
                         ),
                         IconButton(
                           icon: const Icon(Icons.edit_note, size: 18),
                           tooltip: 'Quick Edit Price',
                           onPressed: () => _showQuickPriceEditDialog(product, appState, isAm),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.percent, size: 16, color: AppColors.redPrimary),
+                          tooltip: isAm ? 'ቅናሽ ጨምር' : 'Set Discount %',
+                          onPressed: () => _showDiscountDialog(product, appState, isAm),
                         ),
                       ],
                     ),
@@ -1364,6 +1494,17 @@ class _ManageScreenState extends State<ManageScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
+                    TextButton.icon(
+                      onPressed: () => _showDiscountDialog(product, appState, isAm),
+                      icon: const Icon(Icons.percent, size: 14, color: AppColors.redPrimary),
+                      label: Text(
+                        product.hasDiscount
+                            ? '-${product.discountPercent.toInt()}%'
+                            : (isAm ? 'ቅናሽ' : 'Discount'),
+                        style: const TextStyle(color: AppColors.redPrimary),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
                     TextButton.icon(
                       onPressed: () => _showEditProductDialog(product, appState, isAm),
                       icon: const Icon(Icons.edit, size: 14),
@@ -1423,9 +1564,225 @@ class _ManageScreenState extends State<ManageScreen> {
     );
   }
 
-  // =========================================================================
-  // DIALOGS: ADD / EDIT / QUICK PRICE / DELETE
-  // =========================================================================
+  void _showDiscountDialog(Product product, AppState appState, bool isAm) {
+    final discountController = TextEditingController(
+      text: product.discountPercent > 0
+          ? product.discountPercent.toStringAsFixed(product.discountPercent.truncateToDouble() == product.discountPercent ? 0 : 1)
+          : '',
+    );
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          final isDark = Theme.of(context).brightness == Brightness.dark;
+          final inputPercent = double.tryParse(discountController.text.trim()) ?? 0.0;
+          final validPercent = inputPercent.clamp(0.0, 99.0);
+          final discountAmount = product.priceEtb * (validPercent / 100.0);
+          final newPrice = (product.priceEtb - discountAmount).clamp(0.0, double.infinity);
+
+          return AlertDialog(
+            title: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: AppColors.redPrimary.withAlpha(25),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: const Icon(Icons.percent, color: AppColors.redPrimary, size: 20),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    isAm ? 'የቅናሽ መቶኛ አስተካክል' : 'Set Product Discount',
+                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+                  ),
+                ),
+              ],
+            ),
+            content: SizedBox(
+              width: 440,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    product.nameEn,
+                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                  ),
+                  Text(
+                    product.nameAm,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  // Original Price Display
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: isDark ? AppColors.darkCard : AppColors.lightBackground,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          isAm ? 'መደበኛ (የመጀመሪያ) ዋጋ:' : 'Original Price:',
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                        ),
+                        Text(
+                          '${product.priceEtb.toStringAsFixed(product.priceEtb.truncateToDouble() == product.priceEtb ? 0 : 2)} ETB / ${isAm ? product.unitAm : product.unitEn}',
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  // Discount Input Field
+                  TextField(
+                    controller: discountController,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    autofocus: true,
+                    decoration: InputDecoration(
+                      labelText: isAm ? 'የቅናሽ መቶኛ (%)' : 'Discount Percentage (%)',
+                      hintText: 'e.g. 10, 15, 20',
+                      suffixText: '%',
+                      prefixIcon: const Icon(Icons.local_offer_outlined, size: 20),
+                      border: const OutlineInputBorder(),
+                    ),
+                    onChanged: (_) => setDialogState(() {}),
+                  ),
+                  const SizedBox(height: 10),
+
+                  // Quick Discount Preset Chips
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      ActionChip(
+                        label: Text(isAm ? 'ቅናሽ አንሳ (0%)' : '0% (Clear)', style: const TextStyle(fontSize: 11)),
+                        backgroundColor: validPercent == 0 ? AppColors.redPrimary.withAlpha(40) : null,
+                        onPressed: () {
+                          setDialogState(() {
+                            discountController.text = '0';
+                          });
+                        },
+                      ),
+                      ...[5, 10, 15, 20, 25, 30, 50].map((pct) {
+                        return ActionChip(
+                          label: Text('$pct%', style: const TextStyle(fontSize: 11)),
+                          backgroundColor: validPercent == pct ? AppColors.redPrimary.withAlpha(40) : null,
+                          onPressed: () {
+                            setDialogState(() {
+                              discountController.text = '$pct';
+                            });
+                          },
+                        );
+                      }),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Live Calculated Result Card
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: validPercent > 0
+                          ? AppColors.success.withAlpha(20)
+                          : (isDark ? AppColors.darkCard : AppColors.lightBackground),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: validPercent > 0
+                            ? AppColors.success.withAlpha(80)
+                            : (isDark ? AppColors.darkBorder : AppColors.lightBorder),
+                      ),
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              isAm ? 'ቅናሽ መጠን:' : 'Discount Savings:',
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                            Text(
+                              '-${discountAmount.toStringAsFixed(discountAmount.truncateToDouble() == discountAmount ? 0 : 2)} ETB (${validPercent.toStringAsFixed(validPercent.truncateToDouble() == validPercent ? 0 : 1)}%)',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: validPercent > 0 ? AppColors.redPrimary : Colors.grey,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              isAm ? 'አዲሱ የሽያጭ ዋጋ:' : 'New Customer Price:',
+                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              '${newPrice.toStringAsFixed(newPrice.truncateToDouble() == newPrice ? 0 : 2)} ETB',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w900,
+                                color: validPercent > 0 ? AppColors.success : AppColors.redPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: Text(isAm ? 'ተው' : 'Cancel'),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.redPrimary),
+                onPressed: () {
+                  final discount = double.tryParse(discountController.text.trim()) ?? 0.0;
+                  if (discount >= 0 && discount < 100) {
+                    appState.updateProductDiscount(product.id, discount);
+                    Navigator.of(ctx).pop();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          discount > 0
+                              ? 'Applied ${discount.toStringAsFixed(discount.truncateToDouble() == discount ? 0 : 1)}% discount to "${product.nameEn}". New price: ${newPrice.toStringAsFixed(2)} ETB'
+                              : 'Discount removed for "${product.nameEn}".',
+                        ),
+                        backgroundColor: AppColors.success,
+                      ),
+                    );
+                  }
+                },
+                child: Text(
+                  isAm ? 'ቅናሽ አስቀምጥ' : 'Apply Discount',
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 
   void _showQuickPriceEditDialog(Product product, AppState appState, bool isAm) {
     final priceController = TextEditingController(
@@ -1557,6 +1914,11 @@ class _ManageScreenState extends State<ManageScreen> {
     );
     final unitEnController = TextEditingController(text: initialProduct?.unitEn ?? 'pcs');
     final unitAmController = TextEditingController(text: initialProduct?.unitAm ?? 'ፍሬ');
+    final discountController = TextEditingController(
+      text: initialProduct != null && initialProduct.discountPercent > 0
+          ? initialProduct.discountPercent.toStringAsFixed(initialProduct.discountPercent.truncateToDouble() == initialProduct.discountPercent ? 0 : 1)
+          : '',
+    );
     final descEnController = TextEditingController(text: initialProduct?.descriptionEn ?? '');
     final descAmController = TextEditingController(text: initialProduct?.descriptionAm ?? '');
     final imageUrlController = TextEditingController(
@@ -1694,6 +2056,30 @@ class _ManageScreenState extends State<ManageScreen> {
                             ),
                           ),
                         ],
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Discount Percentage
+                      TextFormField(
+                        controller: discountController,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        decoration: InputDecoration(
+                          labelText: isAm ? 'ቅናሽ በመቶኛ (%)' : 'Discount Percentage (%)',
+                          hintText: '0 - 90',
+                          suffixText: '%',
+                          helperText: isAm
+                              ? 'አማራጭ፡ ለደንበኞች የሚደረግ ቅናሽ (ምሳሌ፡ 15 ለ 15% ቅናሽ)'
+                              : 'Optional promotional discount (e.g. 15 for 15% OFF)',
+                          border: const OutlineInputBorder(),
+                        ),
+                        validator: (v) {
+                          if (v == null || v.trim().isEmpty) return null;
+                          final num = double.tryParse(v.trim());
+                          if (num == null || num < 0 || num >= 100) {
+                            return isAm ? 'ከ 0 እስከ 99 ያስገቡ' : 'Enter a percentage between 0 and 99';
+                          }
+                          return null;
+                        },
                       ),
                       const SizedBox(height: 12),
 
@@ -1847,6 +2233,7 @@ class _ManageScreenState extends State<ManageScreen> {
                 onPressed: () {
                   if (formKey.currentState?.validate() ?? false) {
                     final price = double.parse(priceController.text.trim());
+                    final discount = double.tryParse(discountController.text.trim()) ?? 0.0;
                     final catNames = _getCategoryNames(categoryId);
 
                     if (isEdit && initialProduct != null) {
@@ -1857,6 +2244,7 @@ class _ManageScreenState extends State<ManageScreen> {
                         categoryNameEn: catNames.$1,
                         categoryNameAm: catNames.$2,
                         priceEtb: price,
+                        discountPercent: discount,
                         unitEn: unitEnController.text.trim().isEmpty ? 'pcs' : unitEnController.text.trim(),
                         unitAm: unitAmController.text.trim().isEmpty ? 'ፍሬ' : unitAmController.text.trim(),
                         imageUrl: imageUrlController.text.trim().isEmpty
@@ -1888,6 +2276,7 @@ class _ManageScreenState extends State<ManageScreen> {
                         categoryNameEn: catNames.$1,
                         categoryNameAm: catNames.$2,
                         priceEtb: price,
+                        discountPercent: discount,
                         unitEn: unitEnController.text.trim().isEmpty ? 'pcs' : unitEnController.text.trim(),
                         unitAm: unitAmController.text.trim().isEmpty ? 'ፍሬ' : unitAmController.text.trim(),
                         imageUrl: resolvedImage,

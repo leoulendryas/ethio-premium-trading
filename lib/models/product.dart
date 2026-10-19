@@ -18,6 +18,7 @@ class Product {
   final bool isFeatured;
   final bool isPopular;
   final bool inStock;
+  final double discountPercent;
 
   const Product({
     required this.id,
@@ -39,7 +40,16 @@ class Product {
     this.isFeatured = false,
     this.isPopular = false,
     this.inStock = true,
+    this.discountPercent = 0.0,
   });
+
+  bool get hasDiscount => discountPercent > 0;
+
+  double get discountedPriceEtb {
+    if (!hasDiscount) return priceEtb;
+    final discounted = priceEtb * (1.0 - (discountPercent / 100.0));
+    return discounted > 0 ? discounted : 0.0;
+  }
 
   String getName(String lang) => lang == 'am' ? nameAm : nameEn;
   String getDescription(String lang) => lang == 'am' ? descriptionAm : descriptionEn;
@@ -66,6 +76,7 @@ class Product {
     bool? isFeatured,
     bool? isPopular,
     bool? inStock,
+    double? discountPercent,
   }) {
     return Product(
       id: id ?? this.id,
@@ -87,6 +98,7 @@ class Product {
       isFeatured: isFeatured ?? this.isFeatured,
       isPopular: isPopular ?? this.isPopular,
       inStock: inStock ?? this.inStock,
+      discountPercent: discountPercent ?? this.discountPercent,
     );
   }
 
@@ -111,6 +123,7 @@ class Product {
       'isFeatured': isFeatured,
       'isPopular': isPopular,
       'inStock': inStock,
+      'discountPercent': discountPercent,
     };
   }
 
@@ -135,6 +148,7 @@ class Product {
       isFeatured: json['isFeatured'] as bool? ?? false,
       isPopular: json['isPopular'] as bool? ?? false,
       inStock: json['inStock'] as bool? ?? true,
+      discountPercent: (json['discountPercent'] as num?)?.toDouble() ?? 0.0,
     );
   }
 }

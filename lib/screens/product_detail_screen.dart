@@ -684,8 +684,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Category Badge & Stock
-        Row(
+        // Category Badge, Stock & Discount
+        Wrap(
+          spacing: 10,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -700,7 +703,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               color: product.inStock ? AppColors.success : AppColors.warning,
@@ -713,6 +715,30 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
               ),
             ),
+            if (product.hasDiscount)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: AppColors.redPrimary,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.local_offer, size: 12, color: Colors.white),
+                    const SizedBox(width: 4),
+                    Text(
+                      '-${product.discountPercent.toStringAsFixed(product.discountPercent.truncateToDouble() == product.discountPercent ? 0 : 1)}% ${isAm ? "ቅናሽ" : "OFF"}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.8,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
         const SizedBox(height: 16),
@@ -756,8 +782,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         // Price
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 8,
-          runSpacing: 4,
+          spacing: 10,
+          runSpacing: 6,
           children: [
             Text(
               '${formatter.format(appState.getProductDisplayPrice(product))} ${appState.tr('unitEtb')}',
@@ -768,6 +794,36 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 color: AppColors.redPrimary,
               ),
             ),
+            if (product.hasDiscount) ...[
+              Text(
+                '${formatter.format(appState.getProductOriginalDisplayPrice(product))} ${appState.tr('unitEtb')}',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  decoration: TextDecoration.lineThrough,
+                  decorationColor: Colors.red.shade400,
+                  color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.redPrimary.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(color: AppColors.redPrimary.withValues(alpha: 0.4)),
+                ),
+                child: Text(
+                  isAm
+                      ? '${formatter.format(appState.getProductOriginalDisplayPrice(product) - appState.getProductDisplayPrice(product))} ብር ይቆጥቡ'
+                      : 'Save ${formatter.format(appState.getProductOriginalDisplayPrice(product) - appState.getProductDisplayPrice(product))} ETB',
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.redPrimary,
+                  ),
+                ),
+              ),
+            ],
             Text(
               '/ ${product.getUnit(appState.currentLanguage)}',
               style: TextStyle(

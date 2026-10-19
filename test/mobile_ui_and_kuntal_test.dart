@@ -135,7 +135,8 @@ void main() {
           state: appState,
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
 
       // Find product cards rendered
       final productCards = find.byType(ProductCard);

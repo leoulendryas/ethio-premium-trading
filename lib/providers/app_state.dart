@@ -12,8 +12,8 @@ class AppState extends ChangeNotifier {
   final List<CartItem> _cartItems = [];
 
   // Mobile App Mode (Spotify/standard native app layout vs website)
-  // Defaults to true on native Android/iOS builds, false on Web (can be toggled or queried)
-  bool _isMobileAppMode = !kIsWeb && !const bool.fromEnvironment('FLUTTER_TEST');
+  // Defaults to false on web/responsive site/tests, can be enabled via preferences or toggle
+  bool _isMobileAppMode = false;
   int _selectedMobileTab = 0; // 0: Home, 1: Products, 2: Quote, 3: Cart, 4: More
 
   // Filter & Search states
@@ -58,7 +58,11 @@ class AppState extends ChangeNotifier {
     }
   }
   void togglePricesWithVat() => setPricesWithVat(!_pricesWithVat);
-  double getProductDisplayPrice(Product p) => _pricesWithVat ? p.priceEtb * 1.15 : p.priceEtb;
+  double getProductDisplayPrice(Product p) =>
+      _pricesWithVat ? p.discountedPriceEtb * 1.15 : p.discountedPriceEtb;
+
+  double getProductOriginalDisplayPrice(Product p) =>
+      _pricesWithVat ? p.priceEtb * 1.15 : p.priceEtb;
 
   int get cartCount => _cartItems.fold(0, (sum, item) => sum + item.quantity);
 
@@ -235,7 +239,8 @@ class AppState extends ChangeNotifier {
         return false;
       }
       // Price range filter
-      if (p.priceEtb < _minPrice || p.priceEtb > _maxPrice) {
+      final effectivePrice = p.discountedPriceEtb;
+      if (effectivePrice < _minPrice || effectivePrice > _maxPrice) {
         return false;
       }
       // Search query filter
@@ -256,9 +261,9 @@ class AppState extends ChangeNotifier {
       ..sort((a, b) {
         switch (_sortBy) {
           case 'price_asc':
-            return a.priceEtb.compareTo(b.priceEtb);
+            return a.discountedPriceEtb.compareTo(b.discountedPriceEtb);
           case 'price_desc':
-            return b.priceEtb.compareTo(a.priceEtb);
+            return b.discountedPriceEtb.compareTo(a.discountedPriceEtb);
           case 'rating':
             return b.rating.compareTo(a.rating);
           case 'featured':
@@ -287,6 +292,15 @@ class AppState extends ChangeNotifier {
     final product = ProductRepository.getProductById(productId);
     if (product != null) {
       ProductRepository.updateProduct(product.copyWith(priceEtb: newPrice));
+      notifyListeners();
+    }
+  }
+
+  void updateProductDiscount(String productId, double discountPercent) {
+    final product = ProductRepository.getProductById(productId);
+    if (product != null) {
+      final sanitizedPercent = discountPercent.clamp(0.0, 99.0);
+      ProductRepository.updateProduct(product.copyWith(discountPercent: sanitizedPercent));
       notifyListeners();
     }
   }
