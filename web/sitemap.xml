@@ -35,4 +35,14 @@
     <priority>0.80</priority>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://ethiopremiumtrading.com/privacy.html</loc>
+    <priority>0.80</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://ethiopremiumtrading.com/#/privacy</loc>
+    <priority>0.80</priority>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

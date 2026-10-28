@@ -13,6 +13,7 @@ import 'screens/faq_screen.dart';
 import 'screens/gallery_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/legal_screen.dart';
+import 'screens/privacy_screen.dart';
 import 'screens/manage_screen.dart';
 import 'screens/not_found_screen.dart';
 import 'screens/order_confirmation_screen.dart';
@@ -124,6 +125,12 @@ class EthioPremiumTradingApp extends StatelessWidget {
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => const LegalScreen(),
+            );
+          case '/privacy':
+          case '/privacy-policy':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const PrivacyScreen(),
             );
           case '/manage':
             return MaterialPageRoute(

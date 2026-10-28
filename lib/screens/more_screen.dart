@@ -313,9 +313,17 @@ class MoreScreen extends StatelessWidget {
           _menuTile(
             context,
             icon: Icons.gavel_outlined,
-            title: isAm ? 'የአገልግሎት ውል እና የደህንነት ፖሊሲ' : 'Terms of Service & Privacy',
-            subtitle: isAm ? 'ሕጋዊ መመሪያዎችና የኮንትራት ደንቦች' : 'Commercial supply terms and privacy policy',
+            title: isAm ? 'የአገልግሎት ውል እና የጥራት ዋስትና' : 'Terms of Service & Quality',
+            subtitle: isAm ? 'ሕጋዊ መመሪያዎችና የኮንትራት ደንቦች' : 'Commercial supply terms and quality inspection',
             onTap: () => Navigator.of(context).pushNamed('/legal'),
+            isDark: isDark,
+          ),
+          _menuTile(
+            context,
+            icon: Icons.privacy_tip_outlined,
+            title: isAm ? 'የግላዊነት ፖሊሲ (Play Store)' : 'Privacy Policy (Play Store)',
+            subtitle: isAm ? 'የውሂብ አያያዝ፣ የደህንነት እና የመረጃ ጥበቃ ደንቦች' : 'Data collection, user privacy & Play Store compliance',
+            onTap: () => Navigator.of(context).pushNamed('/privacy'),
             isDark: isDark,
           ),
           _menuTile(

@@ -117,7 +117,7 @@ class AppFooter extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     InkWell(
-                      onTap: () => Navigator.of(context).pushNamed('/legal'),
+                      onTap: () => Navigator.of(context).pushNamed('/privacy'),
                       child: Text(
                         appState.tr('privacyPolicy'),
                         style: TextStyle(

@@ -102,6 +102,47 @@ class LegalScreen extends StatelessWidget {
                             : 'Ethio Premium Trading values commercial client confidentiality. Contact information and site addresses are strictly used for delivery coordination, invoicing, and order status updates. Payment details are handled securely through verified banking and telecom networks.',
                         isDark: isDark,
                       ),
+                      const SizedBox(height: 12),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: isDark ? AppColors.darkCard : const Color(0xFFFFF7F6),
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: AppColors.redPrimary.withValues(alpha: 0.3)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              isAm
+                                  ? 'ለጉግል ፕሌይ ስቶር እና ለተሟላ የውሂብ አያያዝ መመሪያ'
+                                  : 'Comprehensive App Privacy & Google Play Store Policy',
+                              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              isAm
+                                  ? 'የተጠቃሚ መረጃ አሰባሰብ፣ የአንድሮይድ ፍቃዶች እና የተጠቃሚ መረጃን የመሰረዝ (Data Deletion) መብትን የሚመለከተውን የተሟላ ዝርዝር ይመልከቱ።'
+                                  : 'Read our full user data policy, permission explanations, and user data deletion procedures compliant with Google Play standards.',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            OutlinedButton.icon(
+                              onPressed: () => Navigator.of(context).pushNamed('/privacy'),
+                              style: OutlinedButton.styleFrom(
+                                side: const BorderSide(color: AppColors.redPrimary),
+                                foregroundColor: AppColors.redPrimary,
+                              ),
+                              icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+                              label: Text(isAm ? 'የተሟላ የግላዊነት ፖሊሲ ገጽ' : 'View Full Privacy Policy'),
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
