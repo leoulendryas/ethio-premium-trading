@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Data Deletion Request | Ethio Premium Trading</title>
+  <meta name="description" content="Official Google Play User Data Deletion Instructions for Ethio Premium Trading (com.ethiopremium.ethio_premium_trading).">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #FF1800;
+      --primary-dark: #D31500;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --card-radius: 2px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    h1, h2, h3, .brand-title, .brand-badge, .meta-item strong {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .header-bar {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 16px 24px;
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .header-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .header-links a {
+      color: #94A3B8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .header-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      padding: 36px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .app-tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #0F172A;
+      margin-bottom: 12px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-top: 14px;
+    }
+
+    .meta-item strong {
+      color: var(--text);
+    }
+
+    .content-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: #334155;
+      font-size: 15px;
+    }
+
+    ol, ul {
+      margin-left: 24px;
+      margin-bottom: 18px;
+      color: #334155;
+      font-size: 15px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .step-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 20px;
+      margin: 16px 0;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 2px;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 16px 0;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background-color: #F1F5F9;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .hero-card, .content-card {
+        padding: 22px 18px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-bar">
+    <div class="header-container">
+      <a href="/" class="brand">
+        <span class="brand-badge">EPT</span>
+        <span class="brand-title">ETHIO PREMIUM TRADING</span>
+      </a>
+      <div class="header-links">
+        <a href="/privacy.html">Full Privacy Policy</a> &nbsp;|&nbsp;
+        <a href="/">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="hero-card">
+      <span class="app-tag">Google Play User Data Deletion</span>
+      <h1>Request Data Deletion</h1>
+      <p>This page provides official instructions for users of the <strong>Ethio Premium Trading</strong> mobile app and website to request the permanent deletion of their personal information and order history.</p>
+
+      <div class="meta-bar">
+        <div class="meta-item"><strong>Developer Entity:</strong> Ethio Premium Trading S.C.</div>
+        <div class="meta-item"><strong>Application Name:</strong> Ethio Premium Trading</div>
+        <div class="meta-item"><strong>Package Name:</strong> <code>com.ethiopremium.ethio_premium_trading</code></div>
+        <div class="meta-item"><strong>Turnaround Time:</strong> Within 14 business days</div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>Step-by-Step Instructions to Request Data Deletion</h2>
+      <p>Users who have submitted quotations, placed material orders, or shared contact details through the Ethio Premium Trading application can have their data deleted using either of the following methods:</p>
+
+      <div class="step-box">
+        <h3>Method 1: Email Request (Recommended)</h3>
+        <p>Send an email to our official customer data desk:</p>
+        <ul>
+          <li><strong>Recipient Email:</strong> <a href="mailto:sales@ethiopremiumtrading.com?subject=User%20Data%20Deletion%20Request">sales@ethiopremiumtrading.com</a></li>
+          <li><strong>Subject Line:</strong> <code>User Data Deletion Request</code></li>
+          <li><strong>Information to Include:</strong>
+            <ol>
+              <li>Your full name (as provided during checkout or quotation).</li>
+              <li>Your registered phone number used for delivery coordination.</li>
+              <li>Your order number (e.g. <code>EP-12345</code> or <code>RFQ-2026-XXXX</code>), if applicable.</li>
+            </ol>
+          </li>
+        </ul>
+        <a class="action-btn" href="mailto:sales@ethiopremiumtrading.com?subject=User%20Data%20Deletion%20Request&body=Hello%20Ethio%20Premium%20Trading%2C%0A%0AI%20am%20requesting%20the%20deletion%20of%20my%20personal%20data%20from%20your%20records.%0A%0AFull%20Name%3A%20%0APhone%20Number%3A%20%0AOrder%20%2F%20Quote%20Number%20(optional)%3A%20%0A%0AThank%20you.">Click to Open Pre-Filled Deletion Email</a>
+      </div>
+
+      <div class="step-box" style="border-left-color: #0F172A;">
+        <h3>Method 2: Telephone Helpline Request</h3>
+        <p>Call our dispatch and customer desk directly at:</p>
+        <p><strong>Phone:</strong> <a href="tel:+251952161601">+251 952 161601</a> / <strong>0952161601</strong></p>
+        <p><em>(Working hours: Monday to Saturday, 7:30 AM – 6:00 PM East Africa Time)</em></p>
+        <p>State that you are calling to request deletion of your contact and order history under our Google Play user data policy.</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h2>Types of Data Deleted vs. Retained</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Specific Data Elements</th>
+            <th>Deletion Status & Retention Rules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Personal & Contact Info</strong></td>
+            <td>Full name, phone number, email address, contractor/company name</td>
+            <td><strong style="color: #16A34A;">Permanently Deleted</strong> from active operational databases within 14 business days.</td>
+          </tr>
+          <tr>
+            <td><strong>Delivery & Site Data</strong></td>
+            <td>Jobsite delivery address, sub-city, landmarks, freight instructions</td>
+            <td><strong style="color: #16A34A;">Permanently Deleted</strong> upon request.</td>
+          </tr>
+          <tr>
+            <td><strong>Quotes & Inquiries</strong></td>
+            <td>Unfulfilled quotation requests (RFQ records), inquiries, messages</td>
+            <td><strong style="color: #16A34A;">Permanently Deleted</strong> upon request.</td>
+          </tr>
+          <tr>
+            <td><strong>Financial Tax Invoices (Completed Orders)</strong></td>
+            <td>Official commercial VAT tax invoices and accounting receipts</td>
+            <td><strong style="color: #CA8A04;">Retained Only as Required by Law</strong>. Ethiopian commercial and tax laws mandate that formal tax invoices be preserved for statutory audit periods. These records are archived securely and never utilized for marketing or operational contact.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content-card">
+      <h2>Retention Period & Processing Timeline</h2>
+      <p>1. <strong>Verification:</strong> Upon receipt of your deletion request, our privacy officer verifies the identity against the registered phone number or email.</p>
+      <p>2. <strong>Purge Execution:</strong> All operational data, customer profiles, delivery addresses, and pending quote records are purged within <strong>14 business days</strong>.</p>
+      <p>3. <strong>Confirmation:</strong> A confirmation email or SMS is sent to notify you that the deletion process is complete.</p>
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2026 Ethio Premium Trading S.C. | <a href="/privacy.html">Privacy Policy</a> | <a href="/">ethiopremiumtrading.com</a></p>
+    </div>
+
+  </main>
+
+</body>
+</html>
