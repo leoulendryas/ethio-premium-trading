@@ -282,6 +282,7 @@ class AppFooter extends StatelessWidget {
         _footerLink(context, '/about', appState.tr('navAbout'), isDark),
         _footerLink(context, '/faq', appState.tr('navFaq'), isDark),
         _footerLink(context, '/contact', appState.tr('navContact'), isDark),
+        _footerLink(context, '/privacy', appState.tr('privacyPolicy'), isDark),
       ],
     );
   }

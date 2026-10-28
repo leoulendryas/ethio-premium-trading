@@ -40,56 +40,62 @@ class PrivacyScreen extends StatelessWidget {
       endDrawer: isApp ? null : const AppDrawer(activeRoute: '/privacy'),
       body: SingleChildScrollView(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Top Header Banner for Web
+            // ==========================================
+            // 1. Hero Banner (Website Mode)
+            // ==========================================
             if (!isApp)
               Container(
                 width: double.infinity,
                 color: isDark ? AppColors.darkSurface : AppColors.lightBackground,
                 padding: EdgeInsets.symmetric(
                   horizontal: screenWidth > 1200 ? 60 : 24,
-                  vertical: 40,
+                  vertical: screenWidth > 600 ? 56 : 40,
                 ),
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 900),
+                    constraints: const BoxConstraints(maxWidth: 1000),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // Red Architectural Badge
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                           decoration: BoxDecoration(
-                            color: AppColors.redPrimary.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(4),
+                            color: AppColors.redPrimary,
+                            borderRadius: BorderRadius.circular(2),
                           ),
                           child: Text(
                             isAm
                                 ? 'የጉግል ፕሌይ ስቶር እና የዌብሳይት ህጋዊ ማሟያ'
-                                : 'Google Play & Website Compliance Policy',
+                                : 'GOOGLE PLAY & WEB COMPLIANCE',
                             style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.redPrimary,
+                              color: Colors.white,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.4,
                             ),
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 18),
                         Text(
                           isAm ? 'የግላዊነት እና የደህንነት ፖሊሲ' : 'Privacy & User Data Policy',
                           style: AppTheme.headingFont(
                             context,
-                            fontSize: 34,
+                            fontSize: screenWidth > 600 ? 40 : 28,
                             fontWeight: FontWeight.w900,
                             isAmharic: isAm,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 10),
                         Text(
                           isAm
                               ? 'ለኢትዮ ፕሪሚየም ትሬዲንግ አንድሮይድ መተግበሪያ (com.ethiopremium.ethio_premium_trading) እና ድረ-ገጽ'
-                              : 'For Ethio Premium Trading Android App (com.ethiopremium.ethio_premium_trading) & Website',
+                              : 'Official privacy governance for Ethio Premium Trading Android App (com.ethiopremium.ethio_premium_trading) and web platform.',
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: 15,
+                            height: 1.5,
                             color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
                           ),
                         ),
@@ -99,26 +105,27 @@ class PrivacyScreen extends StatelessWidget {
                 ),
               ),
 
-            // Content Area
+            // ==========================================
+            // 2. Main Content Sections
+            // ==========================================
             Container(
               padding: EdgeInsets.symmetric(
                 horizontal: screenWidth > 1200 ? 60 : (isApp ? 16 : 24),
-                vertical: isApp ? 16 : 40,
+                vertical: isApp ? 16 : 44,
               ),
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 900),
+                  constraints: const BoxConstraints(maxWidth: 1000),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Identification card
+                      // Identification Summary Card (Architectural sharp border)
                       Container(
                         width: double.infinity,
-                        margin: const EdgeInsets.only(bottom: 24),
-                        padding: const EdgeInsets.all(20),
+                        margin: const EdgeInsets.only(bottom: 28),
+                        padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
                           color: isDark ? AppColors.darkCard : AppColors.lightCard,
-                          borderRadius: BorderRadius.circular(8),
                           border: Border.all(
                             color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
                           ),
@@ -128,27 +135,34 @@ class PrivacyScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                const Icon(Icons.verified_user_outlined, color: AppColors.redPrimary, size: 24),
+                                const Icon(Icons.verified_outlined, color: AppColors.redPrimary, size: 22),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Text(
-                                    isAm ? 'ህጋዊ መረጃ እና ተፈጻሚነት' : 'Application Identification',
-                                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                                    isAm ? 'የመተግበሪያ ህጋዊ መረጃ' : 'Application Identification & Governance',
+                                    style: AppTheme.headingFont(
+                                      context,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w800,
+                                      isAmharic: isAm,
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
+                            const SizedBox(height: 16),
+                            Divider(color: isDark ? AppColors.darkBorder : AppColors.lightBorder),
                             const SizedBox(height: 12),
-                            _metaRow(isAm ? 'ድርጅት' : 'Entity', 'Ethio Premium Trading S.C.', isDark),
-                            _metaRow(isAm ? 'የመተግበሪያ ስም' : 'Application', 'Ethio Premium Trading', isDark),
-                            _metaRow(isAm ? 'የአንድሮይድ መለያ (Package Name)' : 'Package Name', 'com.ethiopremium.ethio_premium_trading', isDark),
-                            _metaRow(isAm ? 'የተከለሰው ቀን' : 'Last Updated', 'October 28, 2026', isDark),
-                            _metaRow(isAm ? 'ዋና ድረ-ገጽ' : 'Website', 'https://ethiopremiumtrading.com', isDark),
+                            _metaRow(context, isAm ? 'ድርጅት' : 'Entity', 'Ethio Premium Trading S.C.', isDark, isAm),
+                            _metaRow(context, isAm ? 'የመተግበሪያ ስም' : 'Application', 'Ethio Premium Trading', isDark, isAm),
+                            _metaRow(context, isAm ? 'የአንድሮይድ መለያ (Package ID)' : 'Package Name', 'com.ethiopremium.ethio_premium_trading', isDark, isAm),
+                            _metaRow(context, isAm ? 'የተከለሰው ቀን' : 'Last Updated', 'October 28, 2026', isDark, isAm),
+                            _metaRow(context, isAm ? 'ዋና ድረ-ገጽ' : 'Web URL', 'https://ethiopremiumtrading.com', isDark, isAm),
                           ],
                         ),
                       ),
 
-                      // Section 1: Intro
+                      // Section 1: Overview & Scope
                       SectionHeading(
                         title: isAm ? '1. መግቢያ እና ዓላማ' : '1. Overview & Scope',
                         isAmharic: isAm,
@@ -161,10 +175,11 @@ class PrivacyScreen extends StatelessWidget {
                             ? 'ኢትዮ ፕሪሚየም ትሬዲንግ አ.ማ. የደንበኞቹን፣ የኮንትራክተሮችንና የመተግበሪያ ተጠቃሚዎችን የግል መረጃ በአግባቡ የመጠበቅ ከፍተኛ ኃላፊነት አለበት። ይህ ፖሊሲ በአንድሮይድ መተግበሪያችን (com.ethiopremium.ethio_premium_trading) እና በድረ-ገጻችን በኩል የሚሰበሰቡ መረጃዎችን፣ አጠቃቀማቸውንና ጥበቃቸውን ያብራራል።'
                             : 'Ethio Premium Trading S.C. operates the web platform and the Android mobile application (com.ethiopremium.ethio_premium_trading). We are strictly committed to safeguarding the privacy, identity, and commercial confidentiality of our customers, builders, contractors, and project managers.',
                         isDark: isDark,
+                        isAm: isAm,
                       ),
 
                       // Section 2: Data Collected
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
                       SectionHeading(
                         title: isAm ? '2. የምንሰበስባቸው መረጃዎች' : '2. Information We Collect',
                         isAmharic: isAm,
@@ -185,10 +200,11 @@ class PrivacyScreen extends StatelessWidget {
                               '• Diagnostic Data: Anonymized device model, OS version, and crash diagnostic logs strictly utilized to guarantee app stability and performance.\n\n'
                               'Security Notice: We never collect, request, or store bank PIN codes, passwords, or payment cards. All transactions are settled via direct CBE bank deposits or official Telebirr channels.',
                         isDark: isDark,
+                        isAm: isAm,
                       ),
 
                       // Section 3: Device Permissions
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
                       SectionHeading(
                         title: isAm ? '3. የመተግበሪያው ፈቃዶች (Permissions)' : '3. Device Permissions & Usage',
                         isAmharic: isAm,
@@ -205,45 +221,50 @@ class PrivacyScreen extends StatelessWidget {
                               '2. Storage / Photo Library (File Picker): Optional. Only utilized when the user voluntarily selects a payment deposit slip screenshot or proforma PDF to attach to an order.\n'
                               '3. Phone / External App Launcher: Optional. Used strictly to dial the dispatch hotline (0952161601) or connect to official WhatsApp customer service upon the user\'s action.',
                         isDark: isDark,
+                        isAm: isAm,
                       ),
 
                       // Section 4: Data Retention and Deletion
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
                       SectionHeading(
                         title: isAm ? '4. መረጃን የመሰረዝ መብት (Data Deletion)' : '4. Data Retention & User Deletion Rights',
                         isAmharic: isAm,
                         isDark: isDark,
                       ),
                       Container(
-                        margin: const EdgeInsets.only(bottom: 20),
-                        padding: const EdgeInsets.all(20),
+                        margin: const EdgeInsets.only(bottom: 24),
+                        padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
-                          color: isDark ? AppColors.darkCard : const Color(0xFFFFF7F6),
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.redPrimary.withValues(alpha: 0.4)),
+                          color: isDark ? AppColors.darkCard : const Color(0xFFFFF9F8),
+                          border: Border.all(
+                            color: AppColors.redPrimary.withValues(alpha: isDark ? 0.4 : 0.6),
+                            width: 1.5,
+                          ),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
                               children: [
-                                const Icon(Icons.delete_forever, color: AppColors.redPrimary, size: 22),
-                                const SizedBox(width: 8),
+                                const Icon(Icons.delete_forever_outlined, color: AppColors.redPrimary, size: 24),
+                                const SizedBox(width: 10),
                                 Expanded(
                                   child: Text(
                                     isAm
                                         ? 'የጉግል ፕሌይ ስቶር የተጠቃሚ መረጃ መሰረዝ መመሪያ'
                                         : 'Google Play User Data Deletion Compliance',
-                                    style: const TextStyle(
+                                    style: AppTheme.headingFont(
+                                      context,
                                       fontSize: 16,
                                       fontWeight: FontWeight.w800,
                                       color: AppColors.redPrimary,
+                                      isAmharic: isAm,
                                     ),
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 14),
                             Text(
                               isAm
                                   ? 'በጉግል ፕሌይ ስቶር መመሪያ መሰረት ማንኛውም ተጠቃሚ የግል መረጃው፣ ስልክ ቁጥሩና የትዕዛዝ ታሪኩ እንዲሰረዝ የመጠየቅ ሙሉ መብት አለው።\n\n'
@@ -256,29 +277,35 @@ class PrivacyScreen extends StatelessWidget {
                                     '1. Email us at sales@ethiopremiumtrading.com with the subject line "Data Deletion Request", citing your registered name and phone number.\n'
                                     '2. Or call our dispatch desk at +251 952 161601.\n\n'
                                     'All associated personal data and submitted order details will be permanently purged within 14 business days, except for statutory tax invoices required to be retained by Ethiopian commercial regulations.',
-                              style: TextStyle(
+                              style: AppTheme.bodyFont(
+                                context,
                                 fontSize: 14,
-                                height: 1.6,
+                                height: 1.65,
                                 color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+                                isAmharic: isAm,
                               ),
                             ),
-                            const SizedBox(height: 14),
+                            const SizedBox(height: 18),
                             ElevatedButton.icon(
                               onPressed: () => _launchUrl('mailto:sales@ethiopremiumtrading.com?subject=Data%20Deletion%20Request'),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.redPrimary,
                                 foregroundColor: AppColors.pureWhite,
-                                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                                shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
                               ),
                               icon: const Icon(Icons.mail_outline, size: 18),
-                              label: Text(isAm ? 'የመረጃ መሰረዝ ጥያቄ በኢሜይል ላክ' : 'Send Data Deletion Request Email'),
+                              label: Text(
+                                isAm ? 'የመረጃ መሰረዝ ጥያቄ በኢሜይል ላክ' : 'Send Data Deletion Request Email',
+                                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                              ),
                             ),
                           ],
                         ),
                       ),
 
                       // Section 5: Third Party Sharing
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
                       SectionHeading(
                         title: isAm ? '5. መረጃን ለሶስተኛ ወገን ስለማጋራት' : '5. Third-Party Sharing & Disclosure',
                         isAmharic: isAm,
@@ -291,10 +318,11 @@ class PrivacyScreen extends StatelessWidget {
                             ? 'ኢትዮ ፕሪሚየም ትሬዲንግ የደንበኞቹን መረጃ ለማስታወቂያ ወይም ለሶስተኛ ወገን ደላሎች በፍጹም አይሸጥም፤ አያከራይምም። መረጃ የሚጋራው ዕቃውን ወደ ሳይት ለማድረስ ለተመደቡ ህጋዊ የጭነት ሹፌሮች (የሳይት አድራሻ እና ተቀባይ ስልክ ብቻ) እና የባንክ ክፍያን ለማረጋገጥ (ቴሌብር/CBE) ብቻ ነው።'
                             : 'Ethio Premium Trading does not sell, rent, monetize, or trade your personal data to any advertisers or third-party brokers. Data is shared strictly on a need-to-know basis with verified transport drivers (destination site address and receiving contact only) and authorized banking networks to confirm deposit verification.',
                         isDark: isDark,
+                        isAm: isAm,
                       ),
 
                       // Section 6: Children's Privacy & Contact
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
                       SectionHeading(
                         title: isAm ? '6. የህፃናት ግላዊነት እና እውቂያ' : '6. Children\'s Privacy & Contact',
                         isAmharic: isAm,
@@ -315,6 +343,7 @@ class PrivacyScreen extends StatelessWidget {
                               '• Email: sales@ethiopremiumtrading.com\n'
                               '• Physical Address: Kenya Street, Mintaf Tera / American Gibi, Addis Ketema, Addis Ababa, Ethiopia',
                         isDark: isDark,
+                        isAm: isAm,
                       ),
                     ],
                   ),
@@ -332,14 +361,14 @@ class PrivacyScreen extends StatelessWidget {
     );
   }
 
-  Widget _metaRow(String label, String value, bool isDark) {
+  Widget _metaRow(BuildContext context, String label, String value, bool isDark, bool isAm) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 140,
+            width: 170,
             child: Text(
               '$label:',
               style: TextStyle(
@@ -368,14 +397,14 @@ class PrivacyScreen extends StatelessWidget {
     required String title,
     required String content,
     required bool isDark,
+    required bool isAm,
   }) {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 20),
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkCard : AppColors.lightCard,
-        borderRadius: BorderRadius.circular(8),
         border: Border.all(
           color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
         ),
@@ -385,15 +414,22 @@ class PrivacyScreen extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+            style: AppTheme.headingFont(
+              context,
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+              isAmharic: isAm,
+            ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Text(
             content,
-            style: TextStyle(
+            style: AppTheme.bodyFont(
+              context,
               fontSize: 14,
-              height: 1.6,
+              height: 1.65,
               color: isDark ? AppColors.textMutedDark : AppColors.lightTextSecondary,
+              isAmharic: isAm,
             ),
           ),
         ],

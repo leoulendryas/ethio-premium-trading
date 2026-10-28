@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #FF1800;
@@ -18,9 +18,8 @@
       --border: #E2E8F0;
       --text: #0F172A;
       --text-muted: #64748B;
-      --accent-badge: #FEE2E2;
-      --accent-badge-text: #991B1B;
-      --card-radius: 12px;
+      --accent-badge: #FF1800;
+      --card-radius: 2px;
     }
 
     * {
@@ -37,8 +36,8 @@
       padding-bottom: 60px;
     }
 
-    .amharic-text {
-      font-family: 'Noto Sans Ethiopic', 'Plus Jakarta Sans', sans-serif;
+    h1, h2, .brand-title, .brand-badge, .meta-item strong {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     .header-bar {
@@ -137,15 +136,16 @@
     .app-tag {
       display: inline-flex;
       align-items: center;
-      background: var(--accent-badge);
-      color: var(--accent-badge-text);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      margin-bottom: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 2px;
+      margin-bottom: 16px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 1.2px;
+      font-family: 'Space Grotesk', sans-serif;
     }
 
     h1 {
