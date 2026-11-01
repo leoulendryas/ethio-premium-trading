@@ -91,8 +91,8 @@ class PrivacyScreen extends StatelessWidget {
                         const SizedBox(height: 10),
                         Text(
                           isAm
-                              ? 'ለኢትዮ ፕሪሚየም ትሬዲንግ አንድሮይድ መተግበሪያ (com.ethiopremium.ethio_premium_trading) እና ድረ-ገጽ'
-                              : 'Official privacy governance for Ethio Premium Trading Android App (com.ethiopremium.ethio_premium_trading) and web platform.',
+                              ? 'ለኢትዮ ፕሪሚየም ትሬዲንግ አንድሮይድ መተግበሪያ (com.ethiopremium.ethio_premium_construction) እና ድረ-ገጽ'
+                              : 'Official privacy governance for Ethio Premium Trading Android App (com.ethiopremium.ethio_premium_construction) and web platform.',
                           style: TextStyle(
                             fontSize: 15,
                             height: 1.5,
@@ -155,7 +155,7 @@ class PrivacyScreen extends StatelessWidget {
                             const SizedBox(height: 12),
                             _metaRow(context, isAm ? 'ድርጅት' : 'Entity', 'Ethio Premium Trading S.C.', isDark, isAm),
                             _metaRow(context, isAm ? 'የመተግበሪያ ስም' : 'Application', 'Ethio Premium Trading', isDark, isAm),
-                            _metaRow(context, isAm ? 'የአንድሮይድ መለያ (Package ID)' : 'Package Name', 'com.ethiopremium.ethio_premium_trading', isDark, isAm),
+                            _metaRow(context, isAm ? 'የአንድሮይድ መለያ (Package ID)' : 'Package Name', 'com.ethiopremium.ethio_premium_construction', isDark, isAm),
                             _metaRow(context, isAm ? 'የተከለሰው ቀን' : 'Last Updated', 'October 28, 2026', isDark, isAm),
                             _metaRow(context, isAm ? 'ዋና ድረ-ገጽ' : 'Web URL', 'https://ethiopremiumtrading.com', isDark, isAm),
                           ],
@@ -172,8 +172,8 @@ class PrivacyScreen extends StatelessWidget {
                         context,
                         title: isAm ? 'የፖሊሲው አስፈላጊነት' : 'Commitment to User Privacy',
                         content: isAm
-                            ? 'ኢትዮ ፕሪሚየም ትሬዲንግ አ.ማ. የደንበኞቹን፣ የኮንትራክተሮችንና የመተግበሪያ ተጠቃሚዎችን የግል መረጃ በአግባቡ የመጠበቅ ከፍተኛ ኃላፊነት አለበት። ይህ ፖሊሲ በአንድሮይድ መተግበሪያችን (com.ethiopremium.ethio_premium_trading) እና በድረ-ገጻችን በኩል የሚሰበሰቡ መረጃዎችን፣ አጠቃቀማቸውንና ጥበቃቸውን ያብራራል።'
-                            : 'Ethio Premium Trading S.C. operates the web platform and the Android mobile application (com.ethiopremium.ethio_premium_trading). We are strictly committed to safeguarding the privacy, identity, and commercial confidentiality of our customers, builders, contractors, and project managers.',
+                            ? 'ኢትዮ ፕሪሚየም ትሬዲንግ አ.ማ. የደንበኞቹን፣ የኮንትራክተሮችንና የመተግበሪያ ተጠቃሚዎችን የግል መረጃ በአግባቡ የመጠበቅ ከፍተኛ ኃላፊነት አለበት። ይህ ፖሊሲ በአንድሮይድ መተግበሪያችን (com.ethiopremium.ethio_premium_construction) እና በድረ-ገጻችን በኩል የሚሰበሰቡ መረጃዎችን፣ አጠቃቀማቸውንና ጥበቃቸውን ያብራራል።'
+                            : 'Ethio Premium Trading S.C. operates the web platform and the Android mobile application (com.ethiopremium.ethio_premium_construction). We are strictly committed to safeguarding the privacy, identity, and commercial confidentiality of our customers, builders, contractors, and project managers.',
                         isDark: isDark,
                         isAm: isAm,
                       ),

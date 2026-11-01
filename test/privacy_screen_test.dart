@@ -34,7 +34,7 @@ void main() {
 
       // Verify identification and Play Store details
       expect(find.text('Privacy Policy'), findsWidgets);
-      expect(find.text('com.ethiopremium.ethio_premium_trading'), findsWidgets);
+      expect(find.text('com.ethiopremium.ethio_premium_construction'), findsWidgets);
       expect(find.text('Ethio Premium Trading S.C.'), findsWidgets);
       expect(find.textContaining('sales@ethiopremiumtrading.com'), findsWidgets);
       expect(find.textContaining('0952161601'), findsWidgets);
@@ -55,7 +55,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('የግላዊነት እና የደህንነት ፖሊሲ'), findsWidgets);
-      expect(find.text('com.ethiopremium.ethio_premium_trading'), findsWidgets);
+      expect(find.text('com.ethiopremium.ethio_premium_construction'), findsWidgets);
       expect(find.textContaining('0952161601'), findsWidgets);
     });
 
