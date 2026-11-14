@@ -12,8 +12,9 @@ class AppState extends ChangeNotifier {
   final List<CartItem> _cartItems = [];
 
   // Mobile App Mode (Spotify/standard native app layout vs website)
-  // Defaults to false on web/responsive site/tests, can be enabled via preferences or toggle
-  bool _isMobileAppMode = false;
+  // Native Android and iOS builds ALWAYS run in mobile app mode (with the native bottom nav bar).
+  // On Web, it defaults to website mode (false) but can be previewed or toggled.
+  bool _isMobileAppMode;
   int _selectedMobileTab = 0; // 0: Home, 1: Products, 2: Quote, 3: Cart, 4: More
 
   // Filter & Search states
@@ -23,8 +24,9 @@ class AppState extends ChangeNotifier {
   double _maxPrice = 500000;
   String _sortBy = 'featured';
 
-  AppState() {
-    _loadPreferences();
+  AppState({bool? initialMobileAppMode})
+      : _isMobileAppMode = initialMobileAppMode ?? !kIsWeb {
+    _loadPreferences(initialMobileAppMode: initialMobileAppMode);
     _loadManagedProducts();
   }
 
@@ -80,19 +82,29 @@ class AppState extends ChangeNotifier {
   }
 
   // Preference persistence
-  Future<void> _loadPreferences() async {
+  Future<void> _loadPreferences({bool? initialMobileAppMode}) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       _currentLanguage = prefs.getString('pref_lang') ?? 'en';
       final isDark = prefs.getBool('pref_dark_mode') ?? true;
       _themeMode = isDark ? ThemeMode.dark : ThemeMode.light;
 
-      if (prefs.containsKey('pref_mobile_app_mode')) {
-        _isMobileAppMode = prefs.getBool('pref_mobile_app_mode') ?? _isMobileAppMode;
-      } else if (kIsWeb) {
-        final uri = Uri.base;
-        if (uri.queryParameters['mode'] == 'app' || uri.queryParameters['app'] == '1') {
-          _isMobileAppMode = true;
+      if (initialMobileAppMode != null) {
+        _isMobileAppMode = initialMobileAppMode;
+      } else if (!kIsWeb) {
+        // Native mobile builds (Android & iOS): ALWAYS enforce mobile app mode with bottom navigation bar!
+        // Never allow stale SharedPreferences or web flags to switch native app into website mode.
+        _isMobileAppMode = true;
+      } else {
+        if (prefs.containsKey('pref_mobile_app_mode')) {
+          _isMobileAppMode = prefs.getBool('pref_mobile_app_mode') ?? false;
+        } else {
+          final uri = Uri.base;
+          if (uri.queryParameters['mode'] == 'app' || uri.queryParameters['app'] == '1') {
+            _isMobileAppMode = true;
+          } else {
+            _isMobileAppMode = false;
+          }
         }
       }
 
@@ -108,6 +120,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> setMobileAppMode(bool value) async {
+    if (!kIsWeb && !value) return; // Prevent disabling mobile app mode on native mobile apps
     if (_isMobileAppMode != value) {
       _isMobileAppMode = value;
       notifyListeners();

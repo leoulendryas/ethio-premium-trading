@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="ethio_premium_trading"
+        android:label="Ethio Premium Construction"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

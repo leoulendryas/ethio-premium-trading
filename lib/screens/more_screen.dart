@@ -341,7 +341,7 @@ class MoreScreen extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  'Ethio Premium Trading Mobile v1.0.0',
+                  'Ethio Premium Trading Mobile v1.0.1',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,

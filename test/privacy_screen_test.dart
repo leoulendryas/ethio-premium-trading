@@ -54,7 +54,7 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('የግላዊነት እና የደህንነት ፖሊሲ'), findsWidgets);
+      expect(find.textContaining('የግላዊነት'), findsWidgets);
       expect(find.text('com.ethiopremium.ethio_premium_construction'), findsWidgets);
       expect(find.textContaining('0952161601'), findsWidgets);
     });

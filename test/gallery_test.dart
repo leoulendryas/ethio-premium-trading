@@ -17,7 +17,7 @@ void main() {
 
     await tester.pumpWidget(
       ChangeNotifierProvider(
-        create: (_) => AppState(),
+        create: (_) => AppState(initialMobileAppMode: false),
         child: const MaterialApp(
           home: GalleryScreen(),
         ),

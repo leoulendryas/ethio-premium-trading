@@ -15,7 +15,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      final appState = AppState();
+      final appState = AppState(initialMobileAppMode: false);
       if (appState.isAmharic) {
         appState.toggleLanguage();
       }
@@ -67,7 +67,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      final appState = AppState();
+      final appState = AppState(initialMobileAppMode: false);
       if (!appState.isAmharic) {
         appState.toggleLanguage();
       }
@@ -113,7 +113,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      final appState = AppState();
+      final appState = AppState(initialMobileAppMode: false);
 
       await tester.pumpWidget(
         ChangeNotifierProvider<AppState>.value(
@@ -150,7 +150,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      final appState = AppState();
+      final appState = AppState(initialMobileAppMode: false);
 
       await tester.pumpWidget(
         ChangeNotifierProvider<AppState>.value(
@@ -192,7 +192,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      final appState = AppState();
+      final appState = AppState(initialMobileAppMode: false);
 
       await tester.pumpWidget(
         ChangeNotifierProvider<AppState>.value(
